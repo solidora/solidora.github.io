@@ -1,0 +1,42 @@
+/* Solidora palette: ink #14181F / #ECEEF2 (dark), gold #C48F24 / #E2B04A (dark). */
+:root {
+  --sol-ink: #14181f;
+  --sol-gold: #c48f24;
+  --vp-c-brand-1: #a87818;
+  --vp-c-brand-2: #c48f24;
+  --vp-c-brand-3: #c48f24;
+  --vp-c-brand-soft: rgba(196, 143, 36, 0.14);
+  --vp-c-text-1: var(--sol-ink);
+  --vp-home-hero-name-color: var(--sol-ink);
+  --vp-home-hero-image-background-image: radial-gradient(circle, rgba(196, 143, 36, 0.28) 0%, transparent 65%);
+  --vp-home-hero-image-filter: blur(48px);
+}
+
+.dark {
+  --sol-ink: #eceef2;
+  --sol-gold: #e2b04a;
+  --vp-c-brand-1: #e2b04a;
+  --vp-c-brand-2: #c9992f;
+  --vp-c-brand-3: #e2b04a;
+  --vp-c-brand-soft: rgba(226, 176, 74, 0.16);
+  --vp-c-text-1: var(--sol-ink);
+  --vp-home-hero-image-background-image: radial-gradient(circle, rgba(226, 176, 74, 0.22) 0%, transparent 65%);
+}
+
+/* Ink text on gold buttons, in both modes, for contrast. */
+:root,
+.dark {
+  --vp-button-brand-text: #14181f;
+  --vp-button-brand-hover-text: #14181f;
+  --vp-button-brand-active-text: #14181f;
+}
+
+/* "solid" in ink, "ora" in gold, like the wordmark. */
+.VPHero .name .ora {
+  -webkit-text-fill-color: var(--sol-gold);
+  color: var(--sol-gold);
+}
+
+.VPNavBar .logo {
+  height: 32px;
+}
