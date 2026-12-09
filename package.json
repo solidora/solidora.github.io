@@ -4,9 +4,9 @@
   "type": "module",
   "description": "Docs website for the Solidora provider libraries",
   "scripts": {
-    "dev": "vitepress dev docs",
-    "build": "vitepress build docs",
-    "preview": "vitepress preview docs"
+    "dev": "vitepress dev website",
+    "build": "vitepress build website",
+    "preview": "vitepress preview website"
   },
   "devDependencies": {
     "vitepress": "1.6.4"
