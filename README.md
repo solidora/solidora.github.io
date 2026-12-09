@@ -11,6 +11,10 @@
   </a>
 </p>
 
+## Overview
+
+This repository contains only the source of the Solidora website, published at [solidora.github.io](https://solidora.github.io).  
+For the libraries themselves, see their own repositories in the [solidora](https://github.com/solidora) organization.
 
 ## License
 
