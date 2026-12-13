@@ -1,4 +1,11 @@
+import { execFileSync } from "node:child_process";
 import { defineConfig } from "vitepress";
+
+// The commit actually built: deploy checks out main, so this is right even when the API docs
+// workflow triggers the deploy (its GITHUB_SHA is older than the commit it just pushed).
+const commit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+const generatedOn = new Date().toISOString().slice(0, 16).replace("T", " ");
+const generated = `Generated on ${generatedOn} UTC (<a href="https://github.com/solidora/solidora.github.io/commit/${commit}">${commit.slice(0, 7)}</a>)`;
 
 export default defineConfig({
   title: "Solidora",
@@ -61,7 +68,7 @@ export default defineConfig({
     },
     search: { provider: "local" },
     footer: {
-      message: "Released under the MIT License.",
+      message: `Released under the MIT License.<br>${generated}`,
       copyright: "Solid core. Own state. Better tests.",
     },
   },
