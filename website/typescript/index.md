@@ -4,5 +4,5 @@ Solidora providers for TypeScript and JavaScript are published on [npm](https://
 
 | Provider | Replaces | Package | Status | API |
 | --- | --- | --- | --- | --- |
-| [Time](/typescript/time/) | `Date`, `setTimeout`, `setInterval`, `performance`, `queueMicrotask` | `@solidora/time` | Stable | [Reference](/typescript/time/api) |
-| [Random](/typescript/random/) | `Math.random()` | `@solidora/random` | Pre-1.0 | [Reference](/typescript/random/api) |
+| [Time](/typescript/time/) | `Date`, `setTimeout`, `setInterval`, `performance`, `queueMicrotask` | `@solidora/time` | Stable | [Reference](/typescript/time/api/) |
+| [Random](/typescript/random/) | `Math.random()` | `@solidora/random` | Pre-1.0 | [Reference](/typescript/random/api/) |
