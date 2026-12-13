@@ -68,8 +68,8 @@ export default defineConfig({
     },
     search: { provider: "local" },
     footer: {
-      message: `Released under the MIT License.<br>${generated}`,
-      copyright: "Solid core. Own state. Better tests.",
+      message: generated,
+      copyright: "Released under the MIT License.",
     },
   },
 });
