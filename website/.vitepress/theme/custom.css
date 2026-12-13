@@ -40,3 +40,13 @@
 .VPNavBar .logo {
   height: 32px;
 }
+
+/* Compact footer: two short lines, no extra padding. */
+.VPFooter {
+  padding: 6px 24px !important;
+}
+.VPFooter .message,
+.VPFooter .copyright {
+  line-height: 18px !important;
+  font-size: 12px !important;
+}
