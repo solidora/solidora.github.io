@@ -108,7 +108,7 @@ An **adapter** connects your date library to the core without adding features. A
 
 ## Links
 
-- [API reference](/typescript/time/api)
+- [API reference](/typescript/time/api/)
 - [Guide and API](https://solidora.github.io/time-ts/)
 - [Source on GitHub](https://github.com/solidora/time-ts)
 - [Changelog](https://github.com/solidora/time-ts/blob/main/CHANGELOG.md)

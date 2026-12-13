@@ -168,6 +168,6 @@ export async function retry<T>(
 
 ## Links
 
-- [API reference](/typescript/random/api)
+- [API reference](/typescript/random/api/)
 - [Source on GitHub](https://github.com/solidora/random-ts)
 - [npm](https://www.npmjs.com/package/@solidora/random) and [JSR](https://jsr.io/@solidora/random)

@@ -1,0 +1,93 @@
+# Regenerates a provider's API reference when it releases, then redeploys the site.
+#
+# Providers send `notify-release` with {repo, tags} through solidora/_workflows' notify-website.
+# Only the packages in those releases are rebuilt, from the .tgz attached to each release:
+# never from main, and never from npm, where publishes are staged and approved by hand.
+
+name: API docs
+
+on:
+  repository_dispatch:
+    types: [notify-release]
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: Provider repo in the solidora org, e.g. time-ts
+        required: true
+        type: string
+      tags:
+        description: 'JSON array of release tags, e.g. ["time-v0.1.0"]'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: ".node-version"
+          cache: npm
+
+      - run: npm ci
+
+      - name: Download the released packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.event.client_payload.repo || inputs.repo }}
+          TAGS: ${{ github.event.client_payload.tags && toJSON(github.event.client_payload.tags) || inputs.tags }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$REPO" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
+            echo "::error::Unexpected repo name: $REPO"
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/tgz"
+          for tag in $(jq -r '.[]' <<<"$TAGS"); do
+            if ! [[ "$tag" =~ ^[A-Za-z0-9._-]+$ ]]; then
+              echo "::error::Unexpected tag: $tag"
+              exit 1
+            fi
+            gh release download "$tag" --repo "solidora/$REPO" --pattern '*.tgz' --dir "$RUNNER_TEMP/tgz/$tag"
+          done
+          echo "REPO=$REPO" >> "$GITHUB_ENV"
+
+      - name: Generate the API pages
+        run: node scripts/api-docs.mjs "$REPO" "$RUNNER_TEMP"/tgz/*/*.tgz
+
+      # Runs for different providers only ever touch their own folder, so a rebase on a push
+      # race can't conflict.
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add website
+          if git diff --cached --quiet; then
+            echo "No change"
+            exit 0
+          fi
+          git commit -m "docs(api): regenerate $REPO"
+          for attempt in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1
+
+  # Pushes made with GITHUB_TOKEN don't trigger the deploy workflow, so call it here.
+  deploy:
+    needs: generate
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml

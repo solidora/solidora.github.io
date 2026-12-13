@@ -40,7 +40,7 @@ export default defineConfig({
             collapsed: false,
             items: [
               { text: "Guide", link: "/typescript/time/" },
-              { text: "API reference", link: "/typescript/time/api" },
+              { text: "API reference", link: "/typescript/time/api/" },
             ],
           },
           {
@@ -48,7 +48,7 @@ export default defineConfig({
             collapsed: false,
             items: [
               { text: "Guide", link: "/typescript/random/" },
-              { text: "API reference", link: "/typescript/random/api" },
+              { text: "API reference", link: "/typescript/random/api/" },
             ],
           },
         ],
