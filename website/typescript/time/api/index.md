@@ -5,5 +5,3 @@
 Generated from the type declarations each release ships.
 
 Nothing generated yet: it appears with the next release.
-
-Back to the [Time guide](/typescript/time/).

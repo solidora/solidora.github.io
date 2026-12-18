@@ -1,3 +1,8 @@
+---
+order: 2
+replaces: "`Math.random()`"
+---
+
 # Random
 
 [`@solidora/random`](https://www.npmjs.com/package/@solidora/random) makes randomness an injectable dependency. Code that draws a number, picks an item, shuffles a list or rolls for an event receives a provider instead of calling `Math.random()`. Random or pseudo-random in production, deterministic in tests.

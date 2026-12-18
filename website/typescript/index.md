@@ -16,8 +16,30 @@ All Solidora TypeScript libraries guarantee support for:
 
 ## Packages
 
-| Provider | Replaces | Package | API |
-| --- | --- | --- | --- |
-| [Time](/typescript/time/) | `Date`, `setTimeout`, `setInterval`, `performance`, `queueMicrotask` | `@solidora/time` | [Reference](/typescript/time/api/) |
-| [Random](/typescript/random/) | `Math.random()` | `@solidora/random` | [Reference](/typescript/random/api/) |
-| [Cryptography](/typescript/cryptography/) | `crypto.subtle`, `crypto.getRandomValues()` | `@solidora/cryptography` | [Reference](/typescript/cryptography/api/) |
+<script setup>
+import { data as providers } from "../.vitepress/providers.data";
+
+// `code` spans in front matter Markdown, as inline code; everything else as text.
+const inline = (markdown) =>
+  (markdown ?? "")
+    .split("`")
+    .map((part, index) => {
+      const text = part.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+      return index % 2 ? `<code>${text}</code>` : text;
+    })
+    .join("");
+</script>
+
+<table>
+  <thead>
+    <tr><th>Provider</th><th>Replaces</th><th>Package</th><th>API</th></tr>
+  </thead>
+  <tbody>
+    <tr v-for="provider in providers" :key="provider.slug">
+      <td><a :href="provider.link">{{ provider.title }}</a></td>
+      <td v-html="inline(provider.replaces)"></td>
+      <td><code v-if="provider.packageName">{{ provider.packageName }}</code></td>
+      <td><a v-if="provider.api" :href="provider.api">Reference</a></td>
+    </tr>
+  </tbody>
+</table>

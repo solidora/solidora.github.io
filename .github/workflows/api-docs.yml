@@ -1,6 +1,8 @@
 # Regenerates a provider's API reference when it releases, then redeploys the site.
 #
-# Providers send `notify-release` with {repo, tags} through solidora/_workflows' notify-website.
+# Providers start this workflow (workflow_dispatch, older pins send `notify-release` with
+# {repo, tags}) through solidora/_workflows' notify-website, which then waits for this run and
+# reports the `website-status` artifact (generated pages, warnings) in the release summary.
 # Only the packages in those releases are rebuilt, from the .tgz attached to each release:
 # never from main, and never from npm, where publishes are staged and approved by hand.
 
@@ -62,7 +64,16 @@ jobs:
           echo "REPO=$REPO" >> "$GITHUB_ENV"
 
       - name: Generate the API pages
+        env:
+          STATUS_FILE: ${{ runner.temp }}/website-status.json
         run: node scripts/api-docs.mjs "$REPO" "$RUNNER_TEMP"/tgz/*/*.tgz
+
+      - name: Upload the website status
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: website-status
+          path: ${{ runner.temp }}/website-status.json
+          retention-days: 7
 
       # Runs for different providers only ever touch their own folder, so a rebase on a push
       # race can't conflict.
