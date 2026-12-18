@@ -7,7 +7,7 @@
 It is date-library agnostic, has zero runtime dependencies, and is [several times faster](https://github.com/solidora/time-ts/blob/main/BENCHMARK.md) than Jest or Sinon fake timers.
 
 ::: tip Full documentation
-The time provider has its own detailed guide, API reference and playground at [solidora.github.io/time-ts](https://solidora.github.io/time-ts/).
+The [full guide](/typescript/time/guide/) covers clock strategies, adapters, addons, dependency injection and migration.
 :::
 
 ## Install
@@ -109,6 +109,6 @@ An **adapter** connects your date library to the core without adding features. A
 ## Links
 
 - [API reference](/typescript/time/api/)
-- [Guide and API](https://solidora.github.io/time-ts/)
+- [Full guide](/typescript/time/guide/)
 - [Source on GitHub](https://github.com/solidora/time-ts)
 - [Changelog](https://github.com/solidora/time-ts/blob/main/CHANGELOG.md)
