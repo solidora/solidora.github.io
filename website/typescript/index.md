@@ -20,3 +20,4 @@ All Solidora TypeScript libraries guarantee support for:
 | --- | --- | --- | --- |
 | [Time](/typescript/time/) | `Date`, `setTimeout`, `setInterval`, `performance`, `queueMicrotask` | `@solidora/time` | [Reference](/typescript/time/api/) |
 | [Random](/typescript/random/) | `Math.random()` | `@solidora/random` | [Reference](/typescript/random/api/) |
+| [Cryptography](/typescript/cryptography/) | `crypto.subtle`, `crypto.getRandomValues()` | `@solidora/cryptography` | [Reference](/typescript/cryptography/api/) |
