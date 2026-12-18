@@ -50,3 +50,23 @@
   line-height: 18px !important;
   font-size: 12px !important;
 }
+
+/* Side-by-side code samples on the "Compared to Jest/Sinon" pages. */
+.tp-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
+  gap: 16px;
+}
+
+.tp-compare > div {
+  min-width: 0;
+}
+
+.tp-compare div[class*="language-"] pre {
+  padding: 16px 0;
+}
+
+.tp-compare div[class*="language-"] code {
+  padding: 0 16px;
+  font-size: 13px;
+}
