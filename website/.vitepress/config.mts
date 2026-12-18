@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { defineConfig } from "vitepress";
+import { writeTimeTsRedirects } from "./time-ts-redirects";
 
 // The commit actually built: deploy checks out main, so this is right even when the API docs
 // workflow triggers the deploy (its GITHUB_SHA is older than the commit it just pushed).
@@ -21,6 +22,7 @@ export default defineConfig({
     ["meta", { property: "og:description", content: "Solid core. Own state. Better tests." }],
     ["meta", { property: "og:image", content: "https://solidora.github.io/solidora-avatar-512.png" }],
   ],
+  buildEnd: ({ outDir }) => writeTimeTsRedirects(outDir),
   themeConfig: {
     logo: { light: "/solidora-lockup-light.svg", dark: "/solidora-lockup-dark.svg", alt: "Solidora" },
     siteTitle: false,
