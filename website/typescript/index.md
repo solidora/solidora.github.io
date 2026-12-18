@@ -10,7 +10,9 @@ All Solidora TypeScript libraries guarantee support for:
 - TypeScript:  >=5.2
 - Node.js: >=20.4
 - Deno: >=1.43
-- Bun: >=1.0.23
+- Bun: >=1.1.27
+- Cloudflare Workers: compatibility date >=2026-08-04
+- Browsers: Chrome and Edge >=137, Firefox >=141
 
 ## Packages
 
