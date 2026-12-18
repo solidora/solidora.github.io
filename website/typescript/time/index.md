@@ -1,3 +1,8 @@
+---
+order: 1
+replaces: "`Date`, `setTimeout`, `setInterval`, `performance`, `queueMicrotask`"
+---
+
 # Time
 
 **Solid clock. Own time. Better tests.**

@@ -1,3 +1,8 @@
+---
+order: 3
+replaces: "`crypto.subtle`, `crypto.getRandomValues()`"
+---
+
 # Cryptography
 
 [`@solidora/cryptography`](https://www.npmjs.com/package/@solidora/cryptography) makes cryptography an injectable dependency. Code that hashes, authenticates, encrypts or signs receives a provider instead of calling `crypto.subtle` directly. WebCrypto in production. Deterministic in tests: declared keys and nonces, reproducible signatures.

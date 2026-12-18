@@ -9,11 +9,16 @@
 //
 // Only the released packages are touched: website/<language>/<provider>/api/<package>/ is wiped and
 // rebuilt for each of them, then the provider's API index is rewritten from api/packages.json,
-// which remembers every package generated so far and its version. With no tarball, only the
-// index is rewritten, which is how a new provider gets its (empty) API page.
+// which remembers every package generated so far and its version. With no
+// tarball, only the index is rewritten. The site finds providers from their folders
+// (website/.vitepress/providers.ts), so a provider without a guide still shows up, API only.
+//
+// With STATUS_FILE set, writes what was generated and any warnings there as JSON, for the release
+// that asked for it (solidora/_workflows notify-website reads it back), and adds a table to the
+// job summary.
 
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -34,6 +39,7 @@ if (!language) {
   process.exit(1);
 }
 const provider = match[1];
+const providerPath = `/${language.dir}/${provider}/`;
 const apiDir = resolve("website", language.dir, provider, "api");
 
 // Unpack every tarball side by side, so a package importing another released one resolves it.
@@ -56,6 +62,40 @@ for (const pkg of packages) {
 }
 writeIndex(index);
 rmSync(work, { recursive: true, force: true });
+writeStatus();
+
+/** Warnings don't fail the run: they are reported here and in the release that asked for it. */
+function writeStatus() {
+  const warnings = [];
+  if (!existsSync(resolve("website", language.dir, provider, "index.md"))) {
+    warnings.push({ check: "Guide", message: `No guide at ${providerPath}: the site shows the API reference only.` });
+  }
+  for (const { message } of warnings) console.log(`::warning title=Website::${message}`);
+  const status = {
+    repo,
+    path: providerPath,
+    packages: packages.map(({ manifest }) => ({ name: manifest.name, version: manifest.version })),
+    warnings,
+  };
+  if (process.env.STATUS_FILE) writeFileSync(process.env.STATUS_FILE, `${JSON.stringify(status, null, 2)}\n`);
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, statusSummary(status));
+}
+
+function statusSummary(status) {
+  const rows = [
+    ...status.packages.map((pkg) => ["API pages", "✅", `${pkg.name} ${pkg.version}`]),
+    ...status.warnings.map(({ check, message }) => [check, "⚠️", message]),
+  ];
+  if (!status.warnings.some(({ check }) => check === "Guide")) rows.push(["Guide", "✅", status.path]);
+  return [
+    `### Website status for ${status.repo}`,
+    "",
+    "| Check | Status | Details |",
+    "|---|---|---|",
+    ...rows.map((row) => `| ${row.map((cell) => String(cell).replaceAll("|", "\\|")).join(" | ")} |`),
+    "",
+  ].join("\n");
+}
 
 // TypeScript: TypeDoc over the published .d.ts files, never the source, so the reference shows
 // exactly what a consumer gets. Peer dependencies aren't installed, hence skipErrorChecking.
@@ -139,8 +179,6 @@ function writeIndex(index) {
       "Generated from the type declarations each release ships.",
       "",
       ...(rows.length > 0 ? ["| Package | Version |", "| --- | --- |", ...rows] : ["Nothing generated yet: it appears with the next release."]),
-      "",
-      `Back to the [${title} guide](/${language.dir}/${provider}/).`,
       "",
     ].join("\n"),
   );

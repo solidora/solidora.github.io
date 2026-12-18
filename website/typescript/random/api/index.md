@@ -7,5 +7,3 @@ Generated from the type declarations each release ships.
 | Package | Version |
 | --- | --- |
 | [`@solidora/random`](./random/) | 0.2.0 |
-
-Back to the [Random guide](/typescript/random/).
