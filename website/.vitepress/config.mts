@@ -46,7 +46,7 @@ export default defineConfig({
           { text: "Overview", link: "/typescript/" },
           {
             text: "Time",
-            collapsed: false,
+            collapsed: true,
             items: [
               { text: "Guide", link: "/typescript/time/" },
               {
@@ -145,10 +145,18 @@ export default defineConfig({
           },
           {
             text: "Random",
-            collapsed: false,
+            collapsed: true,
             items: [
               { text: "Guide", link: "/typescript/random/" },
               { text: "API reference", link: "/typescript/random/api/" },
+            ],
+          },
+          {
+            text: "Cryptography",
+            collapsed: true,
+            items: [
+              { text: "Guide", link: "/typescript/cryptography/" },
+              { text: "API reference", link: "/typescript/cryptography/api/" },
             ],
           },
         ],
