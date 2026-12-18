@@ -103,8 +103,9 @@ An **adapter** connects your date library to the core without adding features. A
 ## Requirements
 
 - TypeScript 5.2 or later, with `esnext.disposable` (or `esnext`) in `lib`, or `@types/node`
+- `@solidora/time-adapter-temporal`: TypeScript 6.0 with `esnext.temporal` in `lib`, or 5.2 with your own global `Temporal` types
 - ES2022, as ESM or CommonJS
-- Node.js `^18.18.0 || >=20.4.0`, or Deno `~1.39.1 || >=1.43`
+- Node.js, Deno and Bun: see [Compatibility](/typescript/#compatibility)
 
 ## Links
 
