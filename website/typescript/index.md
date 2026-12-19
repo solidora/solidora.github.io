@@ -1,7 +1,7 @@
 # TypeScript
 
 Solidora providers for TypeScript and JavaScript are published on [npm](https://www.npmjs.com/org/solidora) and [JSR](https://jsr.io/@solidora).  
-Tree-shakable, ship as ESM / CommonJS.
+Tree-shakable, type-safe, DI-friendly, and ship as ESM / CommonJS.
 
 ## Compatibility
 
