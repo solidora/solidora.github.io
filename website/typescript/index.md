@@ -1,11 +1,11 @@
 # TypeScript
 
 Solidora providers for TypeScript and JavaScript are published on [npm](https://www.npmjs.com/org/solidora) and [JSR](https://jsr.io/@solidora).  
-They have zero runtime dependencies, ship as ESM / CommonJS, and are tree-shakable.
+Tree-shakable, ship as ESM / CommonJS.
 
 ## Compatibility
 
-All Solidora TypeScript libraries guarantee support for:
+All Solidora TypeScript libraries guarantee compatibility for:
 
 - TypeScript:  >=5.2
 - Node.js: >=20.4
