@@ -3,7 +3,18 @@
 Solidora providers for TypeScript and JavaScript are published on [npm](https://www.npmjs.com/org/solidora) and [JSR](https://jsr.io/@solidora).  
 Tree-shakable, type-safe, DI-friendly, and ship as ESM / CommonJS.
 
-## Compatibility
+## Code Quality
+
+### Quality checks
+
+All Solidora TypeScript libraries are guarantee to be:
+- Fully typed
+- Passing CodeQL
+- 100% covered by tests
+- CRAP score <= 6
+
+
+### Compatibility matrix
 
 All Solidora TypeScript libraries guarantee compatibility for:
 
