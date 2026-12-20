@@ -14,7 +14,7 @@ All Solidora TypeScript libraries are guarantee to be:
 - CRAP score <= 6
 
 
-### Compatibility matrix
+### Compatibility
 
 All Solidora TypeScript libraries guarantee compatibility for:
 
