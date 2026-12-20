@@ -1,6 +1,6 @@
 # Idle Callbacks
 
-[`@solidora/time-addon-idle`](https://www.npmjs.com/package/@solidora/time-addon-idle)
+[`@solidora/time-addon-idle`](https://npmx.dev/package/@solidora/time-addon-idle)
 adds a `scheduler.idle` facade exposing `request`, backed by the host's native
 `requestIdleCallback` on a system time provider and by an explicit `drain()`
 on a deterministic one. Like every [addon](/typescript/time/addons/) it composes in with

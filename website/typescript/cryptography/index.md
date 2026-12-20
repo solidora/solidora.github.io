@@ -5,7 +5,7 @@ replaces: "`crypto.subtle`, `crypto.getRandomValues()`"
 
 # Cryptography
 
-[`@solidora/cryptography`](https://www.npmjs.com/package/@solidora/cryptography) makes cryptography an injectable dependency. Code that hashes, authenticates, encrypts or signs receives a provider instead of calling `crypto.subtle` directly. WebCrypto in production. Deterministic in tests: declared keys and nonces, reproducible signatures.
+[`@solidora/cryptography`](https://npmx.dev/package/@solidora/cryptography) makes cryptography an injectable dependency. Code that hashes, authenticates, encrypts or signs receives a provider instead of calling `crypto.subtle` directly. WebCrypto in production. Deterministic in tests: declared keys and nonces, reproducible signatures.
 
 Zero runtime dependencies, ESM and CommonJS, tree-shakable, for Node, browsers, Deno, Bun and Workers.
 
@@ -129,4 +129,4 @@ Never use a deterministic provider in production: its keys and nonces are known.
 
 - [API reference](/typescript/cryptography/api/)
 - [Source on GitHub](https://github.com/solidora/cryptography-ts)
-- [npm](https://www.npmjs.com/package/@solidora/cryptography) and [JSR](https://jsr.io/@solidora/cryptography)
+- [npm](https://npmx.dev/package/@solidora/cryptography) and [JSR](https://jsr.io/@solidora/cryptography)

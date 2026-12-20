@@ -1,6 +1,6 @@
 # Day.js
 
-[`@solidora/time-adapter-dayjs`](https://www.npmjs.com/package/@solidora/time-adapter-dayjs)
+[`@solidora/time-adapter-dayjs`](https://npmx.dev/package/@solidora/time-adapter-dayjs)
 
 ```bash
 npm install @solidora/time @solidora/time-adapter-dayjs

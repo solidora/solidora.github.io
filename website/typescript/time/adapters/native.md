@@ -1,6 +1,6 @@
 # Native Date
 
-[`@solidora/time-adapter-native`](https://www.npmjs.com/package/@solidora/time-adapter-native)
+[`@solidora/time-adapter-native`](https://npmx.dev/package/@solidora/time-adapter-native)
 
 ```bash
 npm install @solidora/time @solidora/time-adapter-native

@@ -5,7 +5,7 @@ replaces: "`Math.random()`"
 
 # Random
 
-[`@solidora/random`](https://www.npmjs.com/package/@solidora/random) makes randomness an injectable dependency. Code that draws a number, picks an item, shuffles a list or rolls for an event receives a provider instead of calling `Math.random()`. Random or pseudo-random in production, deterministic in tests.
+[`@solidora/random`](https://npmx.dev/package/@solidora/random) makes randomness an injectable dependency. Code that draws a number, picks an item, shuffles a list or rolls for an event receives a provider instead of calling `Math.random()`. Random or pseudo-random in production, deterministic in tests.
 
 Zero runtime dependencies, ESM and CommonJS, tree-shakable, for Node, browsers, Deno and Bun.
 
@@ -175,4 +175,4 @@ export async function retry<T>(
 
 - [API reference](/typescript/random/api/)
 - [Source on GitHub](https://github.com/solidora/random-ts)
-- [npm](https://www.npmjs.com/package/@solidora/random) and [JSR](https://jsr.io/@solidora/random)
+- [npm](https://npmx.dev/package/@solidora/random) and [JSR](https://jsr.io/@solidora/random)

@@ -1,6 +1,6 @@
 # Moment.js
 
-[`@solidora/time-adapter-moment`](https://www.npmjs.com/package/@solidora/time-adapter-moment)
+[`@solidora/time-adapter-moment`](https://npmx.dev/package/@solidora/time-adapter-moment)
 
 ```bash
 npm install @solidora/time @solidora/time-adapter-moment
