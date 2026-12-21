@@ -1,6 +1,6 @@
 # Cron Schedules
 
-[`@solidora/time-addon-cron`](https://www.npmjs.com/package/@solidora/time-addon-cron)
+[`@solidora/time-addon-cron`](https://npmx.dev/package/@solidora/time-addon-cron)
 adds a `scheduler.cron` facade that runs a callback on a
 schedule described by a standard 5-field cron expression, evaluated in the
 runtime's own local timezone. Like every [addon](/typescript/time/addons/), it composes in

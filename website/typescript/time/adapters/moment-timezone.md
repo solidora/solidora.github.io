@@ -1,6 +1,6 @@
 # Moment.js + moment-timezone
 
-[`@solidora/time-adapter-moment-timezone`](https://www.npmjs.com/package/@solidora/time-adapter-moment-timezone)
+[`@solidora/time-adapter-moment-timezone`](https://npmx.dev/package/@solidora/time-adapter-moment-timezone)
 
 ```bash
 npm install @solidora/time @solidora/time-adapter-moment-timezone

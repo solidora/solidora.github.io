@@ -1,6 +1,6 @@
 # Temporal
 
-[`@solidora/time-adapter-temporal`](https://www.npmjs.com/package/@solidora/time-adapter-temporal)
+[`@solidora/time-adapter-temporal`](https://npmx.dev/package/@solidora/time-adapter-temporal)
 
 ```bash
 npm install @solidora/time @solidora/time-adapter-temporal
@@ -9,7 +9,7 @@ npm install @solidora/time @solidora/time-adapter-temporal
 Node.js and browsers don't ship the TC39 `Temporal` proposal natively yet,
 so `adapter-temporal` assumes a global `Temporal` is already available —
 seed it once at your app's/test's entry point with
-[`@js-temporal/polyfill`](https://www.npmjs.com/package/@js-temporal/polyfill)
+[`@js-temporal/polyfill`](https://npmx.dev/package/@js-temporal/polyfill)
 until it lands natively:
 
 ```ts

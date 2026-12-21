@@ -1,6 +1,6 @@
 # ETA Estimates
 
-[`@solidora/time-addon-eta`](https://www.npmjs.com/package/@solidora/time-addon-eta)
+[`@solidora/time-addon-eta`](https://npmx.dev/package/@solidora/time-addon-eta)
 adds an `.eta` facade that estimates when a job will
 finish and notifies you with a snapshot as it goes. Like every
 [addon](/typescript/time/addons/) it composes in with `.use(addon)` and ships two entry

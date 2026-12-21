@@ -22,7 +22,7 @@ codebase, and which support real IANA timezones vs. UTC-only.
 
 Want to extend a time provider with extra functionality instead of a new
 date library? See [Addons](/typescript/time/addons/) — e.g.
-[`@solidora/time-addon-animation-frame`](https://www.npmjs.com/package/@solidora/time-addon-animation-frame).
+[`@solidora/time-addon-animation-frame`](https://npmx.dev/package/@solidora/time-addon-animation-frame).
 
 ## Requirements
 

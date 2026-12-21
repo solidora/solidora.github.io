@@ -1,6 +1,6 @@
 # Compatibility Layer
 
-[`@solidora/time-addon-compat`](https://www.npmjs.com/package/@solidora/time-addon-compat)
+[`@solidora/time-addon-compat`](https://npmx.dev/package/@solidora/time-addon-compat)
 adds a `.compat` facade exposing native-style `setTimeout`/`setInterval`/`queueMicrotask`
 call signatures on top of a time provider's own timers, plus a `performance`
 object with the members of the `performance` global. Each global keeps its

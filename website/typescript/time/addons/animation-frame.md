@@ -1,6 +1,6 @@
 # Animation Frames
 
-[`@solidora/time-addon-animation-frame`](https://www.npmjs.com/package/@solidora/time-addon-animation-frame)
+[`@solidora/time-addon-animation-frame`](https://npmx.dev/package/@solidora/time-addon-animation-frame)
 adds a `scheduler.animation` facade exposing `scheduleFrame`, backed by the host's
 real display refresh on a system time provider and by simulated frames on a
 deterministic one. Like every [addon](/typescript/time/addons/) it composes in with

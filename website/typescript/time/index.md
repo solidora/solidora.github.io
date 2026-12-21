@@ -7,7 +7,7 @@ replaces: "`Date`, `setTimeout`, `setInterval`, `performance`, `queueMicrotask`"
 
 **Solid clock. Own time. Better tests.**
 
-[`@solidora/time`](https://www.npmjs.com/package/@solidora/time) is a plain, DI-friendly object that makes time an explicit dependency: a clock, a converter, a scheduler and timings, swappable per call site. In a test, time only moves when your test moves it, and only inside the test that moves it. No global patch, no restore step.
+[`@solidora/time`](https://npmx.dev/package/@solidora/time) is a plain, DI-friendly object that makes time an explicit dependency: a clock, a converter, a scheduler and timings, swappable per call site. In a test, time only moves when your test moves it, and only inside the test that moves it. No global patch, no restore step.
 
 It is date-library agnostic, has zero runtime dependencies, and is [several times faster](https://github.com/solidora/time-ts/blob/main/BENCHMARK.md) than Jest or Sinon fake timers.
 
@@ -101,9 +101,9 @@ interface ITimeProvider<TDate> extends IHasAbortSignal, IDisposable {
 
 An **adapter** connects your date library to the core without adding features. An **addon** adds features.
 
-**Adapters:** [Day.js](https://www.npmjs.com/package/@solidora/time-adapter-dayjs), [Luxon](https://www.npmjs.com/package/@solidora/time-adapter-luxon), [Moment.js](https://www.npmjs.com/package/@solidora/time-adapter-moment), [Moment.js with time zones](https://www.npmjs.com/package/@solidora/time-adapter-moment-timezone), [native `Date`](https://www.npmjs.com/package/@solidora/time-adapter-native), [Temporal](https://www.npmjs.com/package/@solidora/time-adapter-temporal).
+**Adapters:** [Day.js](https://npmx.dev/package/@solidora/time-adapter-dayjs), [Luxon](https://npmx.dev/package/@solidora/time-adapter-luxon), [Moment.js](https://npmx.dev/package/@solidora/time-adapter-moment), [Moment.js with time zones](https://npmx.dev/package/@solidora/time-adapter-moment-timezone), [native `Date`](https://npmx.dev/package/@solidora/time-adapter-native), [Temporal](https://npmx.dev/package/@solidora/time-adapter-temporal).
 
-**Addons:** [animation frame](https://www.npmjs.com/package/@solidora/time-addon-animation-frame), [compat](https://www.npmjs.com/package/@solidora/time-addon-compat), [cron](https://www.npmjs.com/package/@solidora/time-addon-cron), [ETA](https://www.npmjs.com/package/@solidora/time-addon-eta), [idle](https://www.npmjs.com/package/@solidora/time-addon-idle).
+**Addons:** [animation frame](https://npmx.dev/package/@solidora/time-addon-animation-frame), [compat](https://npmx.dev/package/@solidora/time-addon-compat), [cron](https://npmx.dev/package/@solidora/time-addon-cron), [ETA](https://npmx.dev/package/@solidora/time-addon-eta), [idle](https://npmx.dev/package/@solidora/time-addon-idle).
 
 ## Requirements
 

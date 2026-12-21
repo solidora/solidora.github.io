@@ -1,6 +1,6 @@
 # Luxon
 
-[`@solidora/time-adapter-luxon`](https://www.npmjs.com/package/@solidora/time-adapter-luxon)
+[`@solidora/time-adapter-luxon`](https://npmx.dev/package/@solidora/time-adapter-luxon)
 
 ```bash
 npm install @solidora/time @solidora/time-adapter-luxon
