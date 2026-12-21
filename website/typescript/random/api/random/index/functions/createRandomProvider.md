@@ -4,8 +4,9 @@
 
 > **createRandomProvider**(): [`IRandomProviderBuilder`](../interfaces/IRandomProviderBuilder.md)
 
-Starts building a random provider drawing from the system: `crypto.getRandomValues` when the
-runtime has it, else `Math.random`. Not meant for cryptographic use.
+Starts building a native random provider: `asNative()` draws from `bestEffortRandomSource`,
+`asNative((native) => native.withSource(source))` only from the source it sets, and
+`asNative().conformTo("secure")` only from `cryptoRandomSource`.
 
 ## Returns
 

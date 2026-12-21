@@ -15,6 +15,7 @@ Draws numbers, picks values, shuffles arrays and decides events, one or several 
 
 ## Extended by
 
+- [`ISecureRandomProvider`](ISecureRandomProvider.md)
 - [`ISeededRandomProvider`](../../deterministic/interfaces/ISeededRandomProvider.md)
 
 ## Methods

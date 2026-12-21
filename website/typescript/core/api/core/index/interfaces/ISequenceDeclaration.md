@@ -1,4 +1,4 @@
-[@solidora/core](../index.md) / ISequenceDeclaration
+[@solidora/core](../../index.md) / [index](../index.md) / ISequenceDeclaration
 
 # Interface: ISequenceDeclaration\<T\>
 

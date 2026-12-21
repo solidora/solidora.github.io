@@ -6,6 +6,14 @@ An authenticated encryption algorithm, self-contained like `IHashAlgorithm`.
 
 ## Properties
 
+### keyBytes
+
+> `readonly` **keyBytes**: `number`
+
+Length of a raw key in bytes.
+
+***
+
 ### name
 
 > `readonly` **name**: `string`

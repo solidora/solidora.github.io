@@ -6,4 +6,4 @@ Generated from the type declarations each release ships.
 
 | Package | Version |
 | --- | --- |
-| [`@solidora/cryptography`](./cryptography/) | 0.1.0 |
+| [`@solidora/cryptography`](./cryptography/) | 0.2.0 |
