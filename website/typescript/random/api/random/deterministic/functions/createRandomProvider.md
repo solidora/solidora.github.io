@@ -4,7 +4,7 @@
 
 > **createRandomProvider**(): [`IDeterministicRandomProviderBuilder`](../interfaces/IDeterministicRandomProviderBuilder.md)
 
-Starts building a deterministic random provider: fixed, sequential or seeded.
+Starts building a deterministic random provider: arranged, or driven by a seed.
 
 ## Returns
 

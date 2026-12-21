@@ -16,7 +16,7 @@ What a seeded provider was built with.
 
 > **get** **algorithm**(): [`IPseudoRandomAlgorithm`](IPseudoRandomAlgorithm.md)
 
-The algorithm given to `withAlgorithm()`, `sfc32` by default.
+The algorithm given to `asDrivenBy()`, `sfc32` by default.
 
 ##### Returns
 
@@ -30,7 +30,7 @@ The algorithm given to `withAlgorithm()`, `sfc32` by default.
 
 > **get** **seed**(): `string` \| `number`
 
-The seed given to `withSeed()`, `0` by default.
+The seed given to `asDrivenBy()`.
 
 ##### Returns
 
