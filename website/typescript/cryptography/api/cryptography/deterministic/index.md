@@ -3,15 +3,24 @@
 # deterministic
 
 Deterministic cryptography providers, for tests: declare the bytes, nonces and keys they
-return; hashing, authentication codes, encryption, verification, import and export run the
+return (`asArranged()`), or derive them from a byte source (`asDrivenBy()`); hashing, authentication codes, encryption, verification, import and export run the
 real algorithms, and ECDSA P-256 signs as RFC 6979 specifies, so every output is reproducible.
 Never use them in production: their keys and nonces are known.
 
 ## Interfaces
 
+- [IArrangedCryptographyOptions](interfaces/IArrangedCryptographyOptions.md)
+- [IArrangedCryptographyProviderBuilder](interfaces/IArrangedCryptographyProviderBuilder.md)
 - [IDeterministicCryptographyProviderBuilder](interfaces/IDeterministicCryptographyProviderBuilder.md)
+- [IDrivenCryptographyOptions](interfaces/IDrivenCryptographyOptions.md)
+- [IDrivenCryptographyProviderBuilder](interfaces/IDrivenCryptographyProviderBuilder.md)
+- [ISourceDrivenCryptographyOptions](interfaces/ISourceDrivenCryptographyOptions.md)
 - [ITestSigningKeyPair](interfaces/ITestSigningKeyPair.md)
 - [ITestSigningKeyPairs](interfaces/ITestSigningKeyPairs.md)
+
+## Type Aliases
+
+- [IRandomByteGenerator](type-aliases/IRandomByteGenerator.md)
 
 ## Variables
 
@@ -209,9 +218,21 @@ Re-exports [IMessageAuthentication](../index/interfaces/IMessageAuthentication.m
 
 ***
 
-### ISecureByteGenerator
+### ISecureRandomByteGenerator
 
-Re-exports [ISecureByteGenerator](../index/interfaces/ISecureByteGenerator.md)
+Re-exports [ISecureRandomByteGenerator](../index/interfaces/ISecureRandomByteGenerator.md)
+
+***
+
+### ISecureRandomness
+
+Re-exports [ISecureRandomness](../index/interfaces/ISecureRandomness.md)
+
+***
+
+### ISequenceOptions
+
+Renames and re-exports [IRandomByteGenerator](type-aliases/IRandomByteGenerator.md)
 
 ***
 
@@ -272,6 +293,12 @@ Re-exports [ISigningPublicKeyExporter](../index/interfaces/ISigningPublicKeyExpo
 ### ISigningPublicKeyImporter
 
 Re-exports [ISigningPublicKeyImporter](../index/interfaces/ISigningPublicKeyImporter.md)
+
+***
+
+### SequenceExhaustionBehavior
+
+Renames and re-exports [IRandomByteGenerator](type-aliases/IRandomByteGenerator.md)
 
 ***
 

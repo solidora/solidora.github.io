@@ -6,14 +6,6 @@ All roles, one group each. Inject the whole provider, a group, or a single role.
 
 ## Properties
 
-### bytes
-
-> `readonly` **bytes**: [`ISecureByteGenerator`](ISecureByteGenerator.md)
-
-Secure random bytes.
-
-***
-
 ### encryption
 
 > `readonly` **encryption**: [`IEncryption`](IEncryption.md)
@@ -35,6 +27,14 @@ Hashing.
 > `readonly` **messageAuthentication**: [`IMessageAuthentication`](IMessageAuthentication.md)
 
 Message authentication codes (HMAC).
+
+***
+
+### secureRandomness
+
+> `readonly` **secureRandomness**: [`ISecureRandomness`](ISecureRandomness.md)
+
+Secure randomness.
 
 ***
 
