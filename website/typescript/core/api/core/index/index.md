@@ -3,11 +3,13 @@
 # index
 
 Shared building blocks of the solidora providers: declared sequences and their readers, with
-the same `whenExhausted` options and error texts in every provider, and the secure random
-source mark that tells native secure bytes apart from deterministic ones.
+the same `whenExhausted` options and error texts in every provider, the random byte generator
+types, and the secure random source mark that tells native secure bytes apart from
+deterministic ones.
 
 ## Interfaces
 
+- [IRandomByteGenerator](interfaces/IRandomByteGenerator.md)
 - [ISecureRandomByteGenerator](interfaces/ISecureRandomByteGenerator.md)
 - [ISecureRandomSource](interfaces/ISecureRandomSource.md)
 - [ISequenceDeclaration](interfaces/ISequenceDeclaration.md)
