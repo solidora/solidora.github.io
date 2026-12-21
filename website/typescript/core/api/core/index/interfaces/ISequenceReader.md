@@ -1,4 +1,4 @@
-[@solidora/core](../index.md) / ISequenceReader
+[@solidora/core](../../index.md) / [index](../index.md) / ISequenceReader
 
 # Interface: ISequenceReader\<T\>
 
