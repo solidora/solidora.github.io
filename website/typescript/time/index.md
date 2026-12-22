@@ -1,5 +1,4 @@
 ---
-order: 1
 replaces: "`Date`, `setTimeout`, `setInterval`, `performance`, `queueMicrotask`"
 ---
 
@@ -9,7 +8,7 @@ replaces: "`Date`, `setTimeout`, `setInterval`, `performance`, `queueMicrotask`"
 
 [`@solidora/time`](https://npmx.dev/package/@solidora/time) is a plain, DI-friendly object that makes time an explicit dependency: a clock, a converter, a scheduler and timings, swappable per call site. In a test, time only moves when your test moves it, and only inside the test that moves it. No global patch, no restore step.
 
-It is date-library agnostic, has zero runtime dependencies, and is [several times faster](https://github.com/solidora/time-ts/blob/main/BENCHMARK.md) than Jest or Sinon fake timers.
+It is date-library agnostic, has no third-party runtime dependencies, and is [several times faster](https://github.com/solidora/time-ts/blob/main/BENCHMARK.md) than Jest or Sinon fake timers.
 
 ::: tip Full documentation
 The [full guide](/typescript/time/guide/) covers clock strategies, adapters, addons, dependency injection and migration.
@@ -38,7 +37,7 @@ Swap `adapter-native` for `adapter-dayjs`, `adapter-luxon`, `adapter-moment`, `a
 import { createTimeProvider, type ITimeProvider } from "@solidora/time";
 import { adapter } from "@solidora/time-adapter-native";
 
-const timeProvider = createTimeProvider.for(adapter).create();
+const timeProvider = createTimeProvider(adapter).asNative().create();
 
 class UserService {
   constructor(private readonly timeProvider: ITimeProvider<Date>) {}
@@ -52,11 +51,13 @@ class UserService {
 ```ts
 // TEST: the deterministic runtime
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native/deterministic";
+import { adapter } from "@solidora/time-adapter-native";
 
 it("sets the creation date to now", () => {
   const now = "2026-01-01T00:00:00.000Z";
-  using timeProvider = createTimeProvider.for(adapter).asManual().withInitialTime(now).create();
+  using timeProvider = createTimeProvider(adapter)
+    .asManual((manual) => manual.withInitialTime(now))
+    .create();
 
   expect(new UserService(timeProvider).createUser().createdAt).toEqual(new Date(now));
 });
@@ -66,19 +67,20 @@ it("sets the creation date to now", () => {
 
 | Strategy | Behavior | Typical use |
 | --- | --- | --- |
-| System | Real time, real timers | Production |
-| Fixed | Always the same instant, timers never fire | Frozen single-instant tests |
+| Native | Real time, real timers | Production |
+| Fixed | Always the same instant, scheduling a timer throws | Frozen single-instant tests |
 | Manual | Advances only when told to | Timer, retry and simulation tests |
-| Sequential | Returns a predefined sequence of instants | Tests asserting on changing timestamps |
+| Sequential | Returns the instants you declare, in order | Tests asserting on changing timestamps |
 
 ```ts
-createTimeProvider.for(adapter).asFixed().withFixedTime("2026-01-01T00:00Z").create();
-createTimeProvider.for(adapter).asManual().withInitialTime("2026-01-01T00:00Z").create();
-createTimeProvider
-  .for(adapter)
-  .asSequential()
-  .withSequentialTime("2026-01-01T00:01Z")
-  .withSequentialTime(1767225720000)
+createTimeProvider(adapter)
+  .asArranged((arrange) => arrange.withFixedTime("2026-01-01T00:00Z"))
+  .create();
+createTimeProvider(adapter)
+  .asManual((manual) => manual.withInitialTime("2026-01-01T00:00Z"))
+  .create();
+createTimeProvider(adapter)
+  .asArranged((arrange) => arrange.withTimeSequence(["2026-01-01T00:01Z", 1767225720000]))
   .create();
 ```
 

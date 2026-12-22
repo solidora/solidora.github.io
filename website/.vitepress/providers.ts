@@ -4,10 +4,9 @@
 //   website/<language>/<provider>/index.md           the guide (optional)
 //   website/<language>/<provider>/api/packages.json  written by scripts/api-docs.mjs (optional)
 //
-// A guide gives the title (its first `# heading`) and, in its front matter, `order` (position in
-// the sidebar and the packages table) and `replaces` (Markdown, for the packages table). Without a
-// guide, the title comes from the folder name, `replaces` stays empty, and the provider goes after
-// the ones that have a guide.
+// A guide gives the title (its first `# heading`) and, in its front matter, `replaces` (Markdown,
+// for the packages table). Without a guide, the title comes from the folder name and `replaces`
+// stays empty. Providers are sorted by title.
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -24,7 +23,6 @@ export interface Provider {
   packageName?: string;
   /** Markdown: what the provider makes injectable. */
   replaces?: string;
-  order: number;
 }
 
 const websiteDir = resolve(__dirname, "..");
@@ -53,10 +51,9 @@ export function discoverProviders(language: string): Provider[] {
       api: existsSync(packagesFile) ? `${base}api/` : undefined,
       packageName: packageName ?? guide?.packageName,
       replaces: guide?.frontmatter.replaces,
-      order: Number(guide?.frontmatter.order ?? Number.POSITIVE_INFINITY),
     });
   }
-  return providers.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+  return providers.sort((a, b) => a.title.localeCompare(b.title));
 }
 
 function readGuide(file: string) {

@@ -29,16 +29,15 @@ durations the way `epochArithmetic` does for epoch instants.
 
 ## Backed by the clock strategy
 
-- **System** — marks and measures go to the host's real `performance`
+- **Native** — marks and measures go to the host's real `performance`
   timeline. It is shared by the whole process: a mark recorded here is visible
   to `performance.getEntries()`, and `timings.entries()` lists marks and
   measures other code recorded there too.
 - **Manual** — the time provider keeps its own list, and `monotonicNow()`
   follows the clock: it starts at `0` when the time provider is created, and
   `moveBy()` moves it. A [snap](/typescript/time/guide/moving-the-clock) moves only the wall
-  clock, so a measure is never negative. The deprecated `advance()` with a
-  negative value still moves it backward.
-- **Sequential** — `monotonicNow()` follows the queued instants. Recording a
+  clock, so a measure is never negative.
+- **Sequential** — `monotonicNow()` follows the declared instants. Recording a
   mark doesn't consume one, since it reads the clock the side-effect-free way
   `timestampNow()` does. Only `utcNow()`/`localNow()` move to the next instant.
 - **Fixed** — time never moves, so every mark sits at `0` and every measure
@@ -51,9 +50,9 @@ This makes a measured duration something a test can assert exactly:
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native/deterministic";
+import { adapter } from "@solidora/time-adapter-native";
 
-using timeProvider = createTimeProvider.for(adapter).asManual().create();
+using timeProvider = createTimeProvider(adapter).asManual().create();
 
 timeProvider.timings.mark("start");
 timeProvider.clock.moveBy({ seconds: 2 });

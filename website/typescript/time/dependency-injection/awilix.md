@@ -22,7 +22,7 @@ export class ReminderService {
 }
 
 export const container = createContainer({ strict: true }).register({
-  timeProvider: asFunction(() => createTimeProvider.for(adapter).create())
+  timeProvider: asFunction(() => createTimeProvider(adapter).asNative().create())
     .singleton()
     .disposer((timeProvider) => timeProvider.dispose()),
   reminders: asClass(ReminderService),

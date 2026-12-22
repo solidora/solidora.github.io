@@ -23,7 +23,7 @@ export class ReminderService {
 export const container = new Container();
 container
   .bind<IUtcOnlyTimeProvider<Date>>(TIME_PROVIDER)
-  .toDynamicValue(() => createTimeProvider.for(adapter).create())
+  .toDynamicValue(() => createTimeProvider(adapter).asNative().create())
   .inSingletonScope()
   .onDeactivation((timeProvider) => timeProvider.dispose());
 container.bind(ReminderService).toSelf();

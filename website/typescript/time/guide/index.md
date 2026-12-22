@@ -27,7 +27,7 @@ Mocking `Date` (or `sinon`/`jest` fake timers) patches a global. Every piece
 of code that touches the clock during that test is affected, whether or not
 it's under test, and every test file has to remember to install and restore
 the patch. `@solidora/time` instead makes the clock a constructor argument —
-production code takes an `ITimeProvider`, and swaps a **system** clock for a
+production code takes an `ITimeProvider`, and swaps a **native** clock for a
 **manual** or **sequential** one only in the tests that need deterministic
 time.
 
@@ -39,15 +39,14 @@ through, so `clock.utcNow()` and `converter.convertToLocal()` come back typed as
 a native `Date`, a Luxon `DateTime`, a `Temporal.ZonedDateTime`, or
 whichever adapter you picked — no casts required.
 
-Mixing incompatible pieces — a `/deterministic` adapter with the system `createTimeProvider`, or
-calling `withTimezone()` on a UTC-only adapter — is a compile error, not
-something you find out at runtime.
+Mistakes such as calling `withTimezone()` on a UTC-only adapter, or forgetting to declare
+a time in `asArranged()`, are compile errors, not something you find out at runtime.
 
 See [Mental Model](/typescript/time/guide/mental-model) for how the type-level guarantees are structured.
 
-## Zero runtime dependencies
+## No third-party dependencies
 
-`@solidora/time` ships no runtime dependencies of its own. Each adapter depends only on core and the
+The only runtime dependency of `@solidora/time` is `@solidora/core`, which has none. Each adapter depends only on core and the
 one date library it adapts — see the
 [ARCHITECTURE.md](https://github.com/solidora/time-ts/blob/main/ARCHITECTURE.md#tree-shaking)
 documentation for more details.
@@ -56,12 +55,12 @@ documentation for more details.
 
 | Strategy       | Kind          | Behavior                              | Typical use                                                                                                          |
 | -------------- | ------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| **System**     | Live          | System time, real timers              | Production                                                                                                           |
-| **Fixed**      | Deterministic | Always the same instant               | Explicit single-instant tests intent                                                                                 |
+| **Native**     | Live          | Real time, real timers                | Production                                                                                                           |
+| **Fixed**      | Deterministic | Always the same instant, no timers    | Explicit single-instant tests intent                                                                                 |
 | **Manual**     | Deterministic | Advances only when told to            | Majority of time-related tests, timer/retry logic tests, simulation                                                  |
-| **Sequential** | Deterministic | Returns a predefined instant sequence | Fine-grained time changes accross multiple time reads that couldn't be simulated withing the scope of a manual clock |
+| **Sequential** | Deterministic | Returns a predefined instant sequence | Fine-grained time changes across multiple time reads that couldn't be simulated within the scope of a manual clock |
 
-**System** lives behind `@solidora/time` entry point.  
+**Native** lives behind the `@solidora/time` entry point.  
 **Fixed**, **Manual**, and **Sequential**
 live behind the separate `@solidora/time/deterministic` entry point.  
 Tree-shaking ensures a production bundle never pulls in test-only code — see

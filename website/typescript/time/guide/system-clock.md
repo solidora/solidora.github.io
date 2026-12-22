@@ -1,6 +1,6 @@
-# System Clock
+# Native Clock
 
-Built by `.create()` from `@solidora/time` — the default, production
+Built by `asNative()` from `@solidora/time`, the production
 entry point. `clock.utcNow()` and `clock.localNow()` return the real current
 time, and `timers` methods (`once`, `every`, `recurring`, `wait`) run on the real, native
 timers.
@@ -9,7 +9,7 @@ timers.
 import { createTimeProvider } from "@solidora/time";
 import { adapter } from "@solidora/time-adapter-native";
 
-const timeProvider = createTimeProvider.for(adapter).create();
+const timeProvider = createTimeProvider(adapter).asNative().create();
 
 timeProvider.clock.utcNow(); // real "now", as a Date
 timeProvider.scheduler.timers.once({ seconds: 1 }, () => console.log("fired")); // fires ~1s later, for real

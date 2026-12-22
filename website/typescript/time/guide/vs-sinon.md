@@ -31,7 +31,7 @@ import sinon from "sinon";
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native/deterministic";
+import { adapter } from "@solidora/time-adapter-native";
 import type { IUtcOnlyTimeProvider } from "@solidora/time";
 ```
 
@@ -105,7 +105,7 @@ it("sends the reminder after 5 minutes", () => {
 
 ```ts
 it("sends the reminder after 5 minutes", () => {
-  using timeProvider = createTimeProvider.for(adapter).asManual().create();
+  using timeProvider = createTimeProvider(adapter).asManual().create();
   let sent = 0;
   scheduleReminder(timeProvider, () => sent++);
 
@@ -181,7 +181,7 @@ it("polls four times in two minutes", () => {
 
 ```ts
 it("polls four times in two minutes", () => {
-  using timeProvider = createTimeProvider.for(adapter).asManual().create();
+  using timeProvider = createTimeProvider(adapter).asManual().create();
   let polls = 0;
   startPolling(timeProvider, () => polls++);
 
@@ -255,10 +255,8 @@ it("stamps the order", () => {
 ```ts
 it("stamps the order", () => {
   const now = new Date("2026-01-01");
-  using timeProvider = createTimeProvider
-    .for(adapter)
-    .asFixed()
-    .withFixedTime(now)
+  using timeProvider = createTimeProvider(adapter)
+    .asArranged((arrange) => arrange.withFixedTime(now))
     .create();
 
   expect(createOrder(timeProvider).createdAt).toEqual(now);
@@ -340,7 +338,7 @@ it("retries three times", () => {
 
 ```ts
 it("retries three times", () => {
-  using timeProvider = createTimeProvider.for(adapter).asManual().create();
+  using timeProvider = createTimeProvider(adapter).asManual().create();
   let attempts = 0;
   retry(timeProvider, () => attempts++);
 
@@ -421,7 +419,7 @@ it("loads after a second", async () => {
 
 ```ts
 it("loads after a second", async () => {
-  using timeProvider = createTimeProvider.for(adapter).asManual().create();
+  using timeProvider = createTimeProvider(adapter).asManual().create();
   const result = loadLater(timeProvider, () => "loaded");
 
   timeProvider.clock.moveBy({ seconds: 1 });
@@ -488,11 +486,8 @@ Not supported.
 
 ```ts
 it("publishes after saving", () => {
-  using timeProvider = createTimeProvider
-    .for(adapter)
-    .asSequential()
-    .withSequentialTime(0)
-    .withSequentialTime(250)
+  using timeProvider = createTimeProvider(adapter)
+    .asArranged((arrange) => arrange.withTimeSequence([0, 250]))
     .create();
 
   expect(publish(timeProvider)).toEqual({
@@ -568,7 +563,7 @@ it("checks once after sleeping", () => {
 
 ```ts
 it("checks once after sleeping", () => {
-  using timeProvider = createTimeProvider.for(adapter).asManual().create();
+  using timeProvider = createTimeProvider(adapter).asManual().create();
   let checks = 0;
   startChecking(timeProvider, () => checks++);
 
@@ -630,7 +625,7 @@ it("saves the user", async () => {
 
 ```ts
 it("saves the user", async () => {
-  using timeProvider = createTimeProvider.for(adapter).asManual().create();
+  using timeProvider = createTimeProvider(adapter).asManual().create();
   const saved = await db.save(user);
 
   expect(saved).toEqual(user);
@@ -645,7 +640,7 @@ it("saves the user", async () => {
 `spin` redraws on every frame. Sinon fakes `requestAnimationFrame` only where
 the host has one, such as a browser, and fires frames on a 16ms grid, so a
 second holds 62 of them. The [animation-frame addon](/typescript/time/addons/animation-frame)
-runs at 60 frames per second by default, and `withHostFramesRate()` sets another
+runs at 60 frames per second by default, and its `hostFramesRate` option sets another
 rate.
 
 <div class="tp-compare">
@@ -679,7 +674,7 @@ it("draws a second of frames", () => {
 import { addon } from "@solidora/time-addon-animation-frame/deterministic";
 
 it("draws a second of frames", () => {
-  using timeProvider = createTimeProvider.for(adapter).use(addon).asManual().create();
+  using timeProvider = createTimeProvider(adapter).use(addon()).asManual().create();
   const { animation } = timeProvider.scheduler;
   let frames = 0;
   const spin = () => {
@@ -732,7 +727,7 @@ it("prefetches when idle", () => {
 import { addon } from "@solidora/time-addon-idle/deterministic";
 
 it("prefetches one page per idle period", () => {
-  using timeProvider = createTimeProvider.for(adapter).use(addon).asManual().create();
+  using timeProvider = createTimeProvider(adapter).use(addon()).asManual().create();
   const { idle } = timeProvider.scheduler;
   const done: string[] = [];
   for (const url of ["/a", "/b"]) {
@@ -794,7 +789,7 @@ it("runs microtasks between timers", () => {
 
 ```ts
 it("runs a queued microtask", () => {
-  using timeProvider = createTimeProvider.for(adapter).asManual().create();
+  using timeProvider = createTimeProvider(adapter).asManual().create();
   const { microtasks } = timeProvider.scheduler;
   const log: string[] = [];
   microtasks.queue(() => log.push("m"));
@@ -805,7 +800,7 @@ it("runs a queued microtask", () => {
 });
 
 it("runs microtasks between timers", () => {
-  using timeProvider = createTimeProvider.for(adapter).asManual().create();
+  using timeProvider = createTimeProvider(adapter).asManual().create();
   const { timers, microtasks } = timeProvider.scheduler;
   const log: string[] = [];
   timers.once({ milliseconds: 10 }, () => {

@@ -4,14 +4,14 @@
 adds a `scheduler.animation` facade exposing `scheduleFrame`, backed by the host's
 real display refresh on a system time provider and by simulated frames on a
 deterministic one. Like every [addon](/typescript/time/addons/) it composes in with
-`.use(addon)` and ships two entry points:
+`.use(addon())` and ships two entry points:
 
 ```ts
 import { createTimeProvider } from "@solidora/time";
 import { adapter } from "@solidora/time-adapter-native";
 import { addon } from "@solidora/time-addon-animation-frame";
 
-const timeProvider = createTimeProvider.for(adapter).use(addon).create();
+const timeProvider = createTimeProvider(adapter).use(addon()).asNative().create();
 
 const handle = timeProvider.scheduler.animation.scheduleFrame(() => draw());
 handle.dispose();
@@ -33,13 +33,11 @@ waiting and no dependence on a display:
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native/deterministic";
+import { adapter } from "@solidora/time-adapter-native";
 import { addon } from "@solidora/time-addon-animation-frame/deterministic";
 
-const timeProvider = createTimeProvider
-  .for(adapter)
-  .use(addon)
-  .withHostFramesRate(90) // simulate 90 FPS instead of the default 60
+const timeProvider = createTimeProvider(adapter)
+  .use(addon({ hostFramesRate: 90 })) // simulate 90 FPS instead of the default 60
   .asManual()
   .create();
 
@@ -50,12 +48,11 @@ const tick = () => {
 };
 timeProvider.scheduler.animation.scheduleFrame(tick);
 
-timeProvider.clock.moveBy({ milliseconds: 100 }); // ~9 frames at 90 FPS
+timeProvider.clock.moveBy({ milliseconds: 100 }); // 8 frames at 90 FPS
 ```
 
-`.withHostFramesRate(rate)` is contributed by the deterministic addon and
-chains directly off `.use(addon)`, before you pick a strategy. It defaults to
-`60` and throws on a rate that is zero or negative.
+`hostFramesRate` is an option of the deterministic addon. It defaults to `60`, and
+`addon()` throws on a rate that is zero or negative.
 
 `scheduler.animation.pendingCount` counts the frames waiting to fire. Frames
 are not timers: `scheduler.timers.pendingCount`, `moveTo("nextTimer")` and
@@ -64,7 +61,7 @@ are not timers: `scheduler.timers.pendingCount`, `moveTo("nextTimer")` and
 
 ## Where the API isn't available
 
-The system addon constructs its timer eagerly and **throws** if the host has
+The native addon **throws** if the host has
 no `requestAnimationFrame`/`cancelAnimationFrame` — plain Node.js, for instance.
 That surfaces at `.create()`, not at the first frame request. The deterministic
 addon never touches the host API, so it works everywhere, which is what makes
@@ -72,17 +69,22 @@ animation logic testable off a browser.
 
 ## Composing two independently configured instances
 
-`addon` is a factory function: every call returns a fresh builder, so two
-time providers configured with different frame rates never share state —
-just call `.use(addon)` once per `@solidora/time`:
+`addon` is a factory function: every call returns a fresh addon, so two
+time providers with different frame rates never share state:
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native/deterministic";
+import { adapter } from "@solidora/time-adapter-native";
 import { addon } from "@solidora/time-addon-animation-frame/deterministic";
 
-const fast = createTimeProvider.for(adapter).use(addon).withHostFramesRate(120).asManual().create();
-const slow = createTimeProvider.for(adapter).use(addon).withHostFramesRate(24).asManual().create();
+const fast = createTimeProvider(adapter)
+  .use(addon({ hostFramesRate: 120 }))
+  .asManual()
+  .create();
+const slow = createTimeProvider(adapter)
+  .use(addon({ hostFramesRate: 24 }))
+  .asManual()
+  .create();
 ```
 
 ## The types
@@ -99,29 +101,24 @@ import type {
   WithAnimationFrameApi,
 } from "@solidora/time-addon-animation-frame";
 
-function animate(tp: ITimeProvider<Date> & WithAnimationFrameApi) {
+function animate(tp: ITimeProvider<Date> & WithAnimationFrameApi<Date>) {
   tp.scheduler.animation.scheduleFrame(() => {});
 }
 ```
 
-The implementation classes are exported too, for the rare case of building a
-facade outside the addon pipeline: `SystemAnimationFrameScheduler` from the
-root entry point, and `DeterministicAnimationFrameScheduler` from
-`/deterministic`, which exposes a readable and writable `hostFramesRate`.
 From `/deterministic`, `IAnimationFrameApi` and `WithAnimationFrameApi` add
 `pendingCount`.
 
 ## With the compat addon
 
-Compose [`addon-compat`](/typescript/time/addons/compat) before this one and it also gets
-`requestAnimationFrame`/`cancelAnimationFrame` on its facade, delegating to
+Add [`addon-compat`](/typescript/time/addons/compat) too, in any order, and its facade also gets
+`requestAnimationFrame`/`cancelAnimationFrame`, delegating to
 `scheduleFrame` and to the handle's `dispose()`:
 
 ```ts
-const tp = createTimeProvider.for(adapter).use(compat).use(addon).create();
+const tp = createTimeProvider(adapter).use(compat()).use(addon()).asNative().create();
 tp.compat.cancelAnimationFrame(tp.compat.requestAnimationFrame(() => draw()));
 ```
 
-`WithAnimationFrameApi` declares those as an optional `compat?`, since they are
-only there when both addons are composed — and only when compat is composed
-first, because the facade they land on is its.
+The created provider's type has these two only when both addons are used. Code that receives the
+provider names them with `WithCompatAnimationFrameAliases`, from `@solidora/time-addon-compat`.

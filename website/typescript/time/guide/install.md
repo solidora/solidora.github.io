@@ -26,23 +26,17 @@ date library? See [Addons](/typescript/time/addons/) — e.g.
 
 ## Requirements
 
-- Node.js `^18.18.0 || >= 20.4.0` (the releases exposing `Symbol.dispose`,
-  which `using` relies on), or any modern browser/bundler target.
-- Deno `~1.39.1 || >= 1.43` when installing from
-  [JSR](https://jsr.io/@solidora). 1.39.1 is the first release that
-  resolves JSR package exports, and `deno check --all` needs 1.43, which is
-  where an older Deno bug on branded types was fixed.
+- Node.js, Deno, Bun, Workers and browsers: see [Compatibility](/typescript/#compatibility).
 - TypeScript is optional. To use the types: 5.2 or later, with
   `esnext.disposable` (or `esnext`) in `lib`, or `@types/node`.
-  `@solidora/time-addon-cron` needs 5.4. `@solidora/time-adapter-temporal`
-  needs 6.0 with `esnext.temporal` in `lib`, or 5.2 with your own global
-  `Temporal` types.
+  `@solidora/time-adapter-temporal` needs 6.0 with `esnext.temporal` in `lib`,
+  or 5.2 with your own global `Temporal` types.
 - JavaScript: ES2022, as ESM or CommonJS.
 
 ## Package layout
 
 ```
-@solidora/time                    abstractions, base classes, the builders
+@solidora/time                    the builders, the clocks and the types
 @solidora/time-adapter-native           native javascript Date (UTC-only)
 @solidora/time-adapter-dayjs            Day.js
 @solidora/time-adapter-luxon            Luxon

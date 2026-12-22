@@ -32,7 +32,7 @@ import { createTimeProvider } from "@solidora/time";
 import { adapter } from "@solidora/time-adapter-native";
 import { addon } from "@solidora/time-addon-compat";
 
-export const timeProvider = createTimeProvider.for(adapter).use(addon).create();
+export const timeProvider = createTimeProvider(adapter).use(addon()).asNative().create();
 ```
 
 Pick the [adapter](/typescript/time/adapters/) matching the date library you already use.
@@ -88,8 +88,6 @@ Everything the [compat addon](/typescript/time/addons/compat) covers:
 
 - `set*` and `request*` return an `IScheduledHandle` object, not a number.
   Pass it to the matching `clear*` or `cancel*` as before.
-- Compose the compat addon before `addon-animation-frame` and `addon-idle`,
-  or their methods are missing from `.compat`.
 - `Date` has no compat equivalent. Each adapter returns its own date type (a
   `Date`, a Day.js object, a Luxon `DateTime`...), so dates move straight to
   the clock in [step 2](/typescript/time/migration/time-provider-api#dates).

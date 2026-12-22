@@ -1,5 +1,4 @@
 ---
-order: 3
 replaces: "`crypto.subtle`, `crypto.getRandomValues()`"
 ---
 

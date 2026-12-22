@@ -4,14 +4,14 @@
 adds a `scheduler.idle` facade exposing `request`, backed by the host's native
 `requestIdleCallback` on a system time provider and by an explicit `drain()`
 on a deterministic one. Like every [addon](/typescript/time/addons/) it composes in with
-`.use(addon)` and ships two entry points:
+`.use(addon())` and ships two entry points:
 
 ```ts
 import { createTimeProvider } from "@solidora/time";
 import { adapter } from "@solidora/time-adapter-native";
 import { addon } from "@solidora/time-addon-idle";
 
-const timeProvider = createTimeProvider.for(adapter).use(addon).create();
+const timeProvider = createTimeProvider(adapter).use(addon()).asNative().create();
 
 const handle = timeProvider.scheduler.idle.request(() => reindexSearchCache());
 handle.dispose();
@@ -36,10 +36,10 @@ one on its own:
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native/deterministic";
+import { adapter } from "@solidora/time-adapter-native";
 import { addon } from "@solidora/time-addon-idle/deterministic";
 
-const timeProvider = createTimeProvider.for(adapter).use(addon).asManual().create();
+const timeProvider = createTimeProvider(adapter).use(addon()).asManual().create();
 
 const ran: string[] = [];
 timeProvider.scheduler.idle.request(() => ran.push("first"));
@@ -68,14 +68,12 @@ how much work one idle period lets through, so you can assert what happens
 when the host stays busy and only some of the queue drains.
 `scheduler.idle.pendingCount` counts the requests still pending.
 
-Every deterministic runtime behaves the same way here. A fixed clock is no
-exception, even though it disables the runtime's own due-draining, because
-`drain()` retrieves this addon's entries through its own tagged index rather
-than through anything the clock advances.
+A [fixed clock](/typescript/time/guide/fixed-clock) is no exception: `request()` and `drain()` work
+there too. Only a request with a `timeout` throws, since a fixed clock refuses timers.
 
 ## Where the API isn't available
 
-The system addon constructs eagerly and **throws** if the host has no
+The native addon **throws** if the host has no
 `requestIdleCallback`/`cancelIdleCallback`. Safari has no native equivalent,
 and neither does Node.js, which exposes no such global. That surfaces at
 `.create()`, not at the first request, so a host without the API fails while
@@ -103,21 +101,16 @@ function scheduleCleanup(tp: ITimeProvider<Date> & WithIdleApi) {
 the request options. From the `/deterministic` entry point, `IIdleApi` and `WithIdleApi` add
 `drain` and `pendingCount`, so a test helper that takes a time provider can drain it.
 
-The implementation classes are exported too, for the rare case of building a
-facade outside the addon pipeline: `SystemIdleScheduler` from the root entry
-point and `DeterministicIdleScheduler` from `/deterministic`.
-
 ## With the compat addon
 
-Compose [`addon-compat`](/typescript/time/addons/compat) before this one and it also gets
-`requestIdleCallback`/`cancelIdleCallback` on its facade, delegating to
+Add [`addon-compat`](/typescript/time/addons/compat) too, in any order, and its facade also gets
+`requestIdleCallback`/`cancelIdleCallback`, delegating to
 `request` and to the handle's `dispose()`:
 
 ```ts
-const tp = createTimeProvider.for(adapter).use(compat).use(addon).create();
+const tp = createTimeProvider(adapter).use(compat()).use(addon()).asNative().create();
 tp.compat.cancelIdleCallback(tp.compat.requestIdleCallback(() => reconcile()));
 ```
 
-`WithIdleApi` declares those as an optional `compat?`, since they are only there
-when both addons are composed — and only when compat is composed first, because
-the facade they land on is its.
+The created provider's type has these two only when both addons are used. Code that receives the
+provider names them with `WithCompatIdleAliases`, from `@solidora/time-addon-compat`.

@@ -4,7 +4,7 @@
 adds a `scheduler.cron` facade that runs a callback on a
 schedule described by a standard 5-field cron expression, evaluated in the
 runtime's own local timezone. Like every [addon](/typescript/time/addons/), it composes in
-with `.use(addon)` and ships two entry points — one for a system
+with `.use(addon())` and ships two entry points — one for a system
 time provider, one for a deterministic one:
 
 ```ts
@@ -12,9 +12,9 @@ import { createTimeProvider } from "@solidora/time";
 import { adapter } from "@solidora/time-adapter-dayjs";
 import { addon } from "@solidora/time-addon-cron";
 
-const timeProvider = createTimeProvider
-  .for(adapter)
-  .use(addon)
+const timeProvider = createTimeProvider(adapter)
+  .use(addon())
+  .asNative()
   .withTimezone("Europe/Paris")
   .create();
 
@@ -36,14 +36,12 @@ away — no real waiting, no flaky timing:
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native/deterministic";
+import { adapter } from "@solidora/time-adapter-native";
 import { addon } from "@solidora/time-addon-cron/deterministic";
 
-const timeProvider = createTimeProvider
-  .for(adapter)
-  .use(addon)
-  .asManual()
-  .withInitialTime("2024-01-01T00:00:00.000Z")
+const timeProvider = createTimeProvider(adapter)
+  .use(addon())
+  .asManual((manual) => manual.withInitialTime("2024-01-01T00:00:00.000Z"))
   .create();
 
 let runs = 0;
@@ -147,10 +145,8 @@ a user-supplied expression before scheduling anything, say, or computing an
 occurrence without registering a callback.
 
 Each takes an `ICalendarScheme`, which is how the same syntax describes whatever
-calendar backs the runtime. The scheme lives on the runtime rather than on
-`clock`, so these are addon-author tools: `applyToRuntime` is handed the
-runtime itself (constrained to `IRuntime<TDate>`), and `calendarScheme` is
-there on it.
+calendar the adapter uses. An addon's `attach()` gets it on its
+[host](/typescript/time/addons/custom#the-host), so these are addon-author tools:
 
 ```ts
 import {
@@ -160,11 +156,11 @@ import {
   parseCronSpec,
 } from "@solidora/time-addon-cron";
 
-// inside an addon's applyToRuntime(runtime)
-const scheme = runtime.calendarScheme;
+// inside an addon's attach(host)
+const scheme = host.calendarScheme;
 
 const parsed = parseCronExpression("0 9 * * MON-FRI", scheme);
-const next = computeNextOccurrence(parsed, runtime.clock.utcNow(), "Europe/Paris", scheme);
+const next = computeNextOccurrence(parsed, host.clock.utcNow(), "Europe/Paris", scheme);
 ```
 
 - **`parseCronExpression(expression, scheme)`** — parses a 5-field expression
@@ -183,14 +179,8 @@ const next = computeNextOccurrence(parsed, runtime.clock.utcNow(), "Europe/Paris
   expression like `"0 0 31 2 *"` fails fast instead of spinning.
 
 An adapter that ships its own scheme has it directly, as the
-`calendarScheme` it declares on its `ITimeConverter` — see
+`calendarScheme` of its date library. See
 [Writing a Custom Adapter](/typescript/time/adapters/custom).
-
-`CronScheduler` is also exported — the class implementing `scheduler.cron` on top of
-`ITimers.recurring`, re-deriving the delay to the next occurrence after
-every run. Composing the addon builds one for you; construct it directly only
-if you need a cron facade outside the addon pipeline, passing it the timers,
-a `timestampNow` reader, a timezone reader, and an `ICalendarScheme`.
 
 The `scheduler.cron` property itself is typed `ICronApi`, and `WithCronApi` names a
 time provider with this addon composed in:
@@ -198,10 +188,10 @@ time provider with this addon composed in:
 ```ts
 import type { ICronApi, WithCronApi } from "@solidora/time-addon-cron";
 
-function everyMorning(cron: ICronApi) {
+function everyMorning(cron: ICronApi<Date>) {
   cron.schedule("0 9 * * *", () => {});
 }
-function schedule(tp: ITimeProvider<Date> & WithCronApi) {
+function schedule(tp: ITimeProvider<Date> & WithCronApi<Date>) {
   everyMorning(tp.scheduler.cron);
 }
 ```

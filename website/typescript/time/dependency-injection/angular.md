@@ -17,7 +17,7 @@ import { adapter } from "@solidora/time-adapter-native";
 export const TIME_PROVIDER = new InjectionToken<IUtcOnlyTimeProvider<Date>>("TimeProvider", {
   providedIn: "root",
   factory: () => {
-    const timeProvider = createTimeProvider.for(adapter).create();
+    const timeProvider = createTimeProvider(adapter).asNative().create();
     inject(DestroyRef).onDestroy(() => timeProvider.dispose());
     return timeProvider;
   },

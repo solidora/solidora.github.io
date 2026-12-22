@@ -11,22 +11,23 @@ npm install @solidora/time @solidora/time-adapter-native
 import { createTimeProvider } from "@solidora/time";
 import { adapter } from "@solidora/time-adapter-native";
 
-const timeProvider = createTimeProvider.for(adapter).create();
+const timeProvider = createTimeProvider(adapter).asNative().create();
 timeProvider.clock.utcNow(); // Date
 ```
 
 ```ts
-// tests — same date type, from the /deterministic subpath
+// tests: same adapter, same date type
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native/deterministic";
+import { adapter } from "@solidora/time-adapter-native";
 
-const timeProvider = createTimeProvider.for(adapter).asFixed().withFixedTime(0).create();
+const timeProvider = createTimeProvider(adapter)
+  .asArranged((arrange) => arrange.withFixedTime(0))
+  .create();
 ```
 
 - **Date type:** the built-in `Date`.
 - **Peer dependency:** none — works with plain JavaScript, no extra install.
-- **Timezone support:** UTC-only. `IUtcOnlySystemAdapter`/`IUtcOnlyTimeProvider`
-  (or `IUtcOnlyDeterministicAdapter` on the `/deterministic` side) — `clock`
+- **Timezone support:** UTC-only (`IUtcOnlyAdapter`, `IUtcOnlyTimeProvider`): `clock`
   has no `localNow()`, `withTimezone()`, or `hostTimezone()`, because native
   `Date` has no IANA-timezone-aware representation.
 

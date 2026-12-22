@@ -3,7 +3,7 @@
 `ITimers` exposes the `once`/`every`/`wait`/`recurring` shape, but when each callback runs depends entirely on the
 clock strategy backing it:
 
-- **System** — callbacks run asynchronously, via real native timers, exactly
+- **Native** — callbacks run asynchronously, via real native timers, exactly
   like calling native timers directly.
 - **Manual** or **sequential** — callbacks run **synchronously, in-line**,
   as soon as they become due: either as a direct side effect of
@@ -12,8 +12,8 @@ clock strategy backing it:
   (`moveBy()` for manual runtimes, or `clock.localNow()` and `clock.utcNow()` for sequential runtimes only). There is no event
   loop tick involved — a due callback has already run by the time the
   triggering call returns.
-- **Fixed** — time never advances, so a scheduled callback is never due; it
-  never runs, regardless of the delay it was registered with.
+- **Fixed** — time never moves, so a timer would never fire: scheduling one
+  throws.
 
 This is what makes manual/sequential tests deterministic without `await`,
 `vi.runAllTimers()`, or a fake-timer install/restore step — but it does mean
@@ -56,7 +56,7 @@ A throwing callback matches whatever the host environment already does with
 an uncaught exception in a native timer: under Node.js it propagates, same
 as a throwing `setTimeout`/`setInterval` callback would; anywhere else it's
 caught, logged via `console.error`, and the batch keeps draining. This holds
-for System and Manual/Sequential runtimes alike — the deterministic runtime
+for native, manual and sequential clocks alike — the deterministic runtime
 mirrors the same per-environment behavior rather than adding its own policy.
 Either way, a throwing `recurring` callback doesn't get a next run — it's
 treated the same as returning `false`.
