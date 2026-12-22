@@ -1,6 +1,6 @@
 # Getting started
 
-Solidora is a family of small libraries, one per source of non-determinism. Each one wraps a global your code would otherwise reach for directly, such as `Date.now()`, `setTimeout` or `Math.random()`, behind a plain object you pass in.
+Solidora is a family of small libraries, one per source of non-determinism. Each one wraps a global your code would otherwise reach for directly, such as `Date.now()`, `crypto.randomUUID()` or `Math.random()`, behind a plain object you pass in.
 
 ## The idea
 
@@ -29,22 +29,26 @@ class Coupon {
 ## Every provider follows the same shape
 
 - **A production entry point** that wraps the real global, for example `createTimeProvider` from `@solidora/time`.
-- **A deterministic entry point** for tests and reproducible runs, for example `@solidora/time/deterministic`. You pick a strategy (fixed, manual, sequential, seeded and so on) through a small builder.
+- **A deterministic entry point** for tests and reproducible runs, for example `@solidora/time/deterministic`. You pick a mode (arranged, driven or manual) through a small builder.
 - **Narrow interfaces**, so a component can ask only for what it uses.
-- **Zero runtime dependencies**, tree-shakable, ESM and CommonJS.
+- **No third-party runtime dependencies**, tree-shakable, ESM and CommonJS.
 
 ## Install a provider
 
 ::: code-group
 
 ```bash [npm]
-npm install @solidora/time @solidora/time-adapter-native
+npm install @solidora/cryptography
+npm install @solidora/identifier
 npm install @solidora/random
+npm install @solidora/time @solidora/time-adapter-native
 ```
 
 ```bash [deno]
-deno add jsr:@solidora/time jsr:@solidora/time-adapter-native
+deno add jsr:@solidora/cryptography
+deno add jsr:@solidora/identifier
 deno add jsr:@solidora/random
+deno add jsr:@solidora/time jsr:@solidora/time-adapter-native
 ```
 
 :::
@@ -64,12 +68,18 @@ class Dice {
 }
 
 it("rolls what the test asks for", () => {
-  const dice = new Dice(createRandomProvider().asFixed().withGeneratedValue(6).create());
-  expect(dice.roll()).toBe(6);
+  const random = createRandomProvider()
+    .asArranged((arrange) => arrange.withFixedGeneratedValue(6))
+    .create();
+  expect(new Dice(random).roll()).toBe(6);
 });
 ```
 
 ## Next steps
 
-- Read the [time provider](/typescript/time/) page.
-- Read the [random provider](/typescript/random/) page.
+Read the page of the provider you need:
+
+- [Cryptography](/typescript/cryptography/)
+- [Identifier](/typescript/identifier/)
+- [Random](/typescript/random/)
+- [Time](/typescript/time/)
