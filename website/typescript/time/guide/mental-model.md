@@ -1,91 +1,81 @@
 # Mental Model
 
-One pipeline turns an adapter (an adapter for a date library) into an
-`ITimeProvider`:
+One pipeline turns an adapter (a date library, described for `@solidora/time`)
+into an `ITimeProvider`:
 
 ```
-Adapter (adapter)
-  -> createTimeProvider.for(adapter)     a PluggedRuntimeBuilder
-  -> .create() / .asFixed() / .asManual() / .asSequential()
-  -> a Runtime
+Adapter
+  -> createTimeProvider(adapter)
+  -> .use(addon()) for each addon
+  -> a mode: .asNative(), or .asArranged(...) / .asManual(...)
+  -> .withTimezone(...), on a timezone-aware adapter
+  -> .create()
   -> ITimeProvider { clock, converter, scheduler, timings }
 ```
 
-A `Runtime` is a single object that implements `IClock`, `IConverter`, and
-`ITimers` at once — `ITimeProvider.clock`/`.converter`/`.scheduler` all
-return that same instance wearing three different interface hats. The four
-runtime kinds (system, fixed, manual, sequential) share this shape and
-differ only in where the current timestamp comes from and, for manual, how
-it advances.
+The builder makes you go through these steps in order: addons first, then the
+mode, then its settings.
 
 ## Two entry points, on purpose
 
-`.create()` alone only ever builds a **system** (system live time) runtime.  
-**Fixed**, **manual**, and **sequential** runtimes live behind a separate **deterministic** entry point:
+`@solidora/time` only builds **native** time providers, on the host's real clock
+and timers. The deterministic ones, **arranged** (a fixed time or a sequence) and
+**manual**, live behind a separate entry point:
 
 ```ts
 // production
 import { createTimeProvider } from "@solidora/time";
 import { adapter } from "@solidora/time-adapter-native";
 
-createTimeProvider.for(adapter).create(); // system only - no .asFixed()/.asManual()/.asSequential() here
-
-// tests
-import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native/deterministic";
-
-createTimeProvider.for(adapter).asManual().create();
+createTimeProvider(adapter).asNative().create();
 ```
 
-Both `createTimeProvider`s share the same name and shape (`.for(adapter)`,
-`.withTimezone(...)`, `.use(addon)`, ...) but come from different modules,
-and each adapter exports a **different `adapter` object** per entry point
-(`ISystemAdapter`/`IUtcOnlySystemAdapter` from the default export vs.
-`IDeterministicAdapter`/`IUtcOnlyDeterministicAdapter` from `/deterministic`) —
-mixing them (e.g. passing a `/deterministic` adapter to the system
-`createTimeProvider`) is a type error. This is deliberate: a production
-bundle that only ever imports `@solidora/time` and
-`@solidora/time-adapter-native` never pulls in the fixed/manual/sequential
-runtime code at all, since bundlers can tree-shake an entry point that's
-never imported. See the package's own
-[ARCHITECTURE.md](https://github.com/solidora/time-ts/blob/main/ARCHITECTURE.md#tree-shaking)
-for how this is verified in CI.
+```ts
+// tests
+import { createTimeProvider } from "@solidora/time/deterministic";
+import { adapter } from "@solidora/time-adapter-native";
 
-## Two adapter hierarchies, on purpose
+createTimeProvider(adapter).asManual().create();
+```
+
+Both `createTimeProvider` functions share the same name and take the same
+adapter, but come from different modules. A production bundle that only imports
+`@solidora/time` never pulls in the deterministic code, since bundlers drop an
+entry point that is never imported. The repository's
+[ARCHITECTURE.md](https://github.com/solidora/time-ts/blob/main/ARCHITECTURE.md#tree-shaking)
+explains how CI verifies this.
+
+Every mode takes its inputs in one function: `asArranged((arrange) => ...)`
+declares the times to return and `asManual((manual) => ...)` optionally sets the
+starting point. The function returns the options it was given, so forgetting to
+declare a time is a compile error.
+
+## Two kinds of adapters, on purpose
 
 Not every date library can represent an arbitrary IANA timezone: native
 `Date` and plain Moment.js cannot; Day.js, Luxon, Moment.js +
 moment-timezone, and Temporal can. Rather than one interface with an
 optional or runtime-checked `localNow()`, `@solidora/time` keeps two parallel
-hierarchies per entry point — `ISystemAdapter`/`IRuntime`/`IClock` (or
-`IDeterministicAdapter` on the deterministic side) for "full"
-(timezone-aware) adapters, and `IUtcOnlySystemAdapter`/`IUtcOnlyRuntime`/
-`IUtcOnlyClock` (or `IUtcOnlyDeterministicAdapter`) for UTC-only ones.
+sets of types: `IAdapter`, `ITimeProvider` and `IClock` for timezone-aware
+adapters, and `IUtcOnlyAdapter`, `IUtcOnlyTimeProvider` and `IUtcOnlyClock` for
+UTC-only ones. Each adapter carries a literal-typed
+`supportsLocalTime: true | false` that tells them apart.
 
-This is a real, user-facing arity difference (a full adapter's
-`createSystemRuntime(localTimezone)` requires a timezone argument a
-UTC-only adapter's equivalent doesn't take), and it isn't reliably
-distinguishable by a boolean check TypeScript can narrow through — so each
-adapter declares a literal-typed `readonly supportsLocalTime: true | false`
-discriminant instead.
-
-In practice this means: a UTC-only adapter's `ITimeProvider` simply has no
-`localNow()`, `withTimezone()`, or `hostTimezone()` on its clock — those
+In practice, a UTC-only provider has no `localNow()`, `withTimezone()` or
+`hostTimezone()` on its clock, and no `withTimezone()` on its builder. Those
 methods don't exist on the type, rather than throwing at runtime. See
 [Timezones & Local Time](/typescript/time/guide/timezones) for which adapters support which.
 
-## Addons extend the runtime, adapters don't
+## Addons add features, adapters don't
 
-`.use(addon)`, available on either entry point's builder before `.create()`
-(or before picking a deterministic strategy), extends the resulting
-`@solidora/time` with an extra property beyond `clock`/`converter`/`scheduler`/
-`timings` — e.g. `scheduler.animation` from
-[`@solidora/time-addon-animation-frame`](/typescript/time/addons/). An addon that schedules
-callbacks extends the `scheduler` facet rather than the root, so everything
-handing back an `IScheduledHandle` stays in one place. An adapter only ever
-bridges a date library in; an addon adds new surface area to what
-`.create()` returns.
+`.use(addon())`, available on both entry points before you pick a mode, extends
+the time provider with something beyond `clock`, `converter`, `scheduler` and
+`timings`, such as `scheduler.animation` from
+[`@solidora/time-addon-animation-frame`](/typescript/time/addons/animation-frame). An addon
+that schedules callbacks extends `scheduler` rather than the root, so everything
+handing back an `IScheduledHandle` stays in one place. An adapter only
+bridges a date library.
 
 Further reading: the repository's
 [ARCHITECTURE.md](https://github.com/solidora/time-ts/blob/main/ARCHITECTURE.md)
-goes deeper into the runtime/converter plumbing shared across adapters.
+goes deeper into how the packages fit together.

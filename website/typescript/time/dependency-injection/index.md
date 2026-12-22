@@ -30,10 +30,10 @@ with a deterministic clock, whichever container the app uses:
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter as nativeDateAdapter } from "@solidora/time-adapter-native/deterministic";
+import { adapter as nativeDateAdapter } from "@solidora/time-adapter-native";
 
 it("sends the reminder after five minutes", () => {
-  using timeProvider = createTimeProvider.for(nativeDateAdapter).asManual().create();
+  using timeProvider = createTimeProvider(nativeDateAdapter).asManual().create();
   const reminders = new ReminderService(timeProvider);
   const send = vi.fn();
 
@@ -48,10 +48,10 @@ it("sends the reminder after five minutes", () => {
 
 For reference, don't hesitate to check out the following examples, which show how to configure `@solidora/time` with your DI container:
 
-- [With NestJS](/typescript/time/dependency-injection/nestjs)
 - [With Angular](/typescript/time/dependency-injection/angular)
-- [With InversifyJS](/typescript/time/dependency-injection/inversify)
-- [With tsyringe](/typescript/time/dependency-injection/tsyringe)
-- [With TypeDI](/typescript/time/dependency-injection/typedi)
 - [With Awilix](/typescript/time/dependency-injection/awilix)
+- [With InversifyJS](/typescript/time/dependency-injection/inversify)
+- [With NestJS](/typescript/time/dependency-injection/nestjs)
+- [With tsyringe](/typescript/time/dependency-injection/tsyringe)
 - [With typed-inject](/typescript/time/dependency-injection/typed-inject)
+- [With TypeDI](/typescript/time/dependency-injection/typedi)

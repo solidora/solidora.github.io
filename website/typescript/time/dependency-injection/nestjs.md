@@ -23,7 +23,7 @@ export class ReminderService {
 
 @Module({
   providers: [
-    { provide: TIME_PROVIDER, useFactory: () => createTimeProvider.for(adapter).create() },
+    { provide: TIME_PROVIDER, useFactory: () => createTimeProvider(adapter).asNative().create() },
     ReminderService,
   ],
 })

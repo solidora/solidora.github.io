@@ -1,18 +1,16 @@
 # Manual Clock
 
-Starts at `withInitialTime(...)` and only moves when you call
+Starts at `withInitialTime(...)`, or at the Unix epoch, and only moves when you call
 `clock.moveBy(...)` or `clock.moveTo(...)` — reading `utcNow()`/`localNow()` never changes it.
 Built from `@solidora/time/deterministic` — see
 [Mental Model](/typescript/time/guide/mental-model).
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native/deterministic";
+import { adapter } from "@solidora/time-adapter-native";
 
-using timeProvider = createTimeProvider
-  .for(adapter)
-  .asManual()
-  .withInitialTime("2026-01-01T00:00:00.000Z")
+using timeProvider = createTimeProvider(adapter)
+  .asManual((manual) => manual.withInitialTime("2026-01-01T00:00:00.000Z"))
   .create();
 
 let retries = 0;
@@ -38,8 +36,7 @@ as many times as fit, matching how a real interval behaves when the event
 loop was blocked past a firing.
 
 To step only the wall clock, simulate a suspend, or run pending timers one by
-one, see [Moving the Clock](/typescript/time/guide/moving-the-clock). `advance()` still works
-and is deprecated in favour of `moveBy()`.
+one, see [Moving the Clock](/typescript/time/guide/moving-the-clock).
 
 Use it for simulations and for testing timer/retry logic where you control
 exactly how far time moves and when.

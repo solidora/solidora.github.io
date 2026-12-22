@@ -20,12 +20,10 @@ class RetryJob {
 
 // test
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native/deterministic";
+import { adapter } from "@solidora/time-adapter-native";
 
-const timeProvider = createTimeProvider
-  .for(adapter)
-  .asManual()
-  .withInitialTime("2026-01-01T00:00:00.000Z")
+const timeProvider = createTimeProvider(adapter)
+  .asManual((manual) => manual.withInitialTime("2026-01-01T00:00:00.000Z"))
   .create();
 
 const onRetry = vi.fn();

@@ -3,10 +3,10 @@
 ## Production
 
 ```ts
-import { createTimeProvider } from "@solidora/time";
+import { createTimeProvider, type ITimeProvider } from "@solidora/time";
 import { adapter } from "@solidora/time-adapter-native";
 
-const timeProvider = createTimeProvider.for(adapter).create();
+const timeProvider = createTimeProvider(adapter).asNative().create();
 
 class UserService {
   constructor(private readonly timeProvider: ITimeProvider<Date>) {}
@@ -17,24 +17,21 @@ class UserService {
 }
 ```
 
-`createTimeProvider.for(adapter).create()` builds a **system** clock — real
+`createTimeProvider(adapter).asNative().create()` builds a **native** clock: real
 time, real timers, exactly like calling `new Date()` and timers
 directly, just wrapped behind the `ITimeProvider` interface.
 
 ## Tests
 
 Deterministic strategies live behind a separate entry point,
-`@solidora/time/deterministic`, and require the adapter's own
-`/deterministic` subpath — see [Mental Model](/typescript/time/guide/mental-model).
+`@solidora/time/deterministic`, and take the same adapter. See [Mental Model](/typescript/time/guide/mental-model).
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native/deterministic";
+import { adapter } from "@solidora/time-adapter-native";
 
-const timeProvider = createTimeProvider
-  .for(adapter)
-  .asManual()
-  .withInitialTime("2026-01-01T00:00:00.000Z")
+const timeProvider = createTimeProvider(adapter)
+  .asManual((manual) => manual.withInitialTime("2026-01-01T00:00:00.000Z"))
   .create();
 
 let retries = 0;
@@ -51,4 +48,4 @@ clocks) — not on a real event-loop tick.
 Use `timestampNow()` instead when
 you only need a value to compute with; it never triggers this.
 
-No `await`,no fake-timer install/restore boilerplate.
+No `await`, no fake-timer install/restore boilerplate.

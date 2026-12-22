@@ -20,7 +20,10 @@ export class ReminderService {
   // ...
 }
 
-Container.set({ id: TIME_PROVIDER, factory: () => createTimeProvider.for(adapter).create() });
+Container.set({
+  id: TIME_PROVIDER,
+  factory: () => createTimeProvider(adapter).asNative().create(),
+});
 
 // on shutdown
 Container.get(TIME_PROVIDER).dispose();

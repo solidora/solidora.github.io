@@ -6,7 +6,7 @@ call signatures on top of a time provider's own timers, plus a `performance`
 object with the members of the `performance` global. Each global keeps its
 name under `.compat`, so `performance.now()` becomes
 `timeProvider.compat.performance.now()`. Like every
-[addon](/typescript/time/addons/) it composes in with `.use(addon)` and ships two entry
+[addon](/typescript/time/addons/) it composes in with `.use(addon())` and ships two entry
 points — one for a system time provider, one for a deterministic one:
 
 ```ts
@@ -14,7 +14,7 @@ import { createTimeProvider } from "@solidora/time";
 import { adapter } from "@solidora/time-adapter-native";
 import { addon } from "@solidora/time-addon-compat";
 
-const timeProvider = createTimeProvider.for(adapter).use(addon).create();
+const timeProvider = createTimeProvider(adapter).use(addon()).asNative().create();
 
 const handle = timeProvider.compat.setTimeout(() => console.log("tick"), 500);
 timeProvider.compat.clearTimeout(handle);
@@ -26,10 +26,10 @@ as code written against `.scheduler`:
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native/deterministic";
+import { adapter } from "@solidora/time-adapter-native";
 import { addon } from "@solidora/time-addon-compat/deterministic";
 
-const manual = createTimeProvider.for(adapter).use(addon).asManual().create();
+const manual = createTimeProvider(adapter).use(addon()).asManual().create();
 
 let ticks = 0;
 manual.compat.setInterval(() => ticks++, 1000);
@@ -46,8 +46,8 @@ to migrate onto a time provider incrementally: swap the call site for
 `timeProvider.compat.setTimeout(...)`, without rewriting it to the
 `once`/`dispose()` shape first. Under the hood every method delegates straight
 to `.scheduler`, so it follows the exact same [clock strategy](/typescript/time/guide/clock-strategies)
-rules — real timers on a system clock, synchronous and in-line on
-manual/sequential, never firing on a fixed clock.
+rules: real timers on a native clock, synchronous and in-line on
+manual and sequential ones, and an error on a fixed clock.
 
 See [Migration](/typescript/time/migration/) for the full path, from compat to an injected
 `@solidora/time`.
@@ -94,7 +94,7 @@ readers list the host's whole timeline, including entries it records itself
 
 ## What other addons add here
 
-Composing [`addon-animation-frame`](/typescript/time/addons/animation-frame) or
+Using [`addon-animation-frame`](/typescript/time/addons/animation-frame) or
 [`addon-idle`](/typescript/time/addons/idle) puts their own native-shaped aliases on this same
 facade:
 
@@ -109,15 +109,16 @@ As with the globals, a frame callback receives the frame time and an idle
 callback receives a deadline. Each `cancel*` takes the handle its `request*`
 returned rather than a numeric id, the same swap `clearTimeout` makes.
 
-**Compose this addon first.** Those addons add to a facade this one owns, so it
-has to exist by the time they are applied — `.use(compat).use(animation)`, not
-the other way round. Composed the wrong way round the aliases are simply
-absent, with no error. Their types say so: each declares its contribution as an
-optional `compat?`, so TypeScript requires the addon that owns the facade to be
-composed too before you can reach them without a check.
+The order of the `.use()` calls doesn't matter, and the aliases are on the created provider's type
+only when both addons are used:
 
 ```ts
-const tp = createTimeProvider.for(adapter).use(compat).use(animation).use(idle).create();
+const tp = createTimeProvider(adapter)
+  .use(compat())
+  .use(animation())
+  .use(idle())
+  .asNative()
+  .create();
 
 const frame = tp.compat.requestAnimationFrame(() => draw());
 tp.compat.cancelAnimationFrame(frame);
@@ -140,6 +141,12 @@ function schedule(tp: IUtcOnlyTimeProvider<Date> & WithCompatApi<Date>) {
 }
 ```
 
-`CompatRuntime` is also exported — the class implementing `.compat` on top of
-`.scheduler.timers`. Composing the addon builds one for you; construct it
-directly only if you need this facade outside the addon pipeline.
+Code that receives a time provider with aliases names them with `WithCompatAnimationFrameAliases`
+and `WithCompatIdleAliases`:
+
+```ts
+import type { IIdleApi, WithIdleApi } from "@solidora/time-addon-idle";
+import type { WithCompatApi, WithCompatIdleAliases } from "@solidora/time-addon-compat";
+
+type Provider = WithIdleApi & WithCompatApi<Date> & WithCompatIdleAliases<IIdleApi["request"]>;
+```

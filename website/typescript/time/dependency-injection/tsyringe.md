@@ -22,7 +22,7 @@ export class ReminderService {
 }
 
 container.register(TIME_PROVIDER, {
-  useFactory: instanceCachingFactory(() => createTimeProvider.for(adapter).create()),
+  useFactory: instanceCachingFactory(() => createTimeProvider(adapter).asNative().create()),
 });
 
 // on shutdown

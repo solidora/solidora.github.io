@@ -72,7 +72,7 @@ Create the time provider once, where the app starts, and hand it down.
 import { createTimeProvider } from "@solidora/time";
 import { adapter } from "@solidora/time-adapter-native";
 
-const timeProvider = createTimeProvider.for(adapter).create();
+const timeProvider = createTimeProvider(adapter).asNative().create();
 const reminders = new ReminderService(timeProvider);
 ```
 
@@ -83,10 +83,10 @@ restore:
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native/deterministic";
+import { adapter } from "@solidora/time-adapter-native";
 
 it("sends the reminder after five minutes", () => {
-  using timeProvider = createTimeProvider.for(adapter).asManual().create();
+  using timeProvider = createTimeProvider(adapter).asManual().create();
   const send = vi.fn();
 
   scheduleReminder(timeProvider, send);

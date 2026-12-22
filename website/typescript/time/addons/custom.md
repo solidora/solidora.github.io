@@ -1,36 +1,14 @@
 # Writing a Custom Addon
 
-A package exports an **addon-builder** through a factory `addon` method: something that knows how to build an
-addon, matching `IAddonBuilder<TAddon>` from `@solidora/time`:
+An addon is a plain object with a `name` and an `attach()` function. `attach()`
+runs once per created time provider and returns what the addon adds to it.
+
+Export a **factory function** that returns the addon, so each `.use(addon())`
+gets its own:
 
 ```ts
-interface IAddonBuilder<TAddon extends IAddon<unknown> = IAddon<unknown>> {
-  create(): TAddon;
-}
-```
+import type { IAddon } from "@solidora/time";
 
-`.use(...)` calls `create()` once, at `@solidora/time` creation time — not when
-composed — so an addon-builder can accumulate configuration between `.use(...)`
-and `.create()` (see [Extending the builder chain](#extending-the-builder-chain)
-below).
-
-`TAddon` is what `create()` returns, matching `IAddon<TDate>`:
-
-```ts
-interface IAddon<TDate> extends IDisposable {
-  get runtime(): IRuntime<TDate>;
-  applyToRuntime<TRuntime extends IRuntime<TDate>>(runtime: TRuntime): void;
-}
-```
-
-## The addon itself
-
-`applyToRuntime` adds a new property to the runtime — typically via
-`AddonHelper.extendRuntimeWithProperty` from `@solidora/time`. Declare the
-shape your addon contributes once, alongside the facade interface it points
-at, and export both:
-
-```ts
 export interface IGreetingApi {
   greet(): string;
 }
@@ -38,205 +16,130 @@ export interface IGreetingApi {
 export type WithGreetingApi = {
   greeting: IGreetingApi;
 };
-```
 
-Every built-in addon names that shape `With<Something>Api` —
-`WithAnimationFrameApi`, `WithCronApi`, `WithEtaApi` — because it is what
-consumers write when they need to name a time provider with the addon
-composed in.
-
-```ts
-import { AddonBase, AddonHelper, type IRuntime } from "@solidora/time";
-
-class Greeting<TDate> extends AddonBase<TDate> implements IGreetingApi, WithGreetingApi {
-  #isDisposed = false;
-
-  get greeting(): IGreetingApi {
-    return this;
-  }
-
-  applyToRuntimeImpl(runtime: IRuntime<TDate>): void {
-    AddonHelper.extendRuntimeWithProperty(runtime, "greeting", this);
-  }
-
-  dispose(): void {
-    this.#isDisposed = true;
-  }
-  get isDisposed(): boolean {
-    return this.#isDisposed;
-  }
-  [Symbol.dispose](): void {
-    this.dispose();
-  }
-
-  greet(): string {
-    return "hello";
-  }
-}
-```
-
-The helper defines the property as enumerable but non-writable and
-non-configurable, so nothing downstream can swap the facade out and a second
-addon claiming the same name fails rather than replacing the first.
-
-## Addons that schedule
-
-If your addon schedules callbacks — anything handing back an
-`IScheduledHandle` — give the helper a dotted path instead of a bare name. It
-walks the facets first, so your addon sits beside `timers`, `microtasks` and
-the built-in `cron`, `idle` and `animation` rather than at the root:
-
-```ts
-export type WithGreetingApi = {
-  scheduler: { greeting: IGreetingApi };
-};
-
-applyToRuntimeImpl(runtime: IRuntime<TDate>): void {
-  AddonHelper.extendRuntimeWithProperty(runtime, "scheduler.greeting", this);
-}
-```
-
-Every segment but the last has to already exist on the runtime, so a path only
-ever extends a facet the core defines — or a facade another addon put there.
-That second case needs the optional flag:
-
-```ts
-AddonHelper.extendRuntimeWithProperty(
-  runtime,
-  "compat.requestGreeting",
-  this.greet.bind(this),
-  this,
-  true, // no-op when the compat addon isn't composed, instead of throwing
-);
-```
-
-Declare such a member optional in your addon's public type (`compat?: { ... }`),
-because it is only there when both addons are composed — and the other addon has
-to be composed **first**, since the facade it owns must exist by the time yours
-is applied. This is how [`addon-animation-frame`](/typescript/time/addons/animation-frame) and
-[`addon-idle`](/typescript/time/addons/idle) put `requestAnimationFrame` and
-`requestIdleCallback` on the [compat facade](/typescript/time/addons/compat).
-
-Reaching back into the runtime goes through the same hierarchy:
-`runtime.scheduler.timers` for the timer primitives, `runtime.clock` for the
-clock. `AddonBase` resolves those once and caches them, as `this.runtimeTimers`,
-`this.runtimeClock`, `this.runtimeMicrotasks` and `this.runtimeTimings`, so a
-scheduling hot path does not walk that chain on every call.
-
-Note the `IRuntime<TDate>` constraint: an addon is handed the runtime, not the
-narrower `ITimeProvider` facade a consumer holds. That's what gives it typed
-access to everything a runtime carries beyond the four public facades — the
-[cron addon](/typescript/time/addons/cron) reads `runtime.calendarScheme` this way, which is
-how the same cron syntax describes whatever calendar the adapter uses. Both
-cron and [ETA](/typescript/time/addons/eta) also build on `runtime.scheduler`, which is what
-makes their callbacks follow the [clock strategy](/typescript/time/guide/clock-strategies)
-instead of the real event loop.
-
-## The addon-builder
-
-Export a **factory function** returning a fresh addon-builder — not a shared
-singleton. Each call to `.use(addon)` then gets its own instance, so
-configuring one composition (see below) never leaks into another:
-
-```ts
-import type { IAddonBuilder } from "@solidora/time";
-
-export function addon<TDate>(): IAddonBuilder<Greeting<TDate>> {
-  return { create: () => new Greeting<TDate>() };
-}
-export default addon;
-```
-
-A plain object literal is enough when there's no configuration to hold, as
-shown above. `@solidora/time-addon-cron`, `@solidora/time-addon-eta`, and
-`@solidora/time-addon-compat` instead extend `AddonBuilderBase` from
-`@solidora/time` — a small base class for the common case of a
-`create()` that just instantiates the addon. Either shape composes the same
-way, with `createTimeProvider.for(adapter).use(addon)`.
-
-## Two entry points
-
-Like `core` itself, an addon-builder is split into a system half and a
-deterministic half (see [Mental Model](/typescript/time/guide/mental-model)) —
-`IAddonBuilder` typed against `ISystemAddon<TDate>` on the system side,
-`IDeterministicAddon<TDate>` (from `@solidora/time/deterministic`) on the
-deterministic one.
-
-The two halves only need separate implementations when the behavior differs.
-An addon that reads time with `runtime.clock.timestampNow()` and schedules on
-`runtime.scheduler` already follows the clock strategy, so it can write the
-factory once, in a shared `addon.ts`, and re-export it under both entry
-points — the shape `@solidora/time-addon-cron` and `@solidora/time-addon-eta`
-use:
-
-```ts
-// addon.ts
-import type { IAddonBuilder } from "@solidora/time";
-import { Greeting } from "./greeting.ts";
-
-export function addon<TDate>(): IAddonBuilder<Greeting<TDate>> {
-  return { create: () => new Greeting<TDate>() };
-}
-```
-
-```ts
-// index.ts
-export { addon } from "./addon.ts";
-export default addon;
-```
-
-```ts
-// deterministic.ts
-export { addon } from "./addon.ts";
-export default addon;
-```
-
-`@solidora/time-addon-animation-frame` is the case that needs two: its system
-half hands work to the host's `requestAnimationFrame`, its deterministic half
-simulates frames against the runtime's own clock.
-
-## Extending the builder chain
-
-Beyond `create`, an addon-builder's own enumerable properties are spliced onto
-the runtime-builder by `.use(...)`. That is how
-`@solidora/time-addon-animation-frame` contributes
-[`.withHostFramesRate(...)`](/typescript/time/addons/animation-frame#simulated-frames):
-config methods called _after_ `.use(...)` mutate the same addon-builder
-`.use(...)` stored, and `create()` — called later, at `.create()` time — reads
-that configuration:
-
-```ts
-export interface IGreetingBuilderExtra {
-  withGreetingName<TBuilder>(this: TBuilder, name: string): TBuilder;
-}
-
-// A closure, not a class field: `.use()` splices `withGreetingName` onto the runtime-builder
-// chain, so it actually runs with the runtime-builder as `this`, not this addon-builder - a
-// private class field wouldn't be reachable from there, but a closed-over variable still is.
-export function addon<TDate>(): IAddonBuilder<Greeting<TDate>> & IGreetingBuilderExtra {
-  let greetingName: string | undefined;
+export function addon<TDate>(): IAddon<TDate, WithGreetingApi> {
   return {
-    withGreetingName<TBuilder>(this: TBuilder, name: string): TBuilder {
-      greetingName = name;
-      return this;
-    },
-    create(): Greeting<TDate> {
-      return new Greeting<TDate>(greetingName);
-    },
+    name: "greeting",
+    attach: (host) => ({
+      greeting: { greet: () => `hello, it is ${host.clock.timestampNow()}` },
+    }),
   };
 }
 ```
 
 ```ts
-createTimeProvider.for(adapter).use(addon).withGreetingName("Ada").create();
+const timeProvider = createTimeProvider(adapter).use(addon()).asNative().create();
+timeProvider.greeting.greet();
 ```
 
-`.use(...)` throws if a spliced-in name is already present on the builder, so a
-method that would shadow an existing builder member fails at composition
-instead of silently taking its place.
+Every built-in addon names the shape it adds `With<Something>Api`, such as
+`WithCronApi`, because that is what consumers write to name a time
+provider with the addon. `use()` throws when two addons share a name.
 
-For a complete worked example, read the built-in addons' source: the
-[`@solidora/time-addon-animation-frame` source](https://github.com/solidora/time-ts/tree/main/packages/addon-animation-frame/src)
-covers two different entry points and a configurable builder, and
-[`@solidora/time-addon-cron`](https://github.com/solidora/time-ts/tree/main/packages/addon-cron/src)
-the shared-factory shape.
+## Options
+
+An addon's settings are the arguments of its factory:
+
+```ts
+export interface IGreetingOptions {
+  readonly name?: string;
+}
+
+export function addon<TDate>(options?: IGreetingOptions): IAddon<TDate, WithGreetingApi> {
+  const name = options?.name ?? "you";
+  return { name: "greeting", attach: () => ({ greeting: { greet: () => `hello ${name}` } }) };
+}
+```
+
+```ts
+createTimeProvider(adapter)
+  .use(addon({ name: "Ada" }))
+  .asNative()
+  .create();
+```
+
+## Addons that schedule
+
+What `attach()` returns is merged into the time provider. If your addon hands back
+an `IScheduledHandle`, return it under `scheduler`, so it sits beside `timers`,
+`microtasks` and the `cron`, `idle` and `animation` addons:
+
+```ts
+import type { IAddon, IScheduledHandle } from "@solidora/time";
+
+export type WithReminderApi = {
+  scheduler: { reminder: { inAnHour(callback: () => void): IScheduledHandle } };
+};
+
+export function addon<TDate>(): IAddon<TDate, WithReminderApi> {
+  return {
+    name: "reminder",
+    attach: (host) => ({
+      scheduler: {
+        reminder: { inAnHour: (callback) => host.timers.once({ hours: 1 }, callback) },
+      },
+    }),
+  };
+}
+```
+
+Adding a member the time provider already has throws.
+
+## The host
+
+`attach()` receives an `IAddonHost<TDate>`, which holds what an addon may use:
+
+- `clock`, `timers`, `microtasks` and `timings`, like on the time provider.
+- `calendarScheme`, which the [cron addon](/typescript/time/addons/cron) reads to
+  follow whatever calendar the adapter uses.
+- `assertIsNotDisposed()`, which throws once the time provider is disposed.
+
+Work scheduled through the host follows the
+[clock strategy](/typescript/time/guide/clock-strategies), and the time provider cancels it
+when it is disposed. An addon has nothing to clean up itself.
+
+## Two entry points
+
+An addon that only uses the host behaves correctly on every clock, so one factory
+is enough. Export it from both `index.ts` and `deterministic.ts`, as the cron
+and ETA addons do.
+
+Write two factories when the native side needs something a simulated clock can't
+have. `@solidora/time-addon-animation-frame` hands work to the host's
+`requestAnimationFrame` on the native side and simulates frames on the
+deterministic one.
+
+A deterministic factory returns an `IDeterministicAddon<TDate, TSurface>`, from
+`@solidora/time/deterministic`. Its host also has `createQueue()`, for entries
+that fire with the clock like timers, but that `timers.pendingCount` and
+`moveUntil("noTimers")` skip:
+
+```ts
+import type { IDeterministicAddon } from "@solidora/time/deterministic";
+
+export function addon<TDate>(): IDeterministicAddon<TDate, WithReminderApi> {
+  return {
+    name: "reminder",
+    attach: (host) => {
+      const queue = host.createQueue();
+      return {
+        scheduler: { reminder: { inAnHour: (callback) => queue.schedule({ hours: 1 }, callback) } },
+      };
+    },
+  };
+}
+```
+
+## Extending other addons
+
+An addon may also have a `complete(provider)` function. It runs once every addon is
+attached, whatever their order, and what it returns is merged the same way. The
+[compat addon](/typescript/time/addons/compat) uses it to add `requestAnimationFrame` when the
+animation frame addon is there. The type of what it adds comes from an
+`IAddonTypeRule`.
+
+For complete examples, read the source of
+[`addon-cron`](https://github.com/solidora/time-ts/tree/main/packages/addon-cron/src) (one shared factory),
+[`addon-animation-frame`](https://github.com/solidora/time-ts/tree/main/packages/addon-animation-frame/src)
+(two factories and an option) and
+[`addon-compat`](https://github.com/solidora/time-ts/tree/main/packages/addon-compat/src) (`complete()` and its type rule).

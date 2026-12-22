@@ -3,7 +3,7 @@
 [`@solidora/time-addon-eta`](https://npmx.dev/package/@solidora/time-addon-eta)
 adds an `.eta` facade that estimates when a job will
 finish and notifies you with a snapshot as it goes. Like every
-[addon](/typescript/time/addons/) it composes in with `.use(addon)` and ships two entry
+[addon](/typescript/time/addons/) it composes in with `.use(addon())` and ships two entry
 points — one for a system time provider, one for a deterministic one:
 
 ```ts
@@ -11,7 +11,7 @@ import { createTimeProvider } from "@solidora/time";
 import { adapter } from "@solidora/time-adapter-native";
 import { addon } from "@solidora/time-addon-eta";
 
-const timeProvider = createTimeProvider.for(adapter).use(addon).create();
+const timeProvider = createTimeProvider(adapter).use(addon()).asNative().create();
 
 const download = timeProvider.eta
   .estimate()
@@ -29,10 +29,10 @@ runtime replays a whole job's reporting without waiting for anything:
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native/deterministic";
+import { adapter } from "@solidora/time-adapter-native";
 import { addon } from "@solidora/time-addon-eta/deterministic";
 
-const timeProvider = createTimeProvider.for(adapter).use(addon).asManual().create();
+const timeProvider = createTimeProvider(adapter).use(addon()).asManual().create();
 
 const snapshots: number[] = [];
 const job = timeProvider.eta
@@ -177,8 +177,7 @@ so a wall clock step never makes them negative, and reads `startTime` and
 
 Notifications follow the [clock strategy](/typescript/time/guide/clock-strategies) like any
 other timer — real intervals on a system clock, in-line during `moveBy()` on a
-manual clock, and never on a fixed clock, where time doesn't move and nothing
-becomes due. And because it never reads `utcNow()`,
+manual clock. On a fixed clock, starting an estimate throws, since it refuses timers. And because it never reads `utcNow()`,
 tracking a job never consumes an instant from a
 [sequential clock](/typescript/time/guide/sequential-clock).
 
@@ -196,8 +195,7 @@ write one down:
 
 Plus `IEtaApi` (the `.eta` facade itself), `IEtaTrackBuilder` (what
 `estimate()` returns, before you pick a branch), `IEtaStage`,
-`EtaRateAlgorithm`, `EtaStatus`, the `EtaScheduler` class backing the facade,
-and `WithEtaApi` for naming a time provider with this addon composed in:
+`EtaRateAlgorithm`, `EtaStatus`, and `WithEtaApi` for naming a time provider with this addon composed in:
 
 ```ts
 import type { IEtaProgressSnapshot, WithEtaApi } from "@solidora/time-addon-eta";
@@ -205,7 +203,7 @@ import type { IEtaProgressSnapshot, WithEtaApi } from "@solidora/time-addon-eta"
 function report(snapshot: IEtaProgressSnapshot) {
   /* ... */
 }
-function track(tp: ITimeProvider<Date> & WithEtaApi) {
+function track(tp: ITimeProvider<Date> & WithEtaApi<Date>) {
   /* ... */
 }
 ```

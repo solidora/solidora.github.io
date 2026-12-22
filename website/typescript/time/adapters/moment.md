@@ -11,22 +11,23 @@ npm install @solidora/time @solidora/time-adapter-moment
 import { createTimeProvider } from "@solidora/time";
 import { adapter } from "@solidora/time-adapter-moment";
 
-const timeProvider = createTimeProvider.for(adapter).create();
+const timeProvider = createTimeProvider(adapter).asNative().create();
 timeProvider.clock.utcNow(); // moment.Moment, in UTC
 ```
 
 ```ts
-// tests — same date type, from the /deterministic subpath
+// tests: same adapter, same date type
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-moment/deterministic";
+import { adapter } from "@solidora/time-adapter-moment";
 
-const timeProvider = createTimeProvider.for(adapter).asFixed().withFixedTime(0).create();
+const timeProvider = createTimeProvider(adapter)
+  .asArranged((arrange) => arrange.withFixedTime(0))
+  .create();
 ```
 
 - **Date type:** `moment.Moment`.
 - **Peer dependency:** `moment`.
-- **Timezone support:** UTC-only. `IUtcOnlySystemAdapter`/`IUtcOnlyTimeProvider`
-  (or `IUtcOnlyDeterministicAdapter` on the `/deterministic` side) — plain
+- **Timezone support:** UTC-only (`IUtcOnlyAdapter`, `IUtcOnlyTimeProvider`): plain
   Moment.js has no IANA timezone database bundled, so `clock` has no
   `localNow()`/`withTimezone()`/`hostTimezone()`.
 

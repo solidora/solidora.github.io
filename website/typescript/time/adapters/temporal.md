@@ -24,23 +24,27 @@ if (!("Temporal" in globalThis)) {
 import { createTimeProvider } from "@solidora/time";
 import { adapter } from "@solidora/time-adapter-temporal";
 
-const timeProvider = createTimeProvider.for(adapter).withTimezone("Australia/Sydney").create();
+const timeProvider = createTimeProvider(adapter)
+  .asNative()
+  .withTimezone("Australia/Sydney")
+  .create();
 
 timeProvider.clock.utcNow(); // Temporal.ZonedDateTime, in UTC
 timeProvider.clock.localNow(); // Temporal.ZonedDateTime, in Australia/Sydney
 ```
 
 ```ts
-// tests — same date type, from the /deterministic subpath
+// tests: same adapter, same date type
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-temporal/deterministic";
+import { adapter } from "@solidora/time-adapter-temporal";
 
-const timeProvider = createTimeProvider.for(adapter).asFixed().withFixedTime(0).create();
+const timeProvider = createTimeProvider(adapter)
+  .asArranged((arrange) => arrange.withFixedTime(0))
+  .create();
 ```
 
 - **Date type:** `Temporal.ZonedDateTime`.
 - **Peer dependency:** none declared — bring your own global `Temporal`
   (native once browsers/Node ship it, or `@js-temporal/polyfill` today).
-- **Timezone support:** full — `ISystemAdapter`/`ITimeProvider` (or
-  `IDeterministicAdapter` on the `/deterministic` side), real IANA zones,
+- **Timezone support:** full (`IAdapter`, `ITimeProvider`), real IANA zones,
   natively part of `Temporal.ZonedDateTime`.

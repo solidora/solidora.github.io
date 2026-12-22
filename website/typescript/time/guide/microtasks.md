@@ -5,9 +5,9 @@ microtask checkpoint, before control returns to the event loop - like the
 native `queueMicrotask`, but routed through the strategy's own clock. It's
 its own facet under the scheduler (see [IScheduler](/typescript/time/api/)): a
 microtask isn't a scheduled timer, it's not time-driven, and it runs on every
-strategy, including a fixed one that never runs a single timer.
+strategy, including a fixed one, which refuses timers.
 
-- **System** — hands `callback` straight to the host's own microtask queue,
+- **Native** — hands `callback` straight to the host's own microtask queue,
   so it shares one real FIFO queue with promise continuations, exactly like
   calling `queueMicrotask` directly.
 - **Manual/sequential/fixed** — `callback` goes on this runtime's own queue
@@ -15,7 +15,7 @@ strategy, including a fixed one that never runs a single timer.
   one runs at every point that stands in for one: after each due timer
   callback, and before any `once`/`every`/`recurring` call, `moveBy()`, or
   clock read that may run due callbacks. Microtasks aren't time-driven, so a
-  fixed clock still runs them even though it never runs a timer.
+  fixed clock still runs them even though it refuses timers.
 
 ```ts
 timeProvider.scheduler.timers.once({ milliseconds: 0 }, () => {

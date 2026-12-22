@@ -8,15 +8,18 @@ splits adapters into two kinds along that line:
 | Full     | available                                          | Day.js, Luxon, Moment.js + moment-timezone, Temporal |
 | UTC-only | not on the type                                    | native `Date`, plain Moment.js                       |
 
-For a "full" adapter, set the local timezone at build time — `.withTimezone(...)`
-works the same way on the system entry point (`@solidora/time`) and the
-deterministic one (`@solidora/time/deterministic`):
+For a "full" adapter, set the local timezone after picking the mode. `.withTimezone(...)`
+works the same way on both entry points (`@solidora/time` and
+`@solidora/time/deterministic`):
 
 ```ts
 import { createTimeProvider } from "@solidora/time";
 import { adapter } from "@solidora/time-adapter-dayjs";
 
-const timeProvider = createTimeProvider.for(adapter).withTimezone("America/New_York").create();
+const timeProvider = createTimeProvider(adapter)
+  .asNative()
+  .withTimezone("America/New_York")
+  .create();
 
 timeProvider.clock.utcNow(); // instant, in UTC
 timeProvider.clock.localNow(); // same instant, rendered in America/New_York

@@ -21,7 +21,7 @@ export class ReminderService {
 }
 
 export const injector = createInjector().provideFactory("timeProvider", () =>
-  createTimeProvider.for(adapter).create(),
+  createTimeProvider(adapter).asNative().create(),
 );
 export const reminders = injector.injectClass(ReminderService);
 ```

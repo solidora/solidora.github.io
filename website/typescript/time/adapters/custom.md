@@ -1,239 +1,134 @@
 # Writing a Custom Adapter
 
-Every adapter needs the same three conversions between its date library's
-value and `@solidora/time`'s internal timestamp representation. `core`
-declares that shape once, in `ITimeConverter<TDate>`:
+An adapter is data: a plain object of functions describing your date library.
+Pass it to `defineAdapter()`, or to `defineUtcOnlyAdapter()` when the library
+can't represent an arbitrary IANA timezone. `@solidora/time` owns everything
+else: the monotonic clock, the timers and the clock strategies.
 
-```ts
-interface ITimeConverter<TDate> {
-  convertToTimestamp(time: string | number | TDate): number;
-  convertToUtcDate(time: string | number | TDate): TDate;
-  convertToLocalDate(timezone: TimezoneDefinition, time: string | number | TDate): TDate;
-  readonly calendarScheme?: ICalendarScheme<TDate>;
-}
-```
+The same adapter serves `createTimeProvider` from `@solidora/time` and from
+`@solidora/time/deterministic`.
 
-`calendarScheme` is the one optional member. Declare it only to diverge from the
-shared Gregorian/`Intl` default — to resolve wall-clock times against your date
-library's own bundled timezone data, or to describe a non-Gregorian calendar —
-and omit it to inherit that default. It's what
-[cron schedules](/typescript/time/addons/cron) evaluate against, reachable on the runtime as
-`calendarScheme`; ordinary consumers never see it, since it isn't on the
-`ITimeProvider` facade.
-
-`@solidora/time-adapter-moment-timezone` is the worked example: it extends
-`DefaultCalendarScheme` and overrides only `decompose`/`compose`, so cron
-resolves against moment-timezone's bundled tzdata rather than the host's ICU.
-
-### Writing a calendar scheme
-
-`ICalendarScheme<TDate>` describes a calendar system: its unit sizes, the names
-it gives months and weekdays, and how a `TDate` converts to and from wall-clock
-fields. Its purpose is to act as an adapter between any adapter's date library internal calendar and any other consumer of a calendar-related arithmetic (e.g., the cron add-on that is actually calendar-agnostic).
-
-```ts
-interface ICalendarScheme<TDate, TMonthName extends string, TWeekdayName extends string> {
-  toTimestamp(date: TDate): number;
-  fromTimestamp(timestampMs: number): TDate;
-  minutesPerHour(): number;
-  hoursPerDay(): number;
-  daysPerWeek(): number;
-  monthsPerYear(): number;
-  maxDayOfMonth(): number;
-  readonly monthNames: readonly TMonthName[];
-  readonly weekdayNames: readonly TWeekdayName[];
-  normalize(fields: ComposableCalendarSchemeFields): CalendarSchemeFields;
-  decompose(date: TDate, timezone: TimezoneDefinition): CalendarSchemeFields;
-  compose(fields: ComposableCalendarSchemeFields, timezone: TimezoneDefinition): TDate;
-}
-```
-
-The simplest way is to extend `DefaultCalendarScheme` and override only what differs.
-It implements every member against the shared Gregorian/`Intl` behavior, so an adapter that
-only disagrees about some field (e.g., timezone data) overrides only the concerned methods.
-
-The unit sizes are queried rather than assumed, which is what lets a
-non-Gregorian calendar work: `monthsPerYear()` and friends define the field
-ranges [cron](/typescript/time/addons/cron) validates against, and `monthNames`/`weekdayNames`
-supply the names it accepts. `TMonthName` and `TWeekdayName` default to
-`DefaultCalendarSchemeMonthName` (`"JAN"`–`"DEC"`) and
-`DefaultCalendarSchemeWeekdayName` (`"SUN"`–`"SAT"`), so the common case needs
-no type arguments.
-
-The three field-shaped members work in terms of two exported types:
-
-- **`CalendarSchemeFields`** — `year`, `month`, `day`, `hour`, `minute` and
-  `weekday`, all readonly. What `decompose` returns and `normalize` produces.
-  `weekday` is derived by the calendar, not an independent input.
-- **`ComposableCalendarSchemeFields`** — the same minus `weekday`, i.e.
-  `Omit<CalendarSchemeFields, "weekday">`. What `compose` and `normalize`
-  accept, since you don't get to choose a weekday.
-
-`CalendarSchemeFieldsHelper` covers the two operations implementations keep
-needing:
-
-- **`toComposable(fields)`** — drops the derived `weekday`, turning a
-  `CalendarSchemeFields` into a `ComposableCalendarSchemeFields`.
-- **`equals(a, b)`** — compares two field bags over the composable subset, so a
-  bogus `weekday` can't change the answer.
-
-Three members carry rules worth honouring precisely:
-
-- **`normalize(fields)`** applies your calendar's carry rules to out-of-range
-  input (minute 65, month 13) the way out-of-range arguments to `new Date(...)`
-  roll over. It is pure field arithmetic — timezone-independent, unrelated to
-  any real instant. Don't route it through a date library that rejects
-  out-of-range input instead of carrying.
-- **`decompose(date, timezone)`** reports the wall-clock fields as observed in
-  `timezone`.
-- **`compose(fields, timezone)`** receives fields already in range and builds a
-  `TDate`, and is the single place DST ambiguity resolves. The shared default
-  sends a spring-forward gap to the first instant past it and a fall-back
-  overlap to the earlier of the two; match that unless your date library
-  deliberately differs.
-
-The separation matters: calendar-aware code normalizes repeatedly while
-searching for a date and composes once at the end, so a DST transition
-perturbs only the answer rather than every step toward it.
-
-Every runtime base class takes an `ITimeConverter<TDate>` in its constructor
-and implements the conversion hooks by delegating to it. Write it once as a
-`RuntimeHelper` class whose static methods match `ITimeConverter`'s shape —
-a class value structurally satisfies the interface via its static side, so
-no wrapping instance is needed:
-
-```ts
-export class RuntimeHelper {
-  static convertToTimestamp(time: string | number | MyDate): number {
-    /* ... */
-  }
-  static convertToUtcDate(time: string | number | MyDate): MyDate {
-    /* ... */
-  }
-  static convertToLocalDate(timezone: TimezoneDefinition, time: string | number | MyDate): MyDate {
-    /* ... */
-  }
-}
-```
-
-## Validating time inputs
-
-Your converter receives whatever a caller passed to `convertToUtc`, `withFixedTime`
-and friends, so it has to reject nonsense before handing it to the date library.
-`@solidora/time` exports `TimeInputValidator` for that, with static guards
-the built-in adapters use:
-
-```ts
-import { TimeInputValidator } from "@solidora/time";
-
-static convertToTimestamp(time: string | number | MyDate): number {
-  TimeInputValidator.assertValid(time); // throws on undefined, null, NaN, blank string
-  /* ... */
-}
-```
-
-- **`assertValid(time)`** — throws unless `time` is usable, rejecting
-  `undefined`, `null`, `NaN`, and empty or whitespace-only strings. Typed as an
-  assertion, so `time` narrows afterwards.
-- **`throwInvalidTimeValue(time)`** — throws the same error directly, for when
-  your own parsing rejects a value the generic guard accepts.
-- **`throwInvalidTimezone(timezone)`** — the equivalent for an unusable
-  `TimezoneDefinition`.
-
-## Two entry points, two adapter classes
-
-Like `core` itself, an adapter is split into a system half and a deterministic
-half (see [Mental Model](/typescript/time/guide/mental-model)) — each with its own base
-classes, imported from `@solidora/time` and
-`@solidora/time/deterministic` respectively.
-
-**System** (`index.ts`) — one runtime, forwarding its constructor arguments
-plus `RuntimeHelper` into `BaseSystemRuntime`:
-
-```ts
-import { BaseSystemAdapter, BaseSystemRuntime, type TimezoneDefinition } from "@solidora/time";
-
-class SystemRuntime extends BaseSystemRuntime<MyDate> {
-  constructor(localTimezone: TimezoneDefinition) {
-    super(localTimezone, RuntimeHelper);
-  }
-  localNow(): MyDate {
-    /* ... */
-  }
-  utcNow(): MyDate {
-    /* ... */
-  }
-  timestampNow(): number {
-    /* ... */
-  }
-}
-
-export class SystemAdapter extends BaseSystemAdapter<MyDate> {
-  protected readonly SystemRuntimeCtor = SystemRuntime;
-}
-
-export const adapter: ISystemAdapter<MyDate> = new SystemAdapter();
-```
-
-**Deterministic** (`deterministic.ts`) — three runtimes (fixed, manual,
-sequential), each extending the matching `Base*Runtime` from
-`@solidora/time/deterministic`. Only the manual one needs the
-`advanceYears` and `advanceMonths` methods, since only it implements `IAdvanceable`:
+## A UTC-only adapter
 
 ```ts
 import {
-  BaseDeterministicAdapter,
-  BaseFixedRuntime,
-  BaseManualRuntime,
-  BaseSequentialRuntime,
-} from "@solidora/time/deterministic";
+  defineUtcOnlyAdapter,
+  TimeInputValidator,
+  toInstant,
+  type IUtcDateLibrary,
+} from "@solidora/time";
+import { MyDate } from "my-date-library";
 
-class FixedRuntime extends BaseFixedRuntime<MyDate> {
-  constructor(localTimezone: TimezoneDefinition, fixedTime: string | number | MyDate) {
-    super(localTimezone, fixedTime, RuntimeHelper);
-  }
-}
+const library: IUtcDateLibrary<MyDate> = {
+  utcNow: () => MyDate.now(),
+  timestampNow: () => toInstant({ milliseconds: Date.now() }),
+  utcFromTimestamp: (timestamp) => MyDate.fromMilliseconds(timestamp),
+  toTimestamp: (time) => {
+    TimeInputValidator.assertValid(time);
+    return toInstant({ milliseconds: MyDate.parse(time).toMilliseconds() });
+  },
+  addYears: (time, years) => time.plus({ years }),
+  addMonths: (time, months) => time.plus({ months }),
+};
 
-class SequentialRuntime extends BaseSequentialRuntime<MyDate> {
-  constructor(localTimezone: TimezoneDefinition, sequentialTimes: (string | number | MyDate)[]) {
-    super(localTimezone, sequentialTimes, RuntimeHelper);
-  }
-}
-
-class ManualRuntime extends BaseManualRuntime<MyDate> {
-  constructor(localTimezone: TimezoneDefinition, fixedTime: string | number | MyDate) {
-    super(localTimezone, fixedTime, RuntimeHelper);
-  }
-  protected advanceYears(time: MyDate, years: number): MyDate {
-    /* ... */
-  }
-  protected advanceMonths(time: MyDate, months: number): MyDate {
-    /* ... */
-  }
-}
-
-export class DeterministicAdapter extends BaseDeterministicAdapter<MyDate> {
-  protected readonly ManualRuntimeCtor = ManualRuntime;
-  protected readonly FixedRuntimeCtor = FixedRuntime;
-  protected readonly SequentialRuntimeCtor = SequentialRuntime;
-}
-
-export const adapter: IDeterministicAdapter<MyDate> = new DeterministicAdapter();
+export const adapter = defineUtcOnlyAdapter(library);
 ```
 
-If your date library can't represent an arbitrary IANA timezone (like
-native `Date` or plain Moment.js), extend `BaseUtcOnlySystemAdapter`/
-`BaseUtcOnlyDeterministicAdapter` instead — their runtime constructors drop
-the `localTimezone` parameter accordingly. See
-[Mental Model](/typescript/time/guide/mental-model) for why the two hierarchies are kept
-separate.
+| Member | Returns |
+| --- | --- |
+| `utcNow()` | the current UTC time |
+| `timestampNow()` | the current time as epoch milliseconds; called the most, so keep it direct |
+| `utcFromTimestamp(timestamp)` | the UTC date at `timestamp` |
+| `toTimestamp(time)` | the epoch milliseconds of a string, a number or a date |
+| `addYears(time, years)`, `addMonths(time, months)` | `time` moved by calendar years or months |
 
-Export each `adapter` singleton under the matching name, matching every
-built-in adapter, so it drops straight into the corresponding
-`createTimeProvider.for(adapter)`.
+A function must never mutate the date it is given. `defineAdapter()` and
+`defineUtcOnlyAdapter()` throw a `TypeError` when a member is missing.
 
-For a complete worked example, read any of the built-in adapters' source —
-`adapter-native` is the shortest (UTC-only), `adapter-dayjs` the shortest
-full (timezone-aware) one — in the
-[`packages/`](https://github.com/solidora/time-ts/tree/main/packages)
-directory of the repository.
+## A timezone-aware adapter
+
+Add the two local members and use `defineAdapter()`. That is what gives the
+builder its `withTimezone()` and the clock its `localNow()`:
+
+```ts
+import { defineAdapter, type IDateLibrary } from "@solidora/time";
+
+const zonedLibrary: IDateLibrary<MyDate> = {
+  ...library,
+  localNow: (timezone) => MyDate.now().inZone(timezone),
+  localFromTimestamp: (timezone, timestamp) => MyDate.fromMilliseconds(timestamp).inZone(timezone),
+};
+
+export const adapter = defineAdapter(zonedLibrary);
+```
+
+Both throw when the timezone is unknown.
+
+## Validating inputs
+
+`toTimestamp()` receives whatever a caller passed to `convertToUtc()`,
+`withFixedTime()` and friends, so it has to reject nonsense.
+`TimeInputValidator` has the guards the built-in adapters use:
+
+- **`assertValid(time)`** throws on `undefined`, `null`, `NaN` and blank strings.
+- **`throwInvalidTimeValue(time)`** throws the same error, for when
+  your own parsing rejects a value the generic guard accepts.
+- **`throwInvalidTimezone(timezone)`** is the equivalent for a timezone.
+
+## Calendar scheme
+
+`calendarScheme` is the one optional member. [Cron schedules](/typescript/time/addons/cron)
+use it to turn wall-clock fields into dates. Without it, the adapter gets
+`DefaultCalendarScheme`: the Gregorian calendar with the host's `Intl` timezone data.
+
+Provide one to resolve wall-clock times against your library's own timezone
+data, or to describe another calendar. The simplest way is to extend
+`DefaultCalendarScheme` and override only what differs, as
+`@solidora/time-adapter-moment-timezone` does with `decompose` and `compose`:
+
+```ts
+import {
+  DefaultCalendarScheme,
+  type CalendarSchemeFields,
+  type ComposableCalendarSchemeFields,
+  type TimezoneDefinition,
+} from "@solidora/time";
+
+class MyCalendarScheme extends DefaultCalendarScheme<MyDate> {
+  override decompose(date: MyDate, timezone: TimezoneDefinition): CalendarSchemeFields {
+    return date.inZone(timezone).fields();
+  }
+
+  override compose(fields: ComposableCalendarSchemeFields, timezone: TimezoneDefinition): MyDate {
+    return MyDate.fromFields(fields, timezone);
+  }
+}
+
+export const adapter = defineAdapter({
+  ...zonedLibrary,
+  calendarScheme: new MyCalendarScheme(zonedLibrary),
+});
+```
+
+`ICalendarScheme<TDate>` also describes the unit sizes (`monthsPerYear()`,
+`daysPerWeek()`...) and the month and weekday names cron accepts, which is what
+lets a non-Gregorian calendar work. Three members carry rules to follow precisely:
+
+- **`normalize(fields)`** carries out-of-range input (minute 65, month 13) the way
+  `new Date(...)` rolls over. It is pure field arithmetic, unrelated to
+  any timezone. Don't route it through a library that rejects such input.
+- **`decompose(date, timezone)`** returns the wall-clock fields seen in `timezone`.
+- **`compose(fields, timezone)`** builds a date from fields already in range, and is
+  the single place where DST ambiguity resolves. The default sends a
+  spring-forward gap to the first instant past it and a fall-back overlap to the
+  earlier of the two. Match that unless your library deliberately differs.
+
+`CalendarSchemeFields` holds `year`, `month`, `day`, `hour`, `minute` and
+`weekday`. `ComposableCalendarSchemeFields` is the same without `weekday`, which
+the calendar derives. `CalendarSchemeFieldsHelper` has `toComposable(fields)`,
+which drops the weekday, and `equals(a, b)`, which ignores it.
+
+For complete examples, read the built-in adapters in
+[`packages/`](https://github.com/solidora/time-ts/tree/main/packages):
+`adapter-native` is the shortest UTC-only one and `adapter-dayjs` the shortest
+timezone-aware one.

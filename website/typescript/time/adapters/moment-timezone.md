@@ -11,24 +11,25 @@ npm install @solidora/time @solidora/time-adapter-moment-timezone
 import { createTimeProvider } from "@solidora/time";
 import { adapter } from "@solidora/time-adapter-moment-timezone";
 
-const timeProvider = createTimeProvider.for(adapter).withTimezone("Europe/Paris").create();
+const timeProvider = createTimeProvider(adapter).asNative().withTimezone("Europe/Paris").create();
 
 timeProvider.clock.utcNow(); // moment.Moment, in UTC
 timeProvider.clock.localNow(); // moment.Moment, in Europe/Paris
 ```
 
 ```ts
-// tests — same date type, from the /deterministic subpath
+// tests: same adapter, same date type
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-moment-timezone/deterministic";
+import { adapter } from "@solidora/time-adapter-moment-timezone";
 
-const timeProvider = createTimeProvider.for(adapter).asFixed().withFixedTime(0).create();
+const timeProvider = createTimeProvider(adapter)
+  .asArranged((arrange) => arrange.withFixedTime(0))
+  .create();
 ```
 
 - **Date type:** `moment.Moment` (same as plain Moment.js).
 - **Peer dependencies:** `moment` and `moment-timezone`.
-- **Timezone support:** full — `ISystemAdapter`/`ITimeProvider` (or
-  `IDeterministicAdapter` on the `/deterministic` side), real IANA zones via
+- **Timezone support:** full (`IAdapter`, `ITimeProvider`), real IANA zones via
   `moment-timezone`'s bundled data.
 
 Pick this over [plain `adapter-moment`](/typescript/time/adapters/moment) whenever you need

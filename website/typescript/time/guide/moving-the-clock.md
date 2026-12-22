@@ -32,10 +32,7 @@ for `snap`. Only `sleep` accepts both. `flow` with `"paused"` and `snap` with
 
 ::: warning Only a snap goes backward  
 A negative `flow` or `sleep` throws `A clock can't flow backward. Use { as: "snap" }`.  
-Only the wall clock can go back, and that is what `snap` is for.  
-_Note: the deprecated
-`advance()` still accepts negative values, and moves monotonic time back with
-the wall clock._
+Only the wall clock can go back, and that is what `snap` is for.
 :::
 
 `sleep` wakes up inside the call: when `moveBy()` returns, the overdue timers
@@ -63,8 +60,7 @@ timeProvider.clock.moveBy({ hours: -1 }, { as: "snap" }); // NTP set the wall cl
 timeProvider.clock.moveTo("2026-03-29T01:00:00.000Z"); // time passes up to that instant
 ```
 
-`moveBy()` takes the same fields `advance()` did and applies them in the same
-order. `moveTo()` takes an ISO string, `EpochMilliseconds` (see
+`moveBy()` applies years, then months, down to milliseconds. `moveTo()` takes an ISO string, `EpochMilliseconds` (see
 `toInstant()`) or a `TDate`.
 
 ### Stepping through timers
@@ -89,7 +85,9 @@ until none is left, including the ones those timers schedule. It takes
 always ends that way. Set another limit on the builder:
 
 ```ts
-createTimeProvider.for(adapter).asManual().withMoveUntilTimersLimit(50).create();
+createTimeProvider(adapter)
+  .asManual((manual) => manual.withMoveUntilTimersLimit(50))
+  .create();
 ```
 
 Animation frames and idle callbacks are not timers here. The queries above and
@@ -117,18 +115,20 @@ microtasks. `timers.pendingCount` counts timers only.
 
 Each read of a [sequential clock](/typescript/time/guide/sequential-clock) moves it to the
 next instant. A backward instant is a snap and a forward one a flow, unless
-`withSequentialTime()` says otherwise:
+the item says otherwise with `{ time, as }`:
 
 ```ts
-createTimeProvider
-  .for(adapter)
-  .asSequential()
-  .withSequentialTime("2026-01-01T09:00:00.000Z")
-  .withSequentialTime("2026-01-01T17:00:00.000Z", { as: "sleep" })
+createTimeProvider(adapter)
+  .asArranged((arrange) =>
+    arrange.withTimeSequence([
+      "2026-01-01T09:00:00.000Z",
+      { time: "2026-01-01T17:00:00.000Z", as: "sleep" },
+    ]),
+  )
   .create();
 ```
 
-A backward instant with `as: "flow"` or `as: "sleep"` throws at `create()`.
+A backward instant with `as: "flow"` or `as: "sleep"` throws.
 
 ## Addons after a step
 
