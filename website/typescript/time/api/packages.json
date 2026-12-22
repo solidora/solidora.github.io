@@ -1,1 +1,14 @@
-{}
+{
+  "@solidora/time": "0.2.0",
+  "@solidora/time-adapter-dayjs": "0.2.0",
+  "@solidora/time-adapter-luxon": "0.2.0",
+  "@solidora/time-adapter-moment": "0.2.0",
+  "@solidora/time-adapter-moment-timezone": "0.2.0",
+  "@solidora/time-adapter-native": "0.2.0",
+  "@solidora/time-adapter-temporal": "0.2.0",
+  "@solidora/time-addon-animation-frame": "0.2.0",
+  "@solidora/time-addon-compat": "0.2.0",
+  "@solidora/time-addon-cron": "0.2.0",
+  "@solidora/time-addon-eta": "0.2.0",
+  "@solidora/time-addon-idle": "0.2.0"
+}

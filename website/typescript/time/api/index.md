@@ -4,4 +4,17 @@
 
 Generated from the type declarations each release ships.
 
-Nothing generated yet: it appears with the next release.
+| Package | Version |
+| --- | --- |
+| [`@solidora/time`](./time/) | 0.2.0 |
+| [`@solidora/time-adapter-dayjs`](./time-adapter-dayjs/) | 0.2.0 |
+| [`@solidora/time-adapter-luxon`](./time-adapter-luxon/) | 0.2.0 |
+| [`@solidora/time-adapter-moment`](./time-adapter-moment/) | 0.2.0 |
+| [`@solidora/time-adapter-moment-timezone`](./time-adapter-moment-timezone/) | 0.2.0 |
+| [`@solidora/time-adapter-native`](./time-adapter-native/) | 0.2.0 |
+| [`@solidora/time-adapter-temporal`](./time-adapter-temporal/) | 0.2.0 |
+| [`@solidora/time-addon-animation-frame`](./time-addon-animation-frame/) | 0.2.0 |
+| [`@solidora/time-addon-compat`](./time-addon-compat/) | 0.2.0 |
+| [`@solidora/time-addon-cron`](./time-addon-cron/) | 0.2.0 |
+| [`@solidora/time-addon-eta`](./time-addon-eta/) | 0.2.0 |
+| [`@solidora/time-addon-idle`](./time-addon-idle/) | 0.2.0 |
