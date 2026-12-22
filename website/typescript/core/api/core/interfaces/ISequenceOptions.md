@@ -1,4 +1,4 @@
-[@solidora/core](../../index.md) / [index](../index.md) / ISequenceOptions
+[@solidora/core](../index.md) / ISequenceOptions
 
 # Interface: ISequenceOptions
 

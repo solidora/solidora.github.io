@@ -1,4 +1,4 @@
-[@solidora/core](../../index.md) / [index](../index.md) / declareSequence
+[@solidora/core](../index.md) / declareSequence
 
 # Function: declareSequence()
 

@@ -1,4 +1,4 @@
-[@solidora/core](../../index.md) / [index](../index.md) / SequenceExhaustionBehavior
+[@solidora/core](../index.md) / SequenceExhaustionBehavior
 
 # Type Alias: SequenceExhaustionBehavior
 

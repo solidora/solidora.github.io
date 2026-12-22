@@ -1,4 +1,4 @@
-[@solidora/core](../../index.md) / [index](../index.md) / ISecureRandomByteGenerator
+[@solidora/core](../index.md) / ISecureRandomByteGenerator
 
 # Interface: ISecureRandomByteGenerator
 
@@ -8,10 +8,6 @@ Draws random bytes from a cryptographically secure source. It has the same shape
 ## Extends
 
 - [`IRandomByteGenerator`](IRandomByteGenerator.md)
-
-## Extended by
-
-- [`ISecureRandomSource`](ISecureRandomSource.md)
 
 ## Methods
 

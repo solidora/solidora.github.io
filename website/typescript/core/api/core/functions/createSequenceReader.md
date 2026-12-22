@@ -1,4 +1,4 @@
-[@solidora/core](../../index.md) / [index](../index.md) / createSequenceReader
+[@solidora/core](../index.md) / createSequenceReader
 
 # Function: createSequenceReader()
 

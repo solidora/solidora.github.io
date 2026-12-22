@@ -1,4 +1,4 @@
-[@solidora/core](../../index.md) / [index](../index.md) / IRandomByteGenerator
+[@solidora/core](../index.md) / IRandomByteGenerator
 
 # Interface: IRandomByteGenerator
 
