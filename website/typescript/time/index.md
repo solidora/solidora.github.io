@@ -8,7 +8,7 @@ replaces: "`Date`, `setTimeout`, `setInterval`, `performance`, `queueMicrotask`"
 
 [`@solidora/time`](https://npmx.dev/package/@solidora/time) is a plain, DI-friendly object that makes time an explicit dependency: a clock, a converter, a scheduler and timings, swappable per call site. In a test, time only moves when your test moves it, and only inside the test that moves it. No global patch, no restore step.
 
-It is date-library agnostic, has no third-party runtime dependencies, and is [several times faster](https://github.com/solidora/time-ts/blob/main/BENCHMARK.md) than Jest or Sinon fake timers.
+It is date-library agnostic and has no third-party runtime dependencies.
 
 ::: tip Full documentation
 The [full guide](/typescript/time/guide/) covers clock strategies, adapters, addons, dependency injection and migration.
