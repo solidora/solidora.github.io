@@ -39,6 +39,7 @@ class Coupon {
 
 ```bash [npm]
 npm install @solidora/cryptography
+npm install @solidora/filesystem
 npm install @solidora/identifier
 npm install @solidora/random
 npm install @solidora/time @solidora/time-adapter-native
@@ -46,6 +47,7 @@ npm install @solidora/time @solidora/time-adapter-native
 
 ```bash [deno]
 deno add jsr:@solidora/cryptography
+deno add jsr:@solidora/filesystem
 deno add jsr:@solidora/identifier
 deno add jsr:@solidora/random
 deno add jsr:@solidora/time jsr:@solidora/time-adapter-native
@@ -80,6 +82,7 @@ it("rolls what the test asks for", () => {
 Read the page of the provider you need:
 
 - [Cryptography](/typescript/cryptography/)
+- [Filesystem](/typescript/filesystem/)
 - [Identifier](/typescript/identifier/)
 - [Random](/typescript/random/)
 - [Time](/typescript/time/)
