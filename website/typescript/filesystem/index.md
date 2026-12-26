@@ -6,7 +6,7 @@ replaces: "`node:fs`"
 
 [`@solidora/filesystem`](https://npmx.dev/package/@solidora/filesystem) makes the filesystem an injectable dependency. Code that needs files receives a provider instead of importing `node:fs`. The system's files in production. Files in memory in tests, with the failures you declare: a full disk, a refused permission.
 
-ESM and CommonJS, tree-shakable, for Node, Deno and Bun. The in-memory provider also runs in browsers and Workers.
+ESM and CommonJS, tree-shakable, for Node, Deno and Bun. Browsers keep files in their own storage, and files kept in memory work everywhere.
 
 ::: warning Pre-1.0
 `@solidora/filesystem` is still before its first major version and may get breaking changes.
@@ -66,35 +66,51 @@ expect(await filesystem.file.read("archive.txt")).toBe("first\nsecond\n");
 
 A provider has three groups of operations. `entry` holds those that work the same on a file and on a directory.
 
-| Operation                   | What it does                                                                                                          |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `file.read(path, { as })`   | The whole file, as `"text"` (default) or `"bytes"`                                                                    |
-| `file.stream(path, { as })` | The file piece by piece, as `"text"` (default), `"bytes"` or `"lines"`                                                |
-| `file.write(path, content)` | Writes text, bytes, or a stream of them. `whenExists`: `"append"`, `"replace"`, `"throw"`                             |
-| `directory.create(path)`    | Creates a directory; with `{ withAncestors: true }`, the missing ones above it too. `whenExists`: `"throw"`, `"keep"` |
-| `directory.list(path)`      | The `{ name, kind }` of each entry, sorted by name                                                                    |
-| `directory.stream(path)`    | The same one at a time, in no promised order                                                                          |
-| `entry.getInfo(path)`       | `kind`, `modifiedTimestamp`, `permissions`, and the `size` of a file                                                  |
-| `entry.move(from, to)`      | Moves or renames. `whenExists`: `"throw"`, `"replace"`                                                                |
-| `entry.copy(from, to)`      | Copies content and permissions; a directory needs `{ withDescendants: true }`. `whenExists` as `move`                 |
-| `entry.remove(path)`        | Removes a file or an empty directory; any with `{ withDescendants: true }`. `whenMissing`: `"throw"`, `"ignore"`      |
+| Operation                       | What it does                                                                                                          |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `file.read(path, { as })`       | The whole file, as `"text"` (default) or `"bytes"`                                                                    |
+| `file.streamRead(path, { as })` | The file piece by piece, as `"text"` (default), `"bytes"` or `"lines"`                                                |
+| `file.write(path, content)`     | Writes text, bytes, or a stream of them. `whenExists`: `"append"`, `"replace"`, `"throw"`                             |
+| `file.streamWrite(path)`        | Keeps the file open, to `write` to it several times. `whenExists` as `write`, looked up once                          |
+| `directory.create(path)`        | Creates a directory; with `{ withAncestors: true }`, the missing ones above it too. `whenExists`: `"throw"`, `"keep"` |
+| `directory.list(path)`          | The `{ name, kind }` of each entry, sorted by name                                                                    |
+| `directory.streamList(path)`    | The same one at a time, in no promised order                                                                          |
+| `entry.getInfo(path)`           | `kind`, `modifiedTimestamp`, `permissions`, and the `size` of a file                                                  |
+| `entry.move(from, to)`          | Moves or renames. `whenExists`: `"throw"`, `"replace"`                                                                |
+| `entry.copy(from, to)`          | Copies content and permissions; a directory needs `{ withDescendants: true }`. `whenExists` as `move`                 |
+| `entry.remove(path)`            | Removes a file or an empty directory; any with `{ withDescendants: true }`. `whenMissing`: `"throw"`, `"ignore"`      |
 
-For each option, the first value is the default. Paths are absolute, or relative to the current directory.
+The verb alone does everything in one call; with `stream` in front, it works piece by piece. For each option, the first value is the default. Paths are absolute, or relative to the current directory.
 
 Code that needs one operation asks for its narrow role, e.g. `IFileReader<"text">`, `IDirectoryLister` or `IEntryRemover`.
 
 ### Large files and directories
 
-`stream` never holds everything in memory, and `write` takes what it gives:
+`streamRead` and `streamList` never hold everything in memory, and `write` takes what they give:
 
 ```ts
-for await (const line of filesystem.file.stream("access.log", { as: "lines" })) count(line);
-for await (const { name } of filesystem.directory.stream("cache")) visit(name);
+for await (const line of filesystem.file.streamRead("access.log", { as: "lines" })) count(line);
+for await (const { name } of filesystem.directory.streamList("cache")) visit(name);
 
-await filesystem.file.write("all.log", filesystem.file.stream("today.log", { as: "bytes" }));
+await filesystem.file.write("all.log", filesystem.file.streamRead("today.log", { as: "bytes" }));
 ```
 
-The file is opened when the loop starts, and closed when it ends, even early.
+The file or directory is opened when the loop starts, and closed when it ends, even early.
+
+`streamWrite` keeps a file open for content your code produces over time. The file is opened by the first `write`, and closed at the end of the scope, even after an error:
+
+```ts
+await using report = filesystem.file.streamWrite("report.csv", { whenExists: "replace" });
+await report.write("name,size\n");
+for (const { name, size } of photos) await report.write(`${name},${size}\n`);
+```
+
+Without `await using`, call `dispose()`. The other two have it as well, for pieces taken by hand rather than with a loop:
+
+```ts
+await using lines = filesystem.file.streamRead("report.csv", { as: "lines" });
+const { value: header } = await lines[Symbol.asyncIterator]().next();
+```
 
 ### Text
 
@@ -106,7 +122,7 @@ Both use the system's own calls, which are fast and don't go through your progra
 
 ### Stopping an operation
 
-`file.read`, `file.stream`, `file.write`, `directory.stream`, `entry.copy` and `entry.move` take a `signal`:
+`file.read`, `file.streamRead`, `file.write`, `file.streamWrite`, `directory.streamList`, `entry.copy` and `entry.move` take a `signal`:
 
 ```ts
 await filesystem.file.read("access.log", { signal: AbortSignal.timeout(5_000) });
@@ -164,7 +180,52 @@ A file or directory can have its own `whenExists`. If writing fails halfway, wha
 
 `withInitialEntriesFor({ path: "data", whenMissing }, …)` says what to do when the starting directory itself doesn't exist: `"createWithAncestors"` (default), `"create"` it alone, or `"throw"`.
 
-It needs `node:fs`, so Node, Deno or Bun. In browsers the package loads, and `create()` throws a `TypeError`.
+The disk needs `node:fs`, so Node, Deno or Bun. In browsers the package loads, and `create()` throws a `TypeError`, unless files are kept in the browser or in memory.
+
+### In the browser
+
+`withStorage(browserStorage())` keeps the files in the browser, from one visit to the next:
+
+```ts
+import { browserStorage, createFilesystemProvider } from "@solidora/filesystem";
+
+const filesystem = createFilesystemProvider()
+  .asNative((native) => native.withStorage(browserStorage()))
+  .create();
+await filesystem.directory.create("/drafts", { whenExists: "keep" });
+await filesystem.file.write("/drafts/today.txt", "Dear all,", { whenExists: "replace" });
+```
+
+They are in the [private file system](https://developer.mozilla.org/en-US/docs/Web/API/File_System_API/Origin_private_file_system) of the page's origin, which all its pages and workers share. Paths use `/`, and relative ones start from `/`. A few things differ from the disk:
+
+- There are no initial entries, as `create()` doesn't wait for them to be written.
+- `entry.getInfo` gives `undefined` for `permissions`, and for a directory's `modifiedTimestamp`: browsers have neither. The types say so, for this storage only.
+- What is written shows when the file is closed: at the end of `file.write`, or when `file.streamWrite` is disposed of. While a `streamWrite` is open, don't write to the same file elsewhere: the last one closed wins. Several `file.write` at once lose nothing.
+- Appending copies the file first: for many small additions to a large file, prefer one `streamWrite`.
+- Moving a directory copies it where the browser can't move it, as in Chrome.
+- A full storage gives the reason `"noSpace"`. The browser may clear the storage when it runs out of space, unless the page asks for [`navigator.storage.persist()`](https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/persist).
+
+`create()` throws a `TypeError` where the storage is missing: outside of browsers, on pages without HTTPS (except `localhost`), and in Safari before 26.
+
+### In memory
+
+`withStorage(inMemory())` keeps the files in memory instead, on every runtime: temporary files, or a server whose disk is read-only.
+
+```ts
+import { createFilesystemProvider, inMemory } from "@solidora/filesystem";
+
+createFilesystemProvider()
+  .asNative((native) =>
+    native
+      .withStorage(inMemory())
+      .withInitialEntriesFor("/data", (entries) => entries.withDirectory({ path: "cache" })),
+  )
+  .create();
+```
+
+Each `create()` starts from the initial entries alone. Paths use `/` on every system, and relative ones start from `/`. The files last as long as the provider, and take as much memory as their content.
+
+In tests, prefer the arranged provider: it can fail on demand, and its dates don't change from one run to the next.
 
 ## Arranged provider
 
@@ -210,7 +271,15 @@ createFilesystemProvider()
   .create();
 ```
 
-`times` is how many calls fail before the operation works again; without it, they all do. A failure for the path itself comes before one for every path. `entry.move` and `entry.copy` take `from` instead of `path`.
+`times` is how many calls fail before the operation works again; without it, they all do. `after` is how many work before the first failure, e.g. for a disk that becomes full; each `write` of a `file.streamWrite` counts as a call. A failure for the path itself comes before one for every path. `entry.move` and `entry.copy` take `from` instead of `path`.
+
+## TypeScript
+
+Streams are typed with `Symbol.asyncDispose`. Add `"esnext.disposable"` to your `lib`, unless it already has `"esnext"` or your project uses a recent `@types/node`:
+
+```json
+{ "compilerOptions": { "lib": ["es2022", "esnext.disposable"] } }
+```
 
 ## Links
 
