@@ -3,7 +3,7 @@
 # Interface: INativeIdentifierOptions
 
 `asNative()`'s options, before `withClock()`: randomness is always `crypto.getRandomValues`,
-so `"uuid4"` and `"randomId"` are offered.
+so `"uuid4"`, `"nanoId"` and `"randomId"` are offered.
 
 ## Properties
 

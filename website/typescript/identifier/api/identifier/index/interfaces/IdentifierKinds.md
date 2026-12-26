@@ -6,6 +6,23 @@ Each kind of identifier: the id it returns and the options `generate` takes for 
 
 ## Properties
 
+### nanoId
+
+> **nanoId**: `object`
+
+Nano ID: 21 URL-safe characters, 126 random bits, not sortable, reveals nothing. For another
+length or alphabet, use `"randomId"`.
+
+#### id
+
+> **id**: [`NanoId`](../type-aliases/NanoId.md)
+
+#### options
+
+> **options**: \[\]
+
+***
+
 ### randomId
 
 > **randomId**: `object`

@@ -81,6 +81,12 @@ Re-exports [MillisecondOverflowBehavior](../index/type-aliases/MillisecondOverfl
 
 ***
 
+### NanoId
+
+Re-exports [NanoId](../index/type-aliases/NanoId.md)
+
+***
+
 ### RandomId
 
 Re-exports [RandomId](../index/type-aliases/RandomId.md)

@@ -4,7 +4,7 @@
 
 > **createIdentifierProvider**(): [`IIdentifierProviderBuilder`](../interfaces/IIdentifierProviderBuilder.md)
 
-Starts building a native identifier provider: `asNative()` generates `"uuid4"` and
+Starts building a native identifier provider: `asNative()` generates `"uuid4"`, `"nanoId"` and
 `"randomId"` from `crypto.getRandomValues`, `asNative((native) => native.withClock(clock))`
 every kind.
 

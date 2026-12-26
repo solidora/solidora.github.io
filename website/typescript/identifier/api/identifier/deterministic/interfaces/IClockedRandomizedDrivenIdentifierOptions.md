@@ -57,8 +57,8 @@ counts: `"advance"` (default) moves to the next millisecond, `"throw"` throws a 
 > **withRandomSource**(`source`): `IClockedRandomizedDrivenIdentifierOptions`
 
 Draws random words from `source`, little-endian, each id's words in one `generateBytes`
-call: `"uuid4"` and `"randomId"` alone, every kind with `withClock()` too. The same type as
-random's and cryptography's `drive.withSource()`. Ids are only as unguessable as `source`.
+call: `"uuid4"`, `"nanoId"` and `"randomId"` alone, every kind with `withClock()` too. The
+same type as random's and cryptography's `drive.withSource()`. Ids are only as unguessable as `source`.
 
 #### Parameters
 

@@ -12,7 +12,7 @@ Starts building a native identifier provider: pick the mode first.
 
 > **asNative**(): [`INativeIdentifierProviderBuilder`](INativeIdentifierProviderBuilder.md)\<[`RandomizedIdentifierKind`](../type-aliases/RandomizedIdentifierKind.md)\>
 
-Generates from `crypto.getRandomValues`, with no clock: `"uuid4"` and `"randomId"`.
+Generates from `crypto.getRandomValues`, with no clock: `"uuid4"`, `"nanoId"` and `"randomId"`.
 
 ##### Returns
 
@@ -44,7 +44,7 @@ options it was given, or sets an overflow behavior but no clock.
 
 > **asNative**(`configure`): [`INativeIdentifierProviderBuilder`](INativeIdentifierProviderBuilder.md)\<[`RandomizedIdentifierKind`](../type-aliases/RandomizedIdentifierKind.md)\>
 
-Generates from `crypto.getRandomValues`, with no clock: `"uuid4"` and `"randomId"`.
+Generates from `crypto.getRandomValues`, with no clock: `"uuid4"`, `"nanoId"` and `"randomId"`.
 
 ##### Parameters
 

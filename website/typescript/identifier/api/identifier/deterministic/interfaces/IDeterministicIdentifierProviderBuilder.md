@@ -87,7 +87,7 @@ options it was given.
 
 > **asDrivenBy**(`drive`): [`IDrivenIdentifierProviderBuilder`](IDrivenIdentifierProviderBuilder.md)\<[`RandomizedIdentifierKind`](../../index/type-aliases/RandomizedIdentifierKind.md)\>
 
-Runs on the random source `drive` sets alone: `"uuid4"` and `"randomId"`.
+Runs on the random source `drive` sets alone: `"uuid4"`, `"nanoId"` and `"randomId"`.
 
 ##### Parameters
 

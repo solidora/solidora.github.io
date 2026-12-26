@@ -2,7 +2,7 @@
 
 # index
 
-Native identifier providers: UUID v7 and v4, ULID, random string ids and timestamp sequence
+Native identifier providers: UUID v7 and v4, ULID, Nano ID, random string ids and timestamp sequence
 ids, from `crypto.getRandomValues` and the clock you inject, through
 `createIdentifierProvider().asNative(...)`.
 
@@ -23,6 +23,7 @@ ids, from `crypto.getRandomValues` and the clock you inject, through
 - [ClockedIdentifierKind](type-aliases/ClockedIdentifierKind.md)
 - [IdentifierKind](type-aliases/IdentifierKind.md)
 - [MillisecondOverflowBehavior](type-aliases/MillisecondOverflowBehavior.md)
+- [NanoId](type-aliases/NanoId.md)
 - [RandomId](type-aliases/RandomId.md)
 - [RandomizedIdentifierKind](type-aliases/RandomizedIdentifierKind.md)
 - [TimestampSequenceId](type-aliases/TimestampSequenceId.md)
