@@ -2,7 +2,7 @@
 
 # Interface: INativeInitialFile
 
-A file to write to the disk.
+A file to start with.
 
 ## Extends
 

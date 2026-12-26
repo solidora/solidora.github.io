@@ -8,22 +8,46 @@ Starts building a native filesystem provider: pick the mode first.
 
 ### asNative()
 
+#### Call Signature
+
 > **asNative**(`configure?`): [`INativeFilesystemProviderBuilder`](INativeFilesystemProviderBuilder.md)
 
-Uses the system's filesystem, through `node:fs`. `configure` can declare files and directories
-to start with, e.g. `(native) => native.withInitialEntriesFor("data", entries)`.
+Uses the system's filesystem, through `node:fs`, or the storage `configure` chooses, e.g.
+`(native) => native.withStorage(inMemory())`. `configure` can also declare files and
+directories to start with, e.g. `(native) => native.withInitialEntriesFor("data", entries)`.
 
-#### Parameters
+##### Parameters
 
-##### configure?
+###### configure?
 
 (`native`) => [`INativeFilesystemOptions`](INativeFilesystemOptions.md)
 
-#### Returns
+##### Returns
 
 [`INativeFilesystemProviderBuilder`](INativeFilesystemProviderBuilder.md)
 
-#### Throws
+##### Throws
+
+If `configure` is not a function, or returns something other than the
+options it was given.
+
+#### Call Signature
+
+> **asNative**(`configure`): [`INativeFilesystemProviderBuilder`](INativeFilesystemProviderBuilder.md)\<[`BrowserEntryInfo`](../type-aliases/BrowserEntryInfo.md)\>
+
+Keeps the files in the browser: `(native) => native.withStorage(browserStorage())`.
+
+##### Parameters
+
+###### configure
+
+(`native`) => [`IBrowserFilesystemOptions`](IBrowserFilesystemOptions.md)
+
+##### Returns
+
+[`INativeFilesystemProviderBuilder`](INativeFilesystemProviderBuilder.md)\<[`BrowserEntryInfo`](../type-aliases/BrowserEntryInfo.md)\>
+
+##### Throws
 
 If `configure` is not a function, or returns something other than the
 options it was given.

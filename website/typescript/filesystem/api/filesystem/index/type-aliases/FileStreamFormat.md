@@ -4,4 +4,4 @@
 
 > **FileStreamFormat** = keyof [`FileStreamFormats`](../interfaces/FileStreamFormats.md)
 
-The name of a format `stream` reads a file as.
+The name of a format `streamRead` reads a file as.

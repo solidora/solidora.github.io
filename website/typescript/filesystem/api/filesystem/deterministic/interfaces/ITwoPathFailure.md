@@ -10,6 +10,19 @@ Fails an operation that goes from one path to another.
 
 ## Properties
 
+### after?
+
+> `readonly` `optional` **after?**: `number`
+
+How many matching calls work before the first one that fails, e.g. for a disk that becomes full
+after a few writes. Default: none.
+
+#### Inherited from
+
+[`IFailureBase`](IFailureBase.md).[`after`](IFailureBase.md#after)
+
+***
+
 ### from?
 
 > `readonly` `optional` **from?**: `string`

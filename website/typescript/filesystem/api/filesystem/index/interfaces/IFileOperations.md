@@ -7,8 +7,9 @@ Every operation that only makes sense on a file.
 ## Extends
 
 - [`IFileReader`](IFileReader.md)
-- [`IFileStreamer`](IFileStreamer.md)
+- [`IFileStreamReader`](IFileStreamReader.md)
 - [`IFileWriter`](IFileWriter.md)
+- [`IFileStreamWriter`](IFileStreamWriter.md)
 
 ## Properties
 
@@ -52,7 +53,7 @@ keyof [`FileStreamFormats`](FileStreamFormats.md)
 
 #### Inherited from
 
-[`IFileStreamer`](IFileStreamer.md).[`[streamFormats]`](IFileStreamer.md#streamformats)
+[`IFileStreamReader`](IFileStreamReader.md).[`[streamFormats]`](IFileStreamReader.md#streamformats)
 
 ***
 
@@ -92,13 +93,14 @@ If the file can't be read.
 
 ***
 
-### stream
+### streamRead
 
-> `readonly` **stream**: \<`F`\>(`path`, ...`options`) => `AsyncIterable`\<[`FileStreamFormats`](FileStreamFormats.md)\[`F`\]\>
+> `readonly` **streamRead**: \<`F`\>(`path`, ...`options`) => [`IDisposableStream`](IDisposableStream.md)\<[`FileStreamFormats`](FileStreamFormats.md)\[`F`\]\>
 
-Reads a file piece by piece: `for await (const text of file.stream(path))`. The file is opened
-when the loop starts and closed when it ends, even early; the loop throws a `FilesystemError`
-if the file can't be read. `stream(path)` is short for `stream(path, { as: "text" })`.
+Reads a file piece by piece: `for await (const text of file.streamRead(path))`. The file is
+opened when the loop starts and closed when it ends, even early; the loop throws a
+`FilesystemError` if the file can't be read. `streamRead(path)` is short for
+`streamRead(path, { as: "text" })`.
 
 #### Type Parameters
 
@@ -114,15 +116,42 @@ if the file can't be read. `stream(path)` is short for `stream(path, { as: "text
 
 ##### options
 
-...\[`F`\] *extends* \[`never`\] ? \[`options`: [`IFileStreamOptions`](IFileStreamOptions.md)\<keyof [`FileStreamFormats`](FileStreamFormats.md)\>\] : \[`F`\] *extends* \[`"text"`\] ? \[`options?`: `Partial`\<[`IFileStreamOptions`](IFileStreamOptions.md)\<`F`\>\>\] : \[`options`: [`IFileStreamOptions`](IFileStreamOptions.md)\<`F`\>\]
+...\[`F`\] *extends* \[`never`\] ? \[`options`: [`IFileStreamReadOptions`](IFileStreamReadOptions.md)\<keyof [`FileStreamFormats`](FileStreamFormats.md)\>\] : \[`F`\] *extends* \[`"text"`\] ? \[`options?`: `Partial`\<[`IFileStreamReadOptions`](IFileStreamReadOptions.md)\<`F`\>\>\] : \[`options`: [`IFileStreamReadOptions`](IFileStreamReadOptions.md)\<`F`\>\]
 
 #### Returns
 
-`AsyncIterable`\<[`FileStreamFormats`](FileStreamFormats.md)\[`F`\]\>
+[`IDisposableStream`](IDisposableStream.md)\<[`FileStreamFormats`](FileStreamFormats.md)\[`F`\]\>
 
 #### Inherited from
 
-[`IFileStreamer`](IFileStreamer.md).[`stream`](IFileStreamer.md#stream)
+[`IFileStreamReader`](IFileStreamReader.md).[`streamRead`](IFileStreamReader.md#streamread)
+
+***
+
+### streamWrite
+
+> `readonly` **streamWrite**: (`path`, `options?`) => [`IOpenWritableFile`](IOpenWritableFile.md)
+
+Keeps a file open to write to it: `await using log = file.streamWrite(path)`. The file is
+opened, and created if needed, by the first `write`, or by `dispose` if nothing was written.
+
+#### Parameters
+
+##### path
+
+`string`
+
+##### options?
+
+[`IFileStreamWriteOptions`](IFileStreamWriteOptions.md)
+
+#### Returns
+
+[`IOpenWritableFile`](IOpenWritableFile.md)
+
+#### Inherited from
+
+[`IFileStreamWriter`](IFileStreamWriter.md).[`streamWrite`](IFileStreamWriter.md#streamwrite)
 
 ***
 

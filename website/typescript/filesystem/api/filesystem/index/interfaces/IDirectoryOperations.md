@@ -8,7 +8,7 @@ Every operation that only makes sense on a directory.
 
 - [`IDirectoryCreator`](IDirectoryCreator.md)
 - [`IDirectoryLister`](IDirectoryLister.md)
-- [`IDirectoryStreamer`](IDirectoryStreamer.md)
+- [`IDirectoryStreamLister`](IDirectoryStreamLister.md)
 
 ## Properties
 
@@ -68,13 +68,14 @@ If the directory can't be listed.
 
 ***
 
-### stream
+### streamList
 
-> `readonly` **stream**: (`path`, `options?`) => `AsyncIterable`\<[`IDirectoryItem`](IDirectoryItem.md)\>
+> `readonly` **streamList**: (`path`, `options?`) => [`IDisposableStream`](IDisposableStream.md)\<[`IDirectoryItem`](IDirectoryItem.md)\>
 
 The same items as `list`, one at a time, for directories too large for memory:
-`for await (const item of directory.stream(path))`. In no promised order, as sorting needs
-them all. The loop throws a `FilesystemError` if the directory can't be listed.
+`for await (const item of directory.streamList(path))`. In no promised order, as sorting needs
+them all. The directory is opened when the loop starts and closed when it ends, even early; the
+loop throws a `FilesystemError` if the directory can't be listed.
 
 #### Parameters
 
@@ -84,12 +85,12 @@ them all. The loop throws a `FilesystemError` if the directory can't be listed.
 
 ##### options?
 
-[`IDirectoryStreamOptions`](IDirectoryStreamOptions.md)
+[`IDirectoryStreamListOptions`](IDirectoryStreamListOptions.md)
 
 #### Returns
 
-`AsyncIterable`\<[`IDirectoryItem`](IDirectoryItem.md)\>
+[`IDisposableStream`](IDisposableStream.md)\<[`IDirectoryItem`](IDirectoryItem.md)\>
 
 #### Inherited from
 
-[`IDirectoryStreamer`](IDirectoryStreamer.md).[`stream`](IDirectoryStreamer.md#stream)
+[`IDirectoryStreamLister`](IDirectoryStreamLister.md).[`streamList`](IDirectoryStreamLister.md#streamlist)

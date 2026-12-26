@@ -10,9 +10,22 @@ Fails an operation on the directory it is declared with, not on what the directo
 
 ## Properties
 
+### after?
+
+> `readonly` `optional` **after?**: `number`
+
+How many matching calls work before the first one that fails, e.g. for a disk that becomes full
+after a few writes. Default: none.
+
+#### Inherited from
+
+[`IFailureBase`](IFailureBase.md).[`after`](IFailureBase.md#after)
+
+***
+
 ### operation
 
-> `readonly` **operation**: `"directory.stream"` \| `"directory.create"` \| `"directory.list"` \| `EntryOperation`
+> `readonly` **operation**: `"directory.create"` \| `"directory.list"` \| `"directory.streamList"` \| `EntryOperation`
 
 The operation that fails.
 

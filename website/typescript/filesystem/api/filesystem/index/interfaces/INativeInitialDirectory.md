@@ -2,7 +2,7 @@
 
 # Interface: INativeInitialDirectory
 
-A directory to create on the disk.
+A directory to start with.
 
 ## Extends
 

@@ -2,7 +2,7 @@
 
 # Interface: IExistingEntriesBehavior
 
-What to do with each kind of initial entry that is already on the disk.
+What to do with each kind of initial entry that already exists.
 
 ## Properties
 

@@ -1,18 +1,24 @@
 [@solidora/filesystem](../../index.md) / [index](../index.md) / IEntryInspector
 
-# Interface: IEntryInspector
+# Interface: IEntryInspector\<TInfo\>
 
-Describes entries.
+Describes entries, as `TInfo`: it depends on where they are kept.
 
 ## Extended by
 
 - [`IEntryOperations`](IEntryOperations.md)
 
+## Type Parameters
+
+### TInfo
+
+`TInfo` = [`EntryInfo`](../type-aliases/EntryInfo.md)
+
 ## Properties
 
 ### getInfo
 
-> `readonly` **getInfo**: (`path`) => `Promise`\<[`EntryInfo`](../type-aliases/EntryInfo.md)\>
+> `readonly` **getInfo**: (`path`) => `Promise`\<`TInfo`\>
 
 Describes a file or directory without reading its content.
 
@@ -24,7 +30,7 @@ Describes a file or directory without reading its content.
 
 #### Returns
 
-`Promise`\<[`EntryInfo`](../type-aliases/EntryInfo.md)\>
+`Promise`\<`TInfo`\>
 
 #### Throws
 

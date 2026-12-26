@@ -2,7 +2,7 @@
 
 # Interface: FileStreamFormats
 
-Each format `stream` reads a file as, and what one piece then is.
+Each format `streamRead` reads a file as, and what one piece then is.
 
 ## Properties
 

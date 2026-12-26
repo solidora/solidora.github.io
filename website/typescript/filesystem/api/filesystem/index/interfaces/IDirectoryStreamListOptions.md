@@ -1,8 +1,8 @@
-[@solidora/filesystem](../../index.md) / [index](../index.md) / IDirectoryStreamOptions
+[@solidora/filesystem](../../index.md) / [index](../index.md) / IDirectoryStreamListOptions
 
-# Interface: IDirectoryStreamOptions
+# Interface: IDirectoryStreamListOptions
 
-Options of a directory's `stream`.
+Options of `streamList`.
 
 ## Extends
 

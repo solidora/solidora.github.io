@@ -29,6 +29,12 @@ directories you declare, whose operations can be made to fail.
 
 ## References
 
+### BrowserEntryInfo
+
+Re-exports [BrowserEntryInfo](../index/type-aliases/BrowserEntryInfo.md)
+
+***
+
 ### EntryInfo
 
 Re-exports [EntryInfo](../index/type-aliases/EntryInfo.md)
@@ -101,6 +107,24 @@ Re-exports [IAccessRights](../index/interfaces/IAccessRights.md)
 
 ***
 
+### IAsyncDisposable
+
+Re-exports [IAsyncDisposable](../index/interfaces/IAsyncDisposable.md)
+
+***
+
+### IBrowserDirectoryInfo
+
+Re-exports [IBrowserDirectoryInfo](../index/interfaces/IBrowserDirectoryInfo.md)
+
+***
+
+### IBrowserFileInfo
+
+Re-exports [IBrowserFileInfo](../index/interfaces/IBrowserFileInfo.md)
+
+***
+
 ### IDirectoryCreateOptions
 
 Re-exports [IDirectoryCreateOptions](../index/interfaces/IDirectoryCreateOptions.md)
@@ -137,15 +161,21 @@ Re-exports [IDirectoryOperations](../index/interfaces/IDirectoryOperations.md)
 
 ***
 
-### IDirectoryStreamer
+### IDirectoryStreamLister
 
-Re-exports [IDirectoryStreamer](../index/interfaces/IDirectoryStreamer.md)
+Re-exports [IDirectoryStreamLister](../index/interfaces/IDirectoryStreamLister.md)
 
 ***
 
-### IDirectoryStreamOptions
+### IDirectoryStreamListOptions
 
-Re-exports [IDirectoryStreamOptions](../index/interfaces/IDirectoryStreamOptions.md)
+Re-exports [IDirectoryStreamListOptions](../index/interfaces/IDirectoryStreamListOptions.md)
+
+***
+
+### IDisposableStream
+
+Re-exports [IDisposableStream](../index/interfaces/IDisposableStream.md)
 
 ***
 
@@ -233,15 +263,27 @@ Re-exports [IFileReadOptions](../index/interfaces/IFileReadOptions.md)
 
 ***
 
-### IFileStreamer
+### IFileStreamReader
 
-Re-exports [IFileStreamer](../index/interfaces/IFileStreamer.md)
+Re-exports [IFileStreamReader](../index/interfaces/IFileStreamReader.md)
 
 ***
 
-### IFileStreamOptions
+### IFileStreamReadOptions
 
-Re-exports [IFileStreamOptions](../index/interfaces/IFileStreamOptions.md)
+Re-exports [IFileStreamReadOptions](../index/interfaces/IFileStreamReadOptions.md)
+
+***
+
+### IFileStreamWriteOptions
+
+Re-exports [IFileStreamWriteOptions](../index/interfaces/IFileStreamWriteOptions.md)
+
+***
+
+### IFileStreamWriter
+
+Re-exports [IFileStreamWriter](../index/interfaces/IFileStreamWriter.md)
 
 ***
 
@@ -284,6 +326,12 @@ Re-exports [IInitialEntries](../index/interfaces/IInitialEntries.md)
 ### IInitialFile
 
 Re-exports [IInitialFile](../index/interfaces/IInitialFile.md)
+
+***
+
+### IOpenWritableFile
+
+Re-exports [IOpenWritableFile](../index/interfaces/IOpenWritableFile.md)
 
 ***
 

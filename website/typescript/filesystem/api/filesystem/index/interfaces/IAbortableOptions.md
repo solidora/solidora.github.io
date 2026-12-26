@@ -6,11 +6,12 @@ What the options of every operation that can be stopped before its end have in c
 
 ## Extended by
 
-- [`IDirectoryStreamOptions`](IDirectoryStreamOptions.md)
+- [`IDirectoryStreamListOptions`](IDirectoryStreamListOptions.md)
 - [`IEntryCopyOptions`](IEntryCopyOptions.md)
 - [`IEntryMoveOptions`](IEntryMoveOptions.md)
 - [`IFileReadOptions`](IFileReadOptions.md)
-- [`IFileStreamOptions`](IFileStreamOptions.md)
+- [`IFileStreamReadOptions`](IFileStreamReadOptions.md)
+- [`IFileStreamWriteOptions`](IFileStreamWriteOptions.md)
 - [`IFileWriteOptions`](IFileWriteOptions.md)
 
 ## Properties

@@ -10,9 +10,22 @@ Fails an operation on the file it is declared with, even once the file is remove
 
 ## Properties
 
+### after?
+
+> `readonly` `optional` **after?**: `number`
+
+How many matching calls work before the first one that fails, e.g. for a disk that becomes full
+after a few writes. Default: none.
+
+#### Inherited from
+
+[`IFailureBase`](IFailureBase.md).[`after`](IFailureBase.md#after)
+
+***
+
 ### operation
 
-> `readonly` **operation**: `"file.read"` \| `"file.stream"` \| `"file.write"` \| `EntryOperation`
+> `readonly` **operation**: `"file.read"` \| `"file.streamRead"` \| `"file.write"` \| `"file.streamWrite"` \| `EntryOperation`
 
 The operation that fails.
 

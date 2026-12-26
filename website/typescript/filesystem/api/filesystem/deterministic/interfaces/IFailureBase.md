@@ -13,6 +13,15 @@ What every declared failure says.
 
 ## Properties
 
+### after?
+
+> `readonly` `optional` **after?**: `number`
+
+How many matching calls work before the first one that fails, e.g. for a disk that becomes full
+after a few writes. Default: none.
+
+***
+
 ### reason
 
 > `readonly` **reason**: [`FilesystemErrorReason`](../../index/type-aliases/FilesystemErrorReason.md)

@@ -4,14 +4,17 @@
 
 `asNative()`'s options.
 
+## Extended by
+
+- [`INativeFilesystemStorageOptions`](INativeFilesystemStorageOptions.md)
+
 ## Methods
 
 ### withExistingEntries()
 
 > **withExistingEntries**(`behavior`): `INativeFilesystemOptions`
 
-What to do with initial entries that are already on the disk and have no `whenExists` of their
-own: one behavior for files and directories, or one for each. Default `"throw"`, before
+What to do with initial entries that already exist and have no `whenExists` of their own: one behavior for files and directories, or one for each. Default `"throw"`, before
 anything is written. A file in place of a directory, or the reverse, always throws. The last
 call wins.
 
@@ -35,7 +38,7 @@ If `behavior` is invalid.
 
 > **withInitialEntriesFor**(`directory`, `configure`): `INativeFilesystemOptions`
 
-Declares entries of `directory` for `create()` to write to the disk, e.g.
+Declares entries of `directory` for `create()` to write, e.g.
 `withInitialEntriesFor("data", (entries) => entries.withDirectory({ path: "logs" }))`. A string
 is short for `{ path }`; the directory itself may exist already. Calls add up.
 

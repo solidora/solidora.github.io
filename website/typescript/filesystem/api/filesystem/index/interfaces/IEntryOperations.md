@@ -1,15 +1,21 @@
 [@solidora/filesystem](../../index.md) / [index](../index.md) / IEntryOperations
 
-# Interface: IEntryOperations
+# Interface: IEntryOperations\<TInfo\>
 
 Every operation that works the same on a file and on a directory.
 
 ## Extends
 
-- [`IEntryInspector`](IEntryInspector.md)
+- [`IEntryInspector`](IEntryInspector.md)\<`TInfo`\>
 - [`IEntryMover`](IEntryMover.md)
 - [`IEntryCopier`](IEntryCopier.md)
 - [`IEntryRemover`](IEntryRemover.md)
+
+## Type Parameters
+
+### TInfo
+
+`TInfo` = [`EntryInfo`](../type-aliases/EntryInfo.md)
 
 ## Properties
 
@@ -50,7 +56,7 @@ If it can't be copied.
 
 ### getInfo
 
-> `readonly` **getInfo**: (`path`) => `Promise`\<[`EntryInfo`](../type-aliases/EntryInfo.md)\>
+> `readonly` **getInfo**: (`path`) => `Promise`\<`TInfo`\>
 
 Describes a file or directory without reading its content.
 
@@ -62,7 +68,7 @@ Describes a file or directory without reading its content.
 
 #### Returns
 
-`Promise`\<[`EntryInfo`](../type-aliases/EntryInfo.md)\>
+`Promise`\<`TInfo`\>
 
 #### Throws
 

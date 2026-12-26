@@ -10,9 +10,22 @@ Fails an operation that takes one path.
 
 ## Properties
 
+### after?
+
+> `readonly` `optional` **after?**: `number`
+
+How many matching calls work before the first one that fails, e.g. for a disk that becomes full
+after a few writes. Default: none.
+
+#### Inherited from
+
+[`IFailureBase`](IFailureBase.md).[`after`](IFailureBase.md#after)
+
+***
+
 ### operation
 
-> `readonly` **operation**: `"file.read"` \| `"file.stream"` \| `"file.write"` \| `"directory.stream"` \| `"directory.create"` \| `"directory.list"` \| `"entry.getInfo"` \| `"entry.remove"`
+> `readonly` **operation**: `"file.read"` \| `"file.streamRead"` \| `"file.write"` \| `"file.streamWrite"` \| `"directory.create"` \| `"directory.list"` \| `"directory.streamList"` \| `"entry.getInfo"` \| `"entry.remove"`
 
 The operation that fails.
 

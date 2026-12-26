@@ -1,8 +1,8 @@
-[@solidora/filesystem](../../index.md) / [index](../index.md) / IFileStreamOptions
+[@solidora/filesystem](../../index.md) / [index](../index.md) / IFileStreamReadOptions
 
-# Interface: IFileStreamOptions\<TFormat\>
+# Interface: IFileStreamReadOptions\<TFormat\>
 
-Options of a file's `stream`.
+Options of `streamRead`.
 
 ## Extends
 
