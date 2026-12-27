@@ -80,9 +80,40 @@ expect(await signer.sign("order 42")).toEqual(await signer.sign("order 42"));
 
 Inputs are a `Uint8Array` or a string, encoded as UTF-8. `verify` methods return `false` on a wrong signature or code. They never throw for that.
 
+`generateBytes` has no size limit: it draws 64 KiB at a time, the most that `crypto.getRandomValues()` accepts in one call.
+
+### Encryption
+
+`encrypt({ key, data, additionalData? })` draws a new nonce on each call and returns it with the encrypted data. The nonce isn't secret: store or send both together, and give them back to `decrypt`.
+
+```ts
+const key = await cryptography.encryption.generateKey();
+const encrypted = await cryptography.encryption.encrypt({
+  key,
+  data: "card 4242",
+  additionalData: "customer 7", // authenticated, not encrypted
+});
+
+const decrypted = await cryptography.encryption.decrypt({
+  key,
+  encrypted, // { nonce, data }
+  additionalData: "customer 7", // the same value, or it throws
+});
+new TextDecoder().decode(decrypted); // "card 4242"
+```
+
+`additionalData` ties the encrypted data to its context: here, what was encrypted for one customer can't be decrypted for another. `decrypt` throws a `DecryptionError` when the key, the nonce, the data or the additional data don't match.
+
 ### Keys
 
-Keys are typed by role (`EncryptionKey`, `AuthenticationKey`, `SigningPrivateKey`, `SigningPublicKey`), so passing an encryption key to `messageAuthentication.create` is a compile error. Secret and private keys can't be exported unless they were generated or imported with `{ exportable: true }`.
+Keys are typed by role (`EncryptionKey`, `AuthenticationKey`, `SigningPrivateKey`, `SigningPublicKey`), so passing an encryption key to `messageAuthentication.create` is a compile error. Secret and private keys can't be exported unless they were generated or imported with `{ exportable: true }`. Public keys always can.
+
+| Keys | Import and export formats |
+| --- | --- |
+| authentication | `raw`, `jwk` |
+| encryption | `raw` (32 bytes), `jwk` |
+| signing, public | `raw` (32 bytes for Ed25519, 65 for ECDSA), `spki`, `jwk` |
+| signing, private | `pkcs8`, `jwk` |
 
 ### Algorithms
 
@@ -102,7 +133,25 @@ const cryptography = createCryptographyProvider()
   .create();
 ```
 
-An algorithm the runtime lacks throws an `UnsupportedAlgorithmError`, and nothing falls back silently. `withBestEffort({ signing: [...] })` lists the fallbacks you accept, and `await cryptography.assertUsable()` checks support upfront.
+The hash algorithms are `sha256HashAlgorithm`, `sha384HashAlgorithm` and `sha512HashAlgorithm`. The signing algorithms are `ed25519SigningAlgorithm` and `ecdsaP256SigningAlgorithm`. The only encryption algorithm is `aesGcm256EncryptionAlgorithm`.
+
+Each setting returns a new builder and leaves the one it is called on unchanged, so a builder can be shared safely.
+
+### Unsupported algorithms
+
+Some runtimes lack an algorithm, such as Ed25519 in older browsers. Using it then throws an `UnsupportedAlgorithmError`: nothing falls back silently. To accept another signing algorithm, list it:
+
+```ts
+const cryptography = createCryptographyProvider()
+  .asNative()
+  .withBestEffort({ signing: [ecdsaP256SigningAlgorithm] })
+  .create();
+
+await cryptography.assertUsable(); // throws if neither is supported
+cryptography.signing.algorithm.name; // "Ed25519", or "ECDSA-P256" where Ed25519 is missing
+```
+
+Support is checked once, on first use, or upfront with `assertUsable()`. With fallbacks, reading `signing.algorithm` before that throws. Store its `name` with your keys and signatures, to know later which algorithm made them.
 
 ## Deterministic providers
 
@@ -139,13 +188,36 @@ const cryptography = createCryptographyProvider()
 const key = await cryptography.encryption.generateKey(); // the same key on every run
 ```
 
+An authentication key takes 64 bytes with SHA-256 and 128 with SHA-384 or SHA-512, an encryption key and a key pair 32, and a nonce 12. ECDSA draws 32 bytes again when they can't make a valid key, which almost never happens.
+
 ### Both modes
 
 Ed25519 signatures are deterministic by design, and ECDSA signatures follow RFC 6979, so both are reproducible. `testSigningKeyPairs` holds ready-made key pairs for each algorithm. They are public and protect nothing.
 
+`withUnsupportedAlgorithms([...])` makes the provider behave as if the runtime lacked these algorithms, to test your fallbacks and error handling anywhere:
+
+```ts
+const cryptography = createCryptographyProvider()
+  .asArranged((arrange) => arrange.withFixedSigningKeyPair(testSigningKeyPairs.ecdsaP256[0]))
+  .withBestEffort({ signing: [ecdsaP256SigningAlgorithm] })
+  .withUnsupportedAlgorithms([ed25519SigningAlgorithm])
+  .create();
+```
+
 ::: danger
-Never use a deterministic provider in production: its keys and nonces are known.
+Never use a deterministic provider in production: its keys and nonces are known, and its ECDSA code is not constant-time.
 :::
+
+## Errors
+
+- `TypeError`: a wrong argument, such as a key of the wrong kind, or a failed import.
+- `RangeError`: a wrong length, or a used-up sequence.
+- `DecryptionError`: the key, nonce, data or additional data don't match.
+- `UnsupportedAlgorithmError`: the runtime lacks the algorithm, and every fallback you listed.
+
+## Notes
+
+Node.js 20.4 to 20.19 print one `ExperimentalWarning` the first time Ed25519 is used. Node.js 20.20 and later don't.
 
 ## Links
 
