@@ -14,7 +14,7 @@ works the same way on both entry points (`@solidora/time` and
 
 ```ts
 import { createTimeProvider } from "@solidora/time";
-import { adapter } from "@solidora/time-adapter-dayjs";
+import { adapter } from "@solidora/time-adapter-temporal";
 
 const timeProvider = createTimeProvider(adapter)
   .asNative()

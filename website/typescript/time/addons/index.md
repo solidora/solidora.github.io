@@ -7,7 +7,7 @@ time provider a builder produces with an extra property, added with
 
 ```ts
 import { createTimeProvider } from "@solidora/time";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 import { addon } from "@solidora/time-addon-animation-frame";
 
 const timeProvider = createTimeProvider(adapter).use(addon()).asNative().create();
@@ -15,7 +15,8 @@ const timeProvider = createTimeProvider(adapter).use(addon()).asNative().create(
 timeProvider.scheduler.animation.scheduleFrame(() => console.log("Frame!"));
 ```
 
-`timeProvider` above is still a plain `ITimeProvider<Date>` — `clock`,
+`timeProvider` above is still a plain
+`ITimeProvider<Temporal.ZonedDateTime>` — `clock`,
 `converter`, `scheduler`, `timings` — plus whatever the addon adds, here a
 `scheduler.animation` facade exposing `scheduleFrame`. An addon that schedules
 callbacks extends `scheduler`; one that doesn't adds a root property of its own.
@@ -38,9 +39,12 @@ you need to — a parameter in a shared helper, say — each addon exports the
 shape it contributes, to intersect with the provider type:
 
 ```ts
+import type { ITimeProvider } from "@solidora/time";
 import type { WithAnimationFrameApi } from "@solidora/time-addon-animation-frame";
 
-function animate(tp: ITimeProvider<Date> & WithAnimationFrameApi<Date>) {
+function animate(
+  tp: ITimeProvider<Temporal.ZonedDateTime> & WithAnimationFrameApi<Temporal.ZonedDateTime>,
+) {
   tp.scheduler.animation.scheduleFrame(() => {});
 }
 ```
@@ -57,7 +61,7 @@ that matches your `createTimeProvider`:
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 import { addon } from "@solidora/time-addon-animation-frame/deterministic";
 
 const timeProvider = createTimeProvider(adapter).use(addon()).asManual().create();

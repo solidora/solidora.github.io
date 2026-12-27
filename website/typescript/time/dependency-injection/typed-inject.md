@@ -10,13 +10,13 @@ does it, since it disposes every value the injector provided.
 
 ```ts
 import { createInjector } from "typed-inject";
-import { createTimeProvider, type IUtcOnlyTimeProvider } from "@solidora/time";
-import { adapter } from "@solidora/time-adapter-native";
+import { createTimeProvider, type ITimeProvider } from "@solidora/time";
+import { adapter } from "@solidora/time-adapter-temporal";
 
 export class ReminderService {
   static inject = ["timeProvider"] as const;
 
-  constructor(private readonly timeProvider: IUtcOnlyTimeProvider<Date>) {}
+  constructor(private readonly timeProvider: ITimeProvider<Temporal.ZonedDateTime>) {}
   // ...
 }
 

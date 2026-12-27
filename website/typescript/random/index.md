@@ -295,7 +295,7 @@ import type { ITimeProvider } from "@solidora/time";
 export async function retry<T>(
   operation: () => Promise<T>,
   random: IRandomNumberGenerator,
-  time: ITimeProvider<Date>,
+  time: ITimeProvider<Temporal.ZonedDateTime>,
   attempts = 5,
 ): Promise<T> {
   for (let attempt = 0; ; attempt++) {

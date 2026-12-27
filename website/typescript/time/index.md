@@ -19,28 +19,30 @@ The [full guide](/typescript/time/guide/) covers clock strategies, adapters, add
 ::: code-group
 
 ```bash [npm]
-npm install @solidora/time @solidora/time-adapter-native
+npm install @solidora/time @solidora/time-adapter-temporal
 ```
 
 ```bash [deno]
-deno add jsr:@solidora/time jsr:@solidora/time-adapter-native
+deno add jsr:@solidora/time jsr:@solidora/time-adapter-temporal
 ```
 
 :::
 
-Swap `adapter-native` for `adapter-dayjs`, `adapter-luxon`, `adapter-moment`, `adapter-moment-timezone` or `adapter-temporal`, depending on the date library you use.
+The Temporal adapter needs a global `Temporal`. See [which runtimes have it and how to add it](/typescript/time/adapters/temporal).
+
+Swap `adapter-temporal` for `adapter-dayjs`, `adapter-luxon`, `adapter-moment`, `adapter-moment-timezone` or `adapter-native`, depending on the date library you use. `adapter-native` and `adapter-moment` are UTC-only: with them, type the provider as `IUtcOnlyTimeProvider` instead of `ITimeProvider`.
 
 ## Usage
 
 ```ts
 // PROD: the default production runtime
 import { createTimeProvider, type ITimeProvider } from "@solidora/time";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 
 const timeProvider = createTimeProvider(adapter).asNative().create();
 
 class UserService {
-  constructor(private readonly timeProvider: ITimeProvider<Date>) {}
+  constructor(private readonly timeProvider: ITimeProvider<Temporal.ZonedDateTime>) {}
 
   createUser() {
     return { createdAt: this.timeProvider.clock.utcNow() };
@@ -51,15 +53,16 @@ class UserService {
 ```ts
 // TEST: the deterministic runtime
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 
 it("sets the creation date to now", () => {
-  const now = "2026-01-01T00:00:00.000Z";
+  const now = "2026-01-01T00:00:00Z";
   using timeProvider = createTimeProvider(adapter)
     .asManual((manual) => manual.withInitialTime(now))
     .create();
 
-  expect(new UserService(timeProvider).createUser().createdAt).toEqual(new Date(now));
+  const { createdAt } = new UserService(timeProvider).createUser();
+  expect(createdAt.toInstant().toString()).toBe(now);
 });
 ```
 

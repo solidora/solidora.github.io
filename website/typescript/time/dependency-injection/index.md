@@ -10,8 +10,10 @@ A time provider is a plain object built for dependency injection: it handles eve
 As an example to illustrate DI with `@solidora/time`, let's consider this service:
 
 ```ts
+import type { ITimeProvider } from "@solidora/time";
+
 class ReminderService {
-  constructor(private readonly timeProvider: IUtcOnlyTimeProvider<Date>) {}
+  constructor(private readonly timeProvider: ITimeProvider<Temporal.ZonedDateTime>) {}
 
   schedule(send: () => void) {
     this.timeProvider.scheduler.timers.once({ minutes: 5 }, send);
@@ -19,9 +21,9 @@ class ReminderService {
 }
 ```
 
-_Note: `IUtcOnlyTimeProvider<Date>` and `ITimeProvider<Date>` are interfaces, which
-do not exist at runtime, so containers that resolve by type need a token for
-them._
+_Note: `ITimeProvider` is an interface, which does not exist at runtime, so
+containers that resolve by type need a token for it. With a UTC-only adapter
+such as `adapter-native`, use `IUtcOnlyTimeProvider<Date>` instead._
 
 ## Unit tests
 
@@ -30,10 +32,10 @@ with a deterministic clock, whichever container the app uses:
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter as nativeDateAdapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 
 it("sends the reminder after five minutes", () => {
-  using timeProvider = createTimeProvider(nativeDateAdapter).asManual().create();
+  using timeProvider = createTimeProvider(adapter).asManual().create();
   const reminders = new ReminderService(timeProvider);
   const send = vi.fn();
 

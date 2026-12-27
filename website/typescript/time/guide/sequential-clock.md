@@ -11,7 +11,7 @@ never consumes an instant and never runs a callback.
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 
 const timeProvider = createTimeProvider(adapter)
   .asArranged((arrange) =>

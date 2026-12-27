@@ -7,7 +7,7 @@ Built from `@solidora/time/deterministic` — see
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 
 using timeProvider = createTimeProvider(adapter)
   .asManual((manual) => manual.withInitialTime("2026-01-01T00:00:00.000Z"))

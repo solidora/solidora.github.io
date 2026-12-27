@@ -50,7 +50,7 @@ This makes a measured duration something a test can assert exactly:
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 
 using timeProvider = createTimeProvider(adapter).asManual().create();
 

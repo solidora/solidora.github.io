@@ -8,7 +8,7 @@ on a deterministic one. Like every [addon](/typescript/time/addons/) it composes
 
 ```ts
 import { createTimeProvider } from "@solidora/time";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 import { addon } from "@solidora/time-addon-idle";
 
 const timeProvider = createTimeProvider(adapter).use(addon()).asNative().create();
@@ -36,7 +36,7 @@ one on its own:
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 import { addon } from "@solidora/time-addon-idle/deterministic";
 
 const timeProvider = createTimeProvider(adapter).use(addon()).asManual().create();
@@ -90,9 +90,10 @@ entry point exports `IIdleApi` (the `scheduler.idle` facade) and `WithIdleApi` f
 naming a time provider with this addon composed in:
 
 ```ts
+import type { ITimeProvider } from "@solidora/time";
 import type { IIdleApi, WithIdleApi } from "@solidora/time-addon-idle";
 
-function scheduleCleanup(tp: ITimeProvider<Date> & WithIdleApi) {
+function scheduleCleanup(tp: ITimeProvider<Temporal.ZonedDateTime> & WithIdleApi) {
   tp.scheduler.idle.request(() => {});
 }
 ```

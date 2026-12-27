@@ -11,7 +11,7 @@ points — one for a system time provider, one for a deterministic one:
 
 ```ts
 import { createTimeProvider } from "@solidora/time";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 import { addon } from "@solidora/time-addon-compat";
 
 const timeProvider = createTimeProvider(adapter).use(addon()).asNative().create();
@@ -26,7 +26,7 @@ as code written against `.scheduler`:
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 import { addon } from "@solidora/time-addon-compat/deterministic";
 
 const manual = createTimeProvider(adapter).use(addon()).asManual().create();
@@ -131,12 +131,15 @@ The `.compat` property is typed `ICompatApi`, its `performance` object
 addon composed in:
 
 ```ts
+import type { ITimeProvider } from "@solidora/time";
 import type { ICompatApi, WithCompatApi } from "@solidora/time-addon-compat";
 
-function pollUntilReady(compat: ICompatApi<Date>) {
+function pollUntilReady(compat: ICompatApi<Temporal.ZonedDateTime>) {
   compat.setInterval(() => checkReady(), 1000);
 }
-function schedule(tp: IUtcOnlyTimeProvider<Date> & WithCompatApi<Date>) {
+function schedule(
+  tp: ITimeProvider<Temporal.ZonedDateTime> & WithCompatApi<Temporal.ZonedDateTime>,
+) {
   pollUntilReady(tp.compat);
 }
 ```
@@ -148,5 +151,7 @@ and `WithCompatIdleAliases`:
 import type { IIdleApi, WithIdleApi } from "@solidora/time-addon-idle";
 import type { WithCompatApi, WithCompatIdleAliases } from "@solidora/time-addon-compat";
 
-type Provider = WithIdleApi & WithCompatApi<Date> & WithCompatIdleAliases<IIdleApi["request"]>;
+type Provider = WithIdleApi &
+  WithCompatApi<Temporal.ZonedDateTime> &
+  WithCompatIdleAliases<IIdleApi["request"]>;
 ```

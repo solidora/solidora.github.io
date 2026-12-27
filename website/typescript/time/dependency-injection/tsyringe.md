@@ -10,14 +10,16 @@ value, so call `dispose()` yourself:
 
 ```ts
 import { container, inject, injectable, instanceCachingFactory } from "tsyringe";
-import { createTimeProvider, type IUtcOnlyTimeProvider } from "@solidora/time";
-import { adapter } from "@solidora/time-adapter-native";
+import { createTimeProvider, type ITimeProvider } from "@solidora/time";
+import { adapter } from "@solidora/time-adapter-temporal";
 
 export const TIME_PROVIDER = Symbol("TimeProvider");
 
 @injectable()
 export class ReminderService {
-  constructor(@inject(TIME_PROVIDER) private readonly timeProvider: IUtcOnlyTimeProvider<Date>) {}
+  constructor(
+    @inject(TIME_PROVIDER) private readonly timeProvider: ITimeProvider<Temporal.ZonedDateTime>,
+  ) {}
   // ...
 }
 
@@ -26,5 +28,5 @@ container.register(TIME_PROVIDER, {
 });
 
 // on shutdown
-container.resolve<IUtcOnlyTimeProvider<Date>>(TIME_PROVIDER).dispose();
+container.resolve<ITimeProvider<Temporal.ZonedDateTime>>(TIME_PROVIDER).dispose();
 ```

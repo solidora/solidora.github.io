@@ -10,14 +10,16 @@ which runs on `app.close()`.
 
 ```ts
 import { Inject, Injectable, Module, type OnModuleDestroy } from "@nestjs/common";
-import { createTimeProvider, type IUtcOnlyTimeProvider } from "@solidora/time";
-import { adapter } from "@solidora/time-adapter-native";
+import { createTimeProvider, type ITimeProvider } from "@solidora/time";
+import { adapter } from "@solidora/time-adapter-temporal";
 
 export const TIME_PROVIDER = Symbol("TimeProvider");
 
 @Injectable()
 export class ReminderService {
-  constructor(@Inject(TIME_PROVIDER) private readonly timeProvider: IUtcOnlyTimeProvider<Date>) {}
+  constructor(
+    @Inject(TIME_PROVIDER) private readonly timeProvider: ITimeProvider<Temporal.ZonedDateTime>,
+  ) {}
   // ...
 }
 
@@ -28,7 +30,9 @@ export class ReminderService {
   ],
 })
 export class AppModule implements OnModuleDestroy {
-  constructor(@Inject(TIME_PROVIDER) private readonly timeProvider: IUtcOnlyTimeProvider<Date>) {}
+  constructor(
+    @Inject(TIME_PROVIDER) private readonly timeProvider: ITimeProvider<Temporal.ZonedDateTime>,
+  ) {}
 
   onModuleDestroy() {
     this.timeProvider.dispose();

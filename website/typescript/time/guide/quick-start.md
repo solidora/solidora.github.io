@@ -4,12 +4,12 @@
 
 ```ts
 import { createTimeProvider, type ITimeProvider } from "@solidora/time";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 
 const timeProvider = createTimeProvider(adapter).asNative().create();
 
 class UserService {
-  constructor(private readonly timeProvider: ITimeProvider<Date>) {}
+  constructor(private readonly timeProvider: ITimeProvider<Temporal.ZonedDateTime>) {}
 
   createUser() {
     return { createdAt: this.timeProvider.clock.utcNow() };
@@ -21,6 +21,9 @@ class UserService {
 time, real timers, exactly like calling `new Date()` and timers
 directly, just wrapped behind the `ITimeProvider` interface.
 
+The Temporal adapter needs a global `Temporal`.
+See [which runtimes have it and how to add it](/typescript/time/adapters/temporal).
+
 ## Tests
 
 Deterministic strategies live behind a separate entry point,
@@ -28,7 +31,7 @@ Deterministic strategies live behind a separate entry point,
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 
 const timeProvider = createTimeProvider(adapter)
   .asManual((manual) => manual.withInitialTime("2026-01-01T00:00:00.000Z"))
