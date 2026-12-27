@@ -51,7 +51,7 @@ Restores the default timezone (`Etc/UTC`).
 
 `IManualTimeProviderBuilder`
 
-This builder.
+A new builder; this one is unchanged.
 
 #### Inherited from
 
@@ -69,7 +69,7 @@ Uses the host timezone.
 
 `IManualTimeProviderBuilder`
 
-This builder.
+A new builder; this one is unchanged.
 
 #### Inherited from
 
@@ -95,7 +95,7 @@ The local timezone.
 
 `IManualTimeProviderBuilder`
 
-This builder.
+A new builder; this one is unchanged.
 
 #### Inherited from
 

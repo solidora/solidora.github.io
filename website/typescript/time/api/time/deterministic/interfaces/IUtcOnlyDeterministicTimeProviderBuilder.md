@@ -120,6 +120,8 @@ The addon.
 
 `IUtcOnlyDeterministicTimeProviderBuilder`\<`TDate`, `TExtra` & `TSurface`, `TRules` \| `TRule`\>
 
+A new builder; this one is unchanged.
+
 #### Throws
 
 If an addon of the same name was already added.

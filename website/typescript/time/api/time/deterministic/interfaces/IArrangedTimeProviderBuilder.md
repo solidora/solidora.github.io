@@ -51,7 +51,7 @@ Restores the default timezone (`Etc/UTC`).
 
 `IArrangedTimeProviderBuilder`
 
-This builder.
+A new builder; this one is unchanged.
 
 #### Inherited from
 
@@ -69,7 +69,7 @@ Uses the host timezone.
 
 `IArrangedTimeProviderBuilder`
 
-This builder.
+A new builder; this one is unchanged.
 
 #### Inherited from
 
@@ -95,7 +95,7 @@ The local timezone.
 
 `IArrangedTimeProviderBuilder`
 
-This builder.
+A new builder; this one is unchanged.
 
 #### Inherited from
 
