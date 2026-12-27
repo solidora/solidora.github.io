@@ -9,7 +9,7 @@ for why they're split.
 
 | Strategy | Built with | "now" comes from | Timers fire | Typical use |
 | --- | --- | --- | --- | --- |
-| [Native](/typescript/time/guide/system-clock) | `asNative()` | the host's real clock | asynchronously, via real native timers | Production |
+| [Native](/typescript/time/guide/native-clock) | `asNative()` | the host's real clock | asynchronously, via real native timers | Production |
 | [Fixed](/typescript/time/guide/fixed-clock) | `asArranged()`, `withFixedTime()` | a single instant, forever | scheduling one throws | Tests on a single instant |
 | [Sequential](/typescript/time/guide/sequential-clock) | `asArranged()`, `withTimeSequence()` | the next instant of a declared list | synchronously, in-line, as instants are read | Tests asserting on changing timestamps |
 | [Manual](/typescript/time/guide/manual-clock) | `asManual()` | wherever `moveBy()` or `moveTo()` left it | synchronously, in-line, when a move makes them due | Simulations, timer and retry logic tests |

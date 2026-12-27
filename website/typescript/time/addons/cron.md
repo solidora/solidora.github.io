@@ -4,7 +4,7 @@
 adds a `scheduler.cron` facade that runs a callback on a
 schedule described by a standard 5-field cron expression, evaluated in the
 runtime's own local timezone. Like every [addon](/typescript/time/addons/), it composes in
-with `.use(addon())` and ships two entry points — one for a system
+with `.use(addon())` and ships two entry points — one for a native
 time provider, one for a deterministic one:
 
 ```ts

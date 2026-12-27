@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { type DefaultTheme, defineConfig } from "vitepress";
 import { type Provider, discoverProviders } from "./providers";
-import { writeTimeTsRedirects } from "./time-ts-redirects";
+import { writeRedirects } from "./redirects";
 
 // The commit actually built: deploy checks out main, so this is right even when the API docs
 // workflow triggers the deploy (its GITHUB_SHA is older than the commit it just pushed).
@@ -28,7 +28,7 @@ const sidebarItems: Record<string, DefaultTheme.SidebarItem[]> = {
       collapsed: true,
       items: [
         { text: "Overview", link: "/typescript/time/guide/clock-strategies" },
-        { text: "Native clock", link: "/typescript/time/guide/system-clock" },
+        { text: "Native clock", link: "/typescript/time/guide/native-clock" },
         { text: "Fixed clock", link: "/typescript/time/guide/fixed-clock" },
         { text: "Manual clock", link: "/typescript/time/guide/manual-clock" },
         { text: "Sequential clock", link: "/typescript/time/guide/sequential-clock" },
@@ -129,7 +129,7 @@ export default defineConfig({
     ["meta", { property: "og:description", content: "Solid core. Own state. Better tests." }],
     ["meta", { property: "og:image", content: "https://solidora.github.io/solidora-avatar-512.png" }],
   ],
-  buildEnd: ({ outDir }) => writeTimeTsRedirects(outDir),
+  buildEnd: ({ outDir }) => writeRedirects(outDir),
   themeConfig: {
     logo: { light: "/solidora-lockup-light.svg", dark: "/solidora-lockup-dark.svg", alt: "Solidora" },
     siteTitle: false,

@@ -10,7 +10,7 @@ const sections = {
     "quick-start",
     "mental-model",
     "clock-strategies",
-    "system-clock",
+    "native-clock",
     "fixed-clock",
     "manual-clock",
     "sequential-clock",
@@ -52,6 +52,13 @@ const others: Record<string, string> = {
   "api/timings": "/typescript/time/api/",
 };
 
+// Pages renamed since they were published, old address to new one. A page of the old project site
+// also has its address under /time-ts/.
+const renamed: Record<string, string> = {
+  "typescript/time/guide/system-clock": "/typescript/time/guide/native-clock",
+  "time-ts/guide/system-clock": "/typescript/time/guide/native-clock",
+};
+
 function page(target: string): string {
   return `<!doctype html>
 <html lang="en-US">
@@ -68,16 +75,17 @@ function page(target: string): string {
 `;
 }
 
-export function writeTimeTsRedirects(outDir: string): void {
-  const redirects: Record<string, string> = { ...others };
+export function writeRedirects(outDir: string): void {
+  const redirects: Record<string, string> = { ...renamed };
+  for (const [from, to] of Object.entries(others)) redirects[`time-ts/${from}`] = to;
   for (const [section, pages] of Object.entries(sections)) {
     for (const name of pages) {
-      redirects[`${section}/${name}`] =
+      redirects[`time-ts/${section}/${name}`] =
         name === "index" ? `/typescript/time/${section}/` : `/typescript/time/${section}/${name}`;
     }
   }
   for (const [from, to] of Object.entries(redirects)) {
-    const file = join(outDir, "time-ts", `${from}.html`);
+    const file = join(outDir, `${from}.html`);
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, page(to));
   }
