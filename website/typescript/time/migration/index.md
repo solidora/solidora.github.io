@@ -23,20 +23,19 @@ grep -rnE "\b(set|clear)(Timeout|Interval)\(|queueMicrotask\(|(request|cancel)(A
 ## Create one time provider
 
 ```bash
-npm install @solidora/time @solidora/time-adapter-temporal @solidora/time-addon-compat
+npm install @solidora/time @solidora/time-adapter-native @solidora/time-addon-compat
 ```
 
 ```ts
 // time-provider.ts
 import { createTimeProvider } from "@solidora/time";
-import { adapter } from "@solidora/time-adapter-temporal";
+import { adapter } from "@solidora/time-adapter-native";
 import { addon } from "@solidora/time-addon-compat";
 
 export const timeProvider = createTimeProvider(adapter).use(addon()).asNative().create();
 ```
 
-The Temporal adapter needs a global `Temporal`. See [which runtimes have it and how to add it](/typescript/time/adapters/temporal).
-Pick another [adapter](/typescript/time/adapters/) if you already use a date library.
+Pick the [adapter](/typescript/time/adapters/) matching the date library you already use.
 
 ## Prefix the calls
 
@@ -90,7 +89,7 @@ Everything the [compat addon](/typescript/time/addons/compat) covers:
 - `set*` and `request*` return an `IScheduledHandle` object, not a number.
   Pass it to the matching `clear*` or `cancel*` as before.
 - `Date` has no compat equivalent. Each adapter returns its own date type (a
-  `Temporal.ZonedDateTime`, a Day.js object, a Luxon `DateTime`...), so dates move straight to
+  `Date`, a Day.js object, a Luxon `DateTime`...), so dates move straight to
   the clock in [step 2](/typescript/time/migration/time-provider-api#dates).
 
 ## Keep migrated files clean

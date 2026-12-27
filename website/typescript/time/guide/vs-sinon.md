@@ -31,8 +31,8 @@ import sinon from "sinon";
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-temporal";
-import type { ITimeProvider } from "@solidora/time";
+import { adapter } from "@solidora/time-adapter-native";
+import type { IUtcOnlyTimeProvider } from "@solidora/time";
 ```
 
 </div>
@@ -67,7 +67,7 @@ function scheduleReminder(send: () => void) {
 <!-- prettier-ignore -->
 ```ts
 function scheduleReminder(
-  timeProvider: ITimeProvider<Temporal.ZonedDateTime>,
+  timeProvider: IUtcOnlyTimeProvider<Date>,
   send: () => void,
 ) {
   timeProvider.scheduler.timers.once({ minutes: 5 }, send);
@@ -144,7 +144,7 @@ function startPolling(poll: () => void) {
 <!-- prettier-ignore -->
 ```ts
 function startPolling(
-  timeProvider: ITimeProvider<Temporal.ZonedDateTime>,
+  timeProvider: IUtcOnlyTimeProvider<Date>,
   poll: () => void,
 ) {
   timeProvider.scheduler.timers.every({ seconds: 30 }, poll);
@@ -220,7 +220,7 @@ function createOrder() {
 <!-- prettier-ignore -->
 ```ts
 function createOrder(
-  timeProvider: ITimeProvider<Temporal.ZonedDateTime>,
+  timeProvider: IUtcOnlyTimeProvider<Date>,
 ) {
   return { createdAt: timeProvider.clock.utcNow() };
 }
@@ -254,13 +254,12 @@ it("stamps the order", () => {
 <!-- prettier-ignore -->
 ```ts
 it("stamps the order", () => {
-  const now = "2026-01-01T00:00:00Z";
+  const now = new Date("2026-01-01");
   using timeProvider = createTimeProvider(adapter)
     .asArranged((arrange) => arrange.withFixedTime(now))
     .create();
 
-  const { createdAt } = createOrder(timeProvider);
-  expect(createdAt.toInstant().toString()).toBe(now);
+  expect(createOrder(timeProvider).createdAt).toEqual(now);
 });
 ```
 
@@ -296,7 +295,7 @@ function retry(attempt: () => void, delay = 1000) {
 <!-- prettier-ignore -->
 ```ts
 function retry(
-  timeProvider: ITimeProvider<Temporal.ZonedDateTime>,
+  timeProvider: IUtcOnlyTimeProvider<Date>,
   attempt: () => void,
   delay = 1000,
 ) {
@@ -383,7 +382,7 @@ async function loadLater(load: () => string) {
 <!-- prettier-ignore -->
 ```ts
 async function loadLater(
-  timeProvider: ITimeProvider<Temporal.ZonedDateTime>,
+  timeProvider: IUtcOnlyTimeProvider<Date>,
   load: () => string,
 ) {
   await timeProvider.scheduler.timers.wait({ seconds: 1 });
@@ -461,7 +460,7 @@ function publish() {
 <!-- prettier-ignore -->
 ```ts
 function publish(
-  timeProvider: ITimeProvider<Temporal.ZonedDateTime>,
+  timeProvider: IUtcOnlyTimeProvider<Date>,
 ) {
   const savedAt = timeProvider.clock.utcNow();
   return { savedAt, publishedAt: timeProvider.clock.utcNow() };
@@ -491,10 +490,10 @@ it("publishes after saving", () => {
     .asArranged((arrange) => arrange.withTimeSequence([0, 250]))
     .create();
 
-  const { savedAt, publishedAt } = publish(timeProvider);
-
-  expect(savedAt.epochMilliseconds).toBe(0);
-  expect(publishedAt.epochMilliseconds).toBe(250);
+  expect(publish(timeProvider)).toEqual({
+    savedAt: new Date(0),
+    publishedAt: new Date(250),
+  });
 });
 ```
 
@@ -527,7 +526,7 @@ function startChecking(check: () => void) {
 <!-- prettier-ignore -->
 ```ts
 function startChecking(
-  timeProvider: ITimeProvider<Temporal.ZonedDateTime>,
+  timeProvider: IUtcOnlyTimeProvider<Date>,
   check: () => void,
 ) {
   timeProvider.scheduler.timers.every({ minutes: 1 }, check);

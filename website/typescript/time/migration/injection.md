@@ -31,10 +31,10 @@ export function scheduleReminder(send: () => void) {
 
 <!-- prettier-ignore -->
 ```ts
-import type { ITimeProvider } from "@solidora/time";
+import type { IUtcOnlyTimeProvider } from "@solidora/time";
 
 export function scheduleReminder(
-  timeProvider: ITimeProvider<Temporal.ZonedDateTime>,
+  timeProvider: IUtcOnlyTimeProvider<Date>,
   send: () => void,
 ) {
   timeProvider.scheduler.timers.once({ minutes: 5 }, send);
@@ -48,7 +48,7 @@ A class takes it in its constructor:
 
 ```ts
 class ReminderService {
-  constructor(private readonly timeProvider: ITimeProvider<Temporal.ZonedDateTime>) {}
+  constructor(private readonly timeProvider: IUtcOnlyTimeProvider<Date>) {}
 
   schedule(send: () => void) {
     this.timeProvider.scheduler.timers.once({ minutes: 5 }, send);
@@ -56,10 +56,10 @@ class ReminderService {
 }
 ```
 
-`ITimeProvider<TDate>` fits the timezone-aware adapters, such as
-`adapter-temporal`, and `IUtcOnlyTimeProvider<TDate>` the UTC-only ones, such as
-`adapter-native` (see [Adapters](/typescript/time/adapters/)). Code still on
-compat also takes `WithCompatApi<Temporal.ZonedDateTime>`, imported from
+`IUtcOnlyTimeProvider<TDate>` fits the UTC-only adapters, such as
+`adapter-native`, and `ITimeProvider<TDate>` the timezone-aware ones (see
+[Adapters](/typescript/time/adapters/)). Code still on compat takes
+`IUtcOnlyTimeProvider<Date> & WithCompatApi<Date>`, imported from
 `@solidora/time-addon-compat`.
 
 ## Pass it from the entry point
@@ -70,7 +70,7 @@ Create the time provider once, where the app starts, and hand it down.
 ```ts
 // main.ts
 import { createTimeProvider } from "@solidora/time";
-import { adapter } from "@solidora/time-adapter-temporal";
+import { adapter } from "@solidora/time-adapter-native";
 
 const timeProvider = createTimeProvider(adapter).asNative().create();
 const reminders = new ReminderService(timeProvider);
@@ -83,7 +83,7 @@ restore:
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-temporal";
+import { adapter } from "@solidora/time-adapter-native";
 
 it("sends the reminder after five minutes", () => {
   using timeProvider = createTimeProvider(adapter).asManual().create();
