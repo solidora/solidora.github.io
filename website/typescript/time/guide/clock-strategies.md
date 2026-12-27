@@ -17,7 +17,7 @@ for why they're split.
 ```ts
 // production
 import { createTimeProvider } from "@solidora/time";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 
 createTimeProvider(adapter).asNative().create();
 ```
@@ -25,7 +25,7 @@ createTimeProvider(adapter).asNative().create();
 ```ts
 // tests
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 
 createTimeProvider(adapter)
   .asArranged((arrange) => arrange.withFixedTime("2026-01-01T00:00Z"))

@@ -8,7 +8,7 @@ deterministic one. Like every [addon](/typescript/time/addons/) it composes in w
 
 ```ts
 import { createTimeProvider } from "@solidora/time";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 import { addon } from "@solidora/time-addon-animation-frame";
 
 const timeProvider = createTimeProvider(adapter).use(addon()).asNative().create();
@@ -33,7 +33,7 @@ waiting and no dependence on a display:
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 import { addon } from "@solidora/time-addon-animation-frame/deterministic";
 
 const timeProvider = createTimeProvider(adapter)
@@ -74,7 +74,7 @@ time providers with different frame rates never share state:
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 import { addon } from "@solidora/time-addon-animation-frame/deterministic";
 
 const fast = createTimeProvider(adapter)
@@ -96,12 +96,15 @@ in. Frame handles are the same `IScheduledHandle` every `@solidora/time`
 timer returns — there's no addon-specific handle type:
 
 ```ts
+import type { ITimeProvider } from "@solidora/time";
 import type {
   IAnimationFrameApi,
   WithAnimationFrameApi,
 } from "@solidora/time-addon-animation-frame";
 
-function animate(tp: ITimeProvider<Date> & WithAnimationFrameApi<Date>) {
+function animate(
+  tp: ITimeProvider<Temporal.ZonedDateTime> & WithAnimationFrameApi<Temporal.ZonedDateTime>,
+) {
   tp.scheduler.animation.scheduleFrame(() => {});
 }
 ```

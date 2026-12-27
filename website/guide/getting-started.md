@@ -11,17 +11,19 @@ Code that receives a provider is easy to test. Production passes the real provid
 ```ts
 // Before: reaches for a global
 class Coupon {
-  isExpired(expiresAt: Date) {
-    return Date.now() > expiresAt.getTime();
+  isExpired(expiresAt: Temporal.ZonedDateTime) {
+    return Date.now() > expiresAt.epochMilliseconds;
   }
 }
 
 // After: receives a provider
-class Coupon {
-  constructor(private readonly time: ITimeProvider<Date>) {}
+import type { ITimeProvider } from "@solidora/time";
 
-  isExpired(expiresAt: Date) {
-    return this.time.clock.timestampNow() > expiresAt.getTime();
+class Coupon {
+  constructor(private readonly time: ITimeProvider<Temporal.ZonedDateTime>) {}
+
+  isExpired(expiresAt: Temporal.ZonedDateTime) {
+    return this.time.clock.timestampNow() > expiresAt.epochMilliseconds;
   }
 }
 ```
@@ -43,7 +45,7 @@ npm install @solidora/filesystem
 npm install @solidora/identifier
 npm install @solidora/process
 npm install @solidora/random
-npm install @solidora/time @solidora/time-adapter-native
+npm install @solidora/time @solidora/time-adapter-temporal
 ```
 
 ```bash [deno]
@@ -52,7 +54,7 @@ deno add jsr:@solidora/filesystem
 deno add jsr:@solidora/identifier
 deno add jsr:@solidora/process
 deno add jsr:@solidora/random
-deno add jsr:@solidora/time jsr:@solidora/time-adapter-native
+deno add jsr:@solidora/time jsr:@solidora/time-adapter-temporal
 ```
 
 :::

@@ -25,7 +25,7 @@ and timers. The deterministic ones, **arranged** (a fixed time or a sequence) an
 ```ts
 // production
 import { createTimeProvider } from "@solidora/time";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 
 createTimeProvider(adapter).asNative().create();
 ```
@@ -33,7 +33,7 @@ createTimeProvider(adapter).asNative().create();
 ```ts
 // tests
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 
 createTimeProvider(adapter).asManual().create();
 ```

@@ -19,7 +19,7 @@ entry points (see [Mental Model](/typescript/time/guide/mental-model)):
 ```ts
 // production
 import { createTimeProvider } from "@solidora/time";
-import { adapter } from "@solidora/time-adapter-dayjs";
+import { adapter } from "@solidora/time-adapter-temporal";
 
 const timeProvider = createTimeProvider(adapter).asNative().create();
 ```
@@ -27,7 +27,7 @@ const timeProvider = createTimeProvider(adapter).asNative().create();
 ```ts
 // tests
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-dayjs";
+import { adapter } from "@solidora/time-adapter-temporal";
 
 const timeProvider = createTimeProvider(adapter)
   .asArranged((arrange) => arrange.withFixedTime(0))

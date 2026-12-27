@@ -4,16 +4,19 @@ Install the core package plus exactly one adapter — the adapter matching the
 date library your codebase already uses:
 
 ```bash
-npm install @solidora/time @solidora/time-adapter-native
+npm install @solidora/time @solidora/time-adapter-temporal
 ```
 
-Swap `adapter-native` for one of:
+The Temporal adapter needs a global `Temporal`.
+See [which runtimes have it and how to add it](/typescript/time/adapters/temporal).
+
+Swap `adapter-temporal` for one of:
 
 - `@solidora/time-adapter-dayjs`
 - `@solidora/time-adapter-luxon`
 - `@solidora/time-adapter-moment`
 - `@solidora/time-adapter-moment-timezone`
-- `@solidora/time-adapter-temporal`
+- `@solidora/time-adapter-native`
 - your custom adapter for any other cases
 
 Each adapter depends only on `@solidora/time` and its own date library
@@ -42,7 +45,7 @@ date library? See [Addons](/typescript/time/addons/) — e.g.
 @solidora/time-adapter-luxon            Luxon
 @solidora/time-adapter-moment           Moment.js (UTC-only)
 @solidora/time-adapter-moment-timezone  Moment.js + moment-timezone
-@solidora/time-adapter-temporal         Temporal (via @js-temporal/polyfill until native)
+@solidora/time-adapter-temporal         Temporal (needs a global Temporal)
 @solidora/time-addon-animation-frame   Animation Frame API addon (scheduleFrame)
 @solidora/time-addon-cron              Cron scheduling addon (standard 5-field cron expressions)
 @solidora/time-addon-eta               ETA estimation addon (progress-based and fixed-duration completion estimates)

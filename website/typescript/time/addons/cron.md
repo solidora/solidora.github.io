@@ -9,7 +9,7 @@ time provider, one for a deterministic one:
 
 ```ts
 import { createTimeProvider } from "@solidora/time";
-import { adapter } from "@solidora/time-adapter-dayjs";
+import { adapter } from "@solidora/time-adapter-temporal";
 import { addon } from "@solidora/time-addon-cron";
 
 const timeProvider = createTimeProvider(adapter)
@@ -25,8 +25,8 @@ const handle = timeProvider.scheduler.cron.schedule("0 9 * * MON-FRI", () =>
 handle.dispose();
 ```
 
-`withTimezone(...)` needs a timezone-aware adapter, hence `adapter-dayjs` above
-rather than `adapter-native`. On a UTC-only adapter the schedule still works,
+`withTimezone(...)` needs a timezone-aware adapter, such as `adapter-temporal` above,
+and not `adapter-native`. On a UTC-only adapter the schedule still works,
 it just reads in `"Etc/UTC"` — see
 [Timezones & Local Time](/typescript/time/guide/timezones).
 
@@ -36,7 +36,7 @@ away — no real waiting, no flaky timing:
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 import { addon } from "@solidora/time-addon-cron/deterministic";
 
 const timeProvider = createTimeProvider(adapter)
@@ -186,12 +186,13 @@ The `scheduler.cron` property itself is typed `ICronApi`, and `WithCronApi` name
 time provider with this addon composed in:
 
 ```ts
+import type { ITimeProvider } from "@solidora/time";
 import type { ICronApi, WithCronApi } from "@solidora/time-addon-cron";
 
-function everyMorning(cron: ICronApi<Date>) {
+function everyMorning(cron: ICronApi<Temporal.ZonedDateTime>) {
   cron.schedule("0 9 * * *", () => {});
 }
-function schedule(tp: ITimeProvider<Date> & WithCronApi<Date>) {
+function schedule(tp: ITimeProvider<Temporal.ZonedDateTime> & WithCronApi<Temporal.ZonedDateTime>) {
   everyMorning(tp.scheduler.cron);
 }
 ```

@@ -31,7 +31,7 @@ deno add jsr:@solidora/identifier
 ```ts
 import { createIdentifierProvider, type IIdentifierGenerator } from "@solidora/identifier";
 import { createTimeProvider } from "@solidora/time";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 
 function createOrder(identifiers: IIdentifierGenerator<"uuid7">, item: string) {
   return { id: identifiers.generate("uuid7"), item };
@@ -131,7 +131,7 @@ With a `@solidora/time` manual clock, a test moves time itself:
 ```ts
 import { createIdentifierProvider } from "@solidora/identifier/deterministic";
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 
 using time = createTimeProvider(adapter)
   .asManual((manual) => manual.withInitialTime("2026-01-01T00:00Z"))

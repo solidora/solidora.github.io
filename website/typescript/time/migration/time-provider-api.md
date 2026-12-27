@@ -34,8 +34,8 @@ full signatures.
 ## Dates
 
 `Date` never went through compat, so it moves here straight from the native
-call. `utcNow()` and `localNow()` return the adapter's own date type: a `Date`
-with `adapter-native`, a Day.js object with `adapter-dayjs`, and so on.
+call. `utcNow()` and `localNow()` return the adapter's own date type: a
+`Temporal.ZonedDateTime` with `adapter-temporal`, a `Date` with `adapter-native`, and so on.
 
 | Native                                     | `@solidora/time` API                                                |
 | ------------------------------------------ | ------------------------------------------------------------------- |

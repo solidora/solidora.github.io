@@ -6,8 +6,10 @@ facets), never on `Date.now()` or timers directly. Tests construct the
 same object with a different strategy.
 
 ```ts
+import type { ITimeProvider } from "@solidora/time";
+
 class RetryJob {
-  constructor(private readonly timeProvider: ITimeProvider<Date>) {}
+  constructor(private readonly timeProvider: ITimeProvider<Temporal.ZonedDateTime>) {}
 
   scheduleRetries(times: number, everyMs: number, onRetry: () => void) {
     let count = 0;
@@ -20,7 +22,7 @@ class RetryJob {
 
 // test
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 
 const timeProvider = createTimeProvider(adapter)
   .asManual((manual) => manual.withInitialTime("2026-01-01T00:00:00.000Z"))

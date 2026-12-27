@@ -9,14 +9,16 @@ its pending timers do not run once shutdown has started. TypeDI never calls
 
 ```ts
 import { Container, Inject, Service, Token } from "typedi";
-import { createTimeProvider, type IUtcOnlyTimeProvider } from "@solidora/time";
-import { adapter } from "@solidora/time-adapter-native";
+import { createTimeProvider, type ITimeProvider } from "@solidora/time";
+import { adapter } from "@solidora/time-adapter-temporal";
 
-export const TIME_PROVIDER = new Token<IUtcOnlyTimeProvider<Date>>("TimeProvider");
+export const TIME_PROVIDER = new Token<ITimeProvider<Temporal.ZonedDateTime>>("TimeProvider");
 
 @Service()
 export class ReminderService {
-  constructor(@Inject(TIME_PROVIDER) private readonly timeProvider: IUtcOnlyTimeProvider<Date>) {}
+  constructor(
+    @Inject(TIME_PROVIDER) private readonly timeProvider: ITimeProvider<Temporal.ZonedDateTime>,
+  ) {}
   // ...
 }
 

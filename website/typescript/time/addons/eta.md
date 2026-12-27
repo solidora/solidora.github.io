@@ -8,7 +8,7 @@ points — one for a system time provider, one for a deterministic one:
 
 ```ts
 import { createTimeProvider } from "@solidora/time";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 import { addon } from "@solidora/time-addon-eta";
 
 const timeProvider = createTimeProvider(adapter).use(addon()).asNative().create();
@@ -29,7 +29,7 @@ runtime replays a whole job's reporting without waiting for anything:
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 import { addon } from "@solidora/time-addon-eta/deterministic";
 
 const timeProvider = createTimeProvider(adapter).use(addon()).asManual().create();
@@ -198,12 +198,13 @@ Plus `IEtaApi` (the `.eta` facade itself), `IEtaTrackBuilder` (what
 `EtaRateAlgorithm`, `EtaStatus`, and `WithEtaApi` for naming a time provider with this addon composed in:
 
 ```ts
+import type { ITimeProvider } from "@solidora/time";
 import type { IEtaProgressSnapshot, WithEtaApi } from "@solidora/time-addon-eta";
 
 function report(snapshot: IEtaProgressSnapshot) {
   /* ... */
 }
-function track(tp: ITimeProvider<Date> & WithEtaApi<Date>) {
+function track(tp: ITimeProvider<Temporal.ZonedDateTime> & WithEtaApi<Temporal.ZonedDateTime>) {
   /* ... */
 }
 ```

@@ -6,11 +6,11 @@
 npm install @solidora/time @solidora/time-adapter-temporal
 ```
 
-Node.js and browsers don't ship the TC39 `Temporal` proposal natively yet,
-so `adapter-temporal` assumes a global `Temporal` is already available —
-seed it once at your app's/test's entry point with
-[`@js-temporal/polyfill`](https://npmx.dev/package/@js-temporal/polyfill)
-until it lands natively:
+`adapter-temporal` uses the global `Temporal`. Node.js 26 ships it, and so do
+[some browsers](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal#browser_compatibility).
+Where it is missing, such as on Node.js 24 and earlier, add it once at the entry
+point of your app and of your tests, for example with
+[`@js-temporal/polyfill`](https://npmx.dev/package/@js-temporal/polyfill):
 
 ```ts
 import { Temporal } from "@js-temporal/polyfill";
@@ -44,7 +44,7 @@ const timeProvider = createTimeProvider(adapter)
 ```
 
 - **Date type:** `Temporal.ZonedDateTime`.
-- **Peer dependency:** none declared — bring your own global `Temporal`
-  (native once browsers/Node ship it, or `@js-temporal/polyfill` today).
+- **Peer dependency:** none declared — the global `Temporal` comes from the runtime
+  or from a polyfill.
 - **Timezone support:** full (`IAdapter`, `ITimeProvider`), real IANA zones,
   natively part of `Temporal.ZonedDateTime`.

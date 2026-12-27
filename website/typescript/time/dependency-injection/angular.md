@@ -11,21 +11,26 @@ does it through `DestroyRef` when the root injector is destroyed.
 
 ```ts
 import { DestroyRef, Inject, Injectable, InjectionToken, inject } from "@angular/core";
-import { createTimeProvider, type IUtcOnlyTimeProvider } from "@solidora/time";
-import { adapter } from "@solidora/time-adapter-native";
+import { createTimeProvider, type ITimeProvider } from "@solidora/time";
+import { adapter } from "@solidora/time-adapter-temporal";
 
-export const TIME_PROVIDER = new InjectionToken<IUtcOnlyTimeProvider<Date>>("TimeProvider", {
-  providedIn: "root",
-  factory: () => {
-    const timeProvider = createTimeProvider(adapter).asNative().create();
-    inject(DestroyRef).onDestroy(() => timeProvider.dispose());
-    return timeProvider;
+export const TIME_PROVIDER = new InjectionToken<ITimeProvider<Temporal.ZonedDateTime>>(
+  "TimeProvider",
+  {
+    providedIn: "root",
+    factory: () => {
+      const timeProvider = createTimeProvider(adapter).asNative().create();
+      inject(DestroyRef).onDestroy(() => timeProvider.dispose());
+      return timeProvider;
+    },
   },
-});
+);
 
 @Injectable({ providedIn: "root" })
 export class ReminderService {
-  constructor(@Inject(TIME_PROVIDER) private readonly timeProvider: IUtcOnlyTimeProvider<Date>) {}
+  constructor(
+    @Inject(TIME_PROVIDER) private readonly timeProvider: ITimeProvider<Temporal.ZonedDateTime>,
+  ) {}
   // ...
 }
 ```

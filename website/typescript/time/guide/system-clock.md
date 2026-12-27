@@ -7,11 +7,11 @@ timers.
 
 ```ts
 import { createTimeProvider } from "@solidora/time";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 
 const timeProvider = createTimeProvider(adapter).asNative().create();
 
-timeProvider.clock.utcNow(); // real "now", as a Date
+timeProvider.clock.utcNow(); // real "now", as a Temporal.ZonedDateTime
 timeProvider.scheduler.timers.once({ seconds: 1 }, () => console.log("fired")); // fires ~1s later, for real
 ```
 

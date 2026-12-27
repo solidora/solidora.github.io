@@ -6,7 +6,7 @@ it with `withFixedTime()` inside `asArranged()`, from
 
 ```ts
 import { createTimeProvider } from "@solidora/time/deterministic";
-import { adapter } from "@solidora/time-adapter-native";
+import { adapter } from "@solidora/time-adapter-temporal";
 
 const timeProvider = createTimeProvider(adapter)
   .asArranged((arrange) => arrange.withFixedTime("2026-01-01T00:00:00.000Z"))

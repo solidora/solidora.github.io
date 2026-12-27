@@ -9,20 +9,22 @@ does it when `container.unbindAll()` runs.
 
 ```ts
 import { Container, inject, injectable } from "inversify";
-import { createTimeProvider, type IUtcOnlyTimeProvider } from "@solidora/time";
-import { adapter } from "@solidora/time-adapter-native";
+import { createTimeProvider, type ITimeProvider } from "@solidora/time";
+import { adapter } from "@solidora/time-adapter-temporal";
 
 export const TIME_PROVIDER = Symbol("TimeProvider");
 
 @injectable()
 export class ReminderService {
-  constructor(@inject(TIME_PROVIDER) private readonly timeProvider: IUtcOnlyTimeProvider<Date>) {}
+  constructor(
+    @inject(TIME_PROVIDER) private readonly timeProvider: ITimeProvider<Temporal.ZonedDateTime>,
+  ) {}
   // ...
 }
 
 export const container = new Container();
 container
-  .bind<IUtcOnlyTimeProvider<Date>>(TIME_PROVIDER)
+  .bind<ITimeProvider<Temporal.ZonedDateTime>>(TIME_PROVIDER)
   .toDynamicValue(() => createTimeProvider(adapter).asNative().create())
   .inSingletonScope()
   .onDeactivation((timeProvider) => timeProvider.dispose());
