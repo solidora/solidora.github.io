@@ -40,6 +40,8 @@ Sets fallbacks, tried in order when the configured algorithm is unsupported.
 
 `IArrangedCryptographyProviderBuilder`
 
+A new builder; this one is unchanged.
+
 ***
 
 ### withEncryptionAlgorithm()
@@ -57,6 +59,8 @@ Sets the encryption algorithm; `aesGcm256EncryptionAlgorithm` by default.
 #### Returns
 
 `IArrangedCryptographyProviderBuilder`
+
+A new builder; this one is unchanged.
 
 ***
 
@@ -76,6 +80,8 @@ Sets the hash algorithm, also used by HMAC; `sha256HashAlgorithm` by default.
 
 `IArrangedCryptographyProviderBuilder`
 
+A new builder; this one is unchanged.
+
 ***
 
 ### withSigningAlgorithm()
@@ -94,6 +100,8 @@ Sets the signing algorithm; `ed25519SigningAlgorithm` by default.
 
 `IArrangedCryptographyProviderBuilder`
 
+A new builder; this one is unchanged.
+
 ***
 
 ### withUnsupportedAlgorithms()
@@ -111,3 +119,5 @@ readonly ([`IHashAlgorithm`](../../index/interfaces/IHashAlgorithm.md) \| [`IEnc
 #### Returns
 
 `IArrangedCryptographyProviderBuilder`
+
+A new builder; this one is unchanged.

@@ -39,6 +39,8 @@ Sets fallbacks, tried in order when the runtime lacks the configured algorithm. 
 
 `INativeCryptographyProviderBuilder`
 
+A new builder; this one is unchanged.
+
 ***
 
 ### withEncryptionAlgorithm()
@@ -56,6 +58,8 @@ Sets the encryption algorithm; `aesGcm256EncryptionAlgorithm` by default.
 #### Returns
 
 `INativeCryptographyProviderBuilder`
+
+A new builder; this one is unchanged.
 
 ***
 
@@ -75,6 +79,8 @@ Sets the hash algorithm, also used by HMAC; `sha256HashAlgorithm` by default.
 
 `INativeCryptographyProviderBuilder`
 
+A new builder; this one is unchanged.
+
 ***
 
 ### withSigningAlgorithm()
@@ -92,3 +98,5 @@ Sets the signing algorithm; `ed25519SigningAlgorithm` by default.
 #### Returns
 
 `INativeCryptographyProviderBuilder`
+
+A new builder; this one is unchanged.
