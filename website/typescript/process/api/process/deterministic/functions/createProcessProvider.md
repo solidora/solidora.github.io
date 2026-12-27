@@ -2,10 +2,26 @@
 
 # Function: createProcessProvider()
 
-> **createProcessProvider**(): [`IDeterministicProcessProviderBuilder`](../interfaces/IDeterministicProcessProviderBuilder.md)
+> **createProcessProvider**(`program`, `args?`): [`IDeterministicProcessProviderBuilder`](../interfaces/IDeterministicProcessProviderBuilder.md)
 
-Starts building a deterministic process provider: `asArranged()` runs what a test declares.
+Starts building the provider of one program, which does what a test declares:
+`createProcessProvider("fakeServer").asArranged(...).create()`. `program` and `args` only fill
+the properties of the same names.
+
+## Parameters
+
+### program
+
+`string`
+
+### args?
+
+readonly `string`[]
 
 ## Returns
 
 [`IDeterministicProcessProviderBuilder`](../interfaces/IDeterministicProcessProviderBuilder.md)
+
+## Throws
+
+If any of it is invalid.

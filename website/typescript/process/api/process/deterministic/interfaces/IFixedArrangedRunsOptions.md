@@ -1,6 +1,6 @@
 [@solidora/process](../../index.md) / [deterministic](../index.md) / IFixedArrangedRunsOptions
 
-# Interface: IFixedArrangedRunsOptions\<TEvent\>
+# Interface: IFixedArrangedRunsOptions\<TRun\>
 
 What a program does is declared: only more fixed runs can be added.
 
@@ -10,9 +10,9 @@ What a program does is declared: only more fixed runs can be added.
 
 ## Type Parameters
 
-### TEvent
+### TRun
 
-`TEvent` = [`ProcessEvent`](../type-aliases/ProcessEvent.md)
+`TRun` = [`ArrangedRun`](../type-aliases/ArrangedRun.md)
 
 ## Properties
 
@@ -30,7 +30,7 @@ Type-only mark.
 
 ### withFixedRun()
 
-> **withFixedRun**(`run`): `IFixedArrangedRunsOptions`\<`TEvent`\>
+> **withFixedRun**(`run`): `IFixedArrangedRunsOptions`\<`TRun`\>
 
 Adds a fixed run, for other `args` or another `input`.
 
@@ -38,8 +38,8 @@ Adds a fixed run, for other `args` or another `input`.
 
 ##### run
 
-[`ArrangedRun`](../type-aliases/ArrangedRun.md)\<`TEvent`\>
+`TRun`
 
 #### Returns
 
-`IFixedArrangedRunsOptions`\<`TEvent`\>
+`IFixedArrangedRunsOptions`\<`TRun`\>

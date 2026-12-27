@@ -6,17 +6,17 @@ Runs programs piece by piece.
 
 ## Extended by
 
-- [`IProcessProvider`](IProcessProvider.md)
+- [`IProcessRunnerProvider`](IProcessRunnerProvider.md)
 
 ## Properties
 
 ### streamRun
 
-> `readonly` **streamRun**: \<`TOptions`\>(`program`, `args?`, `options?`) => [`RunningProcess`](../type-aliases/RunningProcess.md)\<`TOptions`\>
+> `readonly` **streamRun**: \<`TOptions`\>(`program`, `args?`, `options?`) => `Promise`\<[`RunningProcess`](../type-aliases/RunningProcess.md)\<`TOptions`\>\>
 
-Starts a program at once, to follow it while it runs:
-`await using build = process.streamRun("npm", ["run", "build"])`. If it can't be started,
-`waitForExit` and the loops on its outputs throw a `ProcessError`, not `streamRun` itself.
+Starts a program, to follow it while it runs:
+`const build = await runner.streamRun("npm", ["run", "build"])`. Waits for its start only:
+`waitForExit` waits for its end.
 
 #### Type Parameters
 
@@ -40,4 +40,8 @@ readonly `string`[]
 
 #### Returns
 
-[`RunningProcess`](../type-aliases/RunningProcess.md)\<`TOptions`\>
+`Promise`\<[`RunningProcess`](../type-aliases/RunningProcess.md)\<`TOptions`\>\>
+
+#### Throws
+
+If the program can't be started.

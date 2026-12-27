@@ -6,7 +6,7 @@ Runs programs.
 
 ## Extended by
 
-- [`IProcessProvider`](IProcessProvider.md)
+- [`IProcessRunnerProvider`](IProcessRunnerProvider.md)
 
 ## Properties
 
@@ -14,7 +14,7 @@ Runs programs.
 
 > `readonly` **run**: \<`TOptions`\>(`program`, `args?`, `options?`) => `Promise`\<[`ProcessRunResult`](../type-aliases/ProcessRunResult.md)\<`TOptions`\>\>
 
-Runs a program and waits for its end: `await process.run("git", ["status"])`. It runs without a
+Runs a program and waits for its end: `await runner.run("git", ["status"])`. It runs without a
 shell, so its arguments reach it exactly as given. Any exit code is a result, not an error.
 
 #### Type Parameters

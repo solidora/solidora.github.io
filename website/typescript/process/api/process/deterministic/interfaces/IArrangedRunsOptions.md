@@ -1,14 +1,18 @@
 [@solidora/process](../../index.md) / [deterministic](../index.md) / IArrangedRunsOptions
 
-# Interface: IArrangedRunsOptions\<TEvent\>
+# Interface: IArrangedRunsOptions\<TRun\>
 
 What a program does: fixed runs, a sequence of runs, or a failure. Never two of them.
 
+## Extended by
+
+- [`IArrangedProcessOptions`](IArrangedProcessOptions.md)
+
 ## Type Parameters
 
-### TEvent
+### TRun
 
-`TEvent` = [`ProcessEvent`](../type-aliases/ProcessEvent.md)
+`TRun` = [`ArrangedRun`](../type-aliases/ArrangedRun.md)
 
 ## Properties
 
@@ -44,7 +48,7 @@ If `reason` is not one of a `ProcessError`.
 
 ### withFixedRun()
 
-> **withFixedRun**(`run`): [`IFixedArrangedRunsOptions`](IFixedArrangedRunsOptions.md)\<`TEvent`\>
+> **withFixedRun**(`run`): [`IFixedArrangedRunsOptions`](IFixedArrangedRunsOptions.md)\<`TRun`\>
 
 The run of every call that matches its `args` and `input`, in any order. Can be called several
 times: a run with `args` comes before one without, then the last declared wins.
@@ -53,11 +57,11 @@ times: a run with `args` comes before one without, then the last declared wins.
 
 ##### run
 
-[`ArrangedRun`](../type-aliases/ArrangedRun.md)\<`TEvent`\>
+`TRun`
 
 #### Returns
 
-[`IFixedArrangedRunsOptions`](IFixedArrangedRunsOptions.md)\<`TEvent`\>
+[`IFixedArrangedRunsOptions`](IFixedArrangedRunsOptions.md)\<`TRun`\>
 
 #### Throws
 
@@ -75,7 +79,7 @@ One run per call, in order. A call with other `args` or another `input` throws.
 
 ##### runs
 
-readonly [`ArrangedRun`](../type-aliases/ArrangedRun.md)\<`TEvent`\>[]
+readonly `TRun`[]
 
 ##### options?
 

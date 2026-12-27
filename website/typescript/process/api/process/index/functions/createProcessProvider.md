@@ -2,10 +2,30 @@
 
 # Function: createProcessProvider()
 
-> **createProcessProvider**(): [`IProcessProviderBuilder`](../interfaces/IProcessProviderBuilder.md)
+> **createProcessProvider**(`program`, `args?`, `configuration?`): [`IProviderBuilder`](../interfaces/IProviderBuilder.md)\<[`IProcessProvider`](../interfaces/IProcessProvider.md)\>
 
-Starts building a native process provider: `asNative()` runs the programs of the system.
+Starts building the provider of one program, already configured:
+`createProcessProvider("node", ["server.js", "--port", "80"]).asNative().create()`. `program` is
+a name or a path. There is no shell: the arguments reach it exactly as given.
+
+## Parameters
+
+### program
+
+`string`
+
+### args?
+
+readonly `string`[]
+
+### configuration?
+
+[`ProcessConfiguration`](../type-aliases/ProcessConfiguration.md)
 
 ## Returns
 
-[`IProcessProviderBuilder`](../interfaces/IProcessProviderBuilder.md)
+[`IProviderBuilder`](../interfaces/IProviderBuilder.md)\<[`IProcessProvider`](../interfaces/IProcessProvider.md)\>
+
+## Throws
+
+If any of it is invalid.

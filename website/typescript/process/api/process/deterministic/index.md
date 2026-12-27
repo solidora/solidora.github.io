@@ -5,15 +5,28 @@
 Deterministic process providers: arranged, only the programs a test declares, which answer, fail
 or wait as it says, and never start a real one.
 
+## Classes
+
+- [ProcessExitInterruption](classes/ProcessExitInterruption.md)
+
 ## Interfaces
 
+- [IArrangedCurrentProcessOptions](interfaces/IArrangedCurrentProcessOptions.md)
+- [IArrangedCurrentProcessOutput](interfaces/IArrangedCurrentProcessOutput.md)
+- [IArrangedCurrentProcessProvider](interfaces/IArrangedCurrentProcessProvider.md)
 - [IArrangedProcessOptions](interfaces/IArrangedProcessOptions.md)
-- [IArrangedProcessProviderBuilder](interfaces/IArrangedProcessProviderBuilder.md)
+- [IArrangedProcessRunnerOptions](interfaces/IArrangedProcessRunnerOptions.md)
+- [IArrangedProviderBuilder](interfaces/IArrangedProviderBuilder.md)
 - [IArrangedRunBase](interfaces/IArrangedRunBase.md)
 - [IArrangedRunsOptions](interfaces/IArrangedRunsOptions.md)
+- [ICurrentRunBase](interfaces/ICurrentRunBase.md)
+- [ICurrentRunOptions](interfaces/ICurrentRunOptions.md)
 - [IDeclaredArrangedRunsOptions](interfaces/IDeclaredArrangedRunsOptions.md)
+- [IDeclaredCurrentRunOptions](interfaces/IDeclaredCurrentRunOptions.md)
 - [IDelayEvent](interfaces/IDelayEvent.md)
+- [IDeterministicCurrentProcessProviderBuilder](interfaces/IDeterministicCurrentProcessProviderBuilder.md)
 - [IDeterministicProcessProviderBuilder](interfaces/IDeterministicProcessProviderBuilder.md)
+- [IDeterministicProcessRunnerProviderBuilder](interfaces/IDeterministicProcessRunnerProviderBuilder.md)
 - [IErrorOutputEvent](interfaces/IErrorOutputEvent.md)
 - [IFixedArrangedRunsOptions](interfaces/IFixedArrangedRunsOptions.md)
 - [IInputEvent](interfaces/IInputEvent.md)
@@ -22,19 +35,25 @@ or wait as it says, and never start a real one.
 - [IProcessFilesystem](interfaces/IProcessFilesystem.md)
 - [IProcessTimeSource](interfaces/IProcessTimeSource.md)
 - [ISequencedArrangedRun](interfaces/ISequencedArrangedRun.md)
+- [ISequencedCurrentRun](interfaces/ISequencedCurrentRun.md)
 - [ISignalEvent](interfaces/ISignalEvent.md)
 - [IWholeArrangedRun](interfaces/IWholeArrangedRun.md)
+- [IWholeCurrentRun](interfaces/IWholeCurrentRun.md)
 
 ## Type Aliases
 
 - [ArrangedRun](type-aliases/ArrangedRun.md)
+- [CurrentRun](type-aliases/CurrentRun.md)
 - [ISequenceOptions](type-aliases/ISequenceOptions.md)
 - [ProcessEvent](type-aliases/ProcessEvent.md)
+- [ProcessRun](type-aliases/ProcessRun.md)
 - [TimedProcessEvent](type-aliases/TimedProcessEvent.md)
 
 ## Functions
 
+- [createCurrentProcessProvider](functions/createCurrentProcessProvider.md)
 - [createProcessProvider](functions/createProcessProvider.md)
+- [createProcessRunnerProvider](functions/createProcessRunnerProvider.md)
 
 ## References
 
@@ -50,6 +69,12 @@ Re-exports [Exactly](../index/type-aliases/Exactly.md)
 
 ***
 
+### HandleableSignal
+
+Re-exports [HandleableSignal](../index/type-aliases/HandleableSignal.md)
+
+***
+
 ### IAsyncDisposable
 
 Re-exports [IAsyncDisposable](../index/interfaces/IAsyncDisposable.md)
@@ -59,6 +84,30 @@ Re-exports [IAsyncDisposable](../index/interfaces/IAsyncDisposable.md)
 ### IContentInput
 
 Re-exports [IContentInput](../index/interfaces/IContentInput.md)
+
+***
+
+### ICurrentProcessInput
+
+Re-exports [ICurrentProcessInput](../index/interfaces/ICurrentProcessInput.md)
+
+***
+
+### ICurrentProcessOutput
+
+Re-exports [ICurrentProcessOutput](../index/interfaces/ICurrentProcessOutput.md)
+
+***
+
+### ICurrentProcessProvider
+
+Re-exports [ICurrentProcessProvider](../index/interfaces/ICurrentProcessProvider.md)
+
+***
+
+### ICurrentProcessSignalReceiver
+
+Re-exports [ICurrentProcessSignalReceiver](../index/interfaces/ICurrentProcessSignalReceiver.md)
 
 ***
 
@@ -110,6 +159,12 @@ Re-exports [IProcessRunner](../index/interfaces/IProcessRunner.md)
 
 ***
 
+### IProcessRunnerProvider
+
+Re-exports [IProcessRunnerProvider](../index/interfaces/IProcessRunnerProvider.md)
+
+***
+
 ### IProcessRunOptions
 
 Re-exports [IProcessRunOptions](../index/interfaces/IProcessRunOptions.md)
@@ -128,9 +183,21 @@ Re-exports [IProcessStreamRunOptions](../index/interfaces/IProcessStreamRunOptio
 
 ***
 
+### IReadOptions
+
+Re-exports [IReadOptions](../index/interfaces/IReadOptions.md)
+
+***
+
 ### IRunningProcess
 
 Re-exports [IRunningProcess](../index/interfaces/IRunningProcess.md)
+
+***
+
+### ISignalSubscription
+
+Re-exports [ISignalSubscription](../index/interfaces/ISignalSubscription.md)
 
 ***
 
@@ -146,6 +213,12 @@ Re-exports [IStreamOutput](../index/interfaces/IStreamOutput.md)
 
 ***
 
+### IStreamReadOptions
+
+Re-exports [IStreamReadOptions](../index/interfaces/IStreamReadOptions.md)
+
+***
+
 ### IWritableStream
 
 Re-exports [IWritableStream](../index/interfaces/IWritableStream.md)
@@ -155,6 +228,18 @@ Re-exports [IWritableStream](../index/interfaces/IWritableStream.md)
 ### OneOf
 
 Re-exports [OneOf](../index/type-aliases/OneOf.md)
+
+***
+
+### ProcessCallOptions
+
+Re-exports [ProcessCallOptions](../index/type-aliases/ProcessCallOptions.md)
+
+***
+
+### ProcessConfiguration
+
+Re-exports [ProcessConfiguration](../index/type-aliases/ProcessConfiguration.md)
 
 ***
 

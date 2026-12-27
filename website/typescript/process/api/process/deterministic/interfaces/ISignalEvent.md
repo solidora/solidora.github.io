@@ -9,6 +9,6 @@ left waits for ends the program with 128 + its number, as the system does.
 
 ### signal
 
-> `readonly` **signal**: `"SIGTERM"` \| `"SIGINT"` \| `"SIGHUP"` \| `"SIGUSR1"` \| `"SIGUSR2"`
+> `readonly` **signal**: [`HandleableSignal`](../../index/type-aliases/HandleableSignal.md)
 
 Any but `"SIGKILL"`, which a program never sees.

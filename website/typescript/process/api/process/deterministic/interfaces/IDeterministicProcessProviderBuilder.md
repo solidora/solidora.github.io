@@ -2,28 +2,28 @@
 
 # Interface: IDeterministicProcessProviderBuilder
 
-Starts building a deterministic process provider: pick the mode first.
+Starts building the provider of one arranged program: pick the mode first.
 
 ## Methods
 
 ### asArranged()
 
-> **asArranged**(`configure`): [`IArrangedProcessProviderBuilder`](IArrangedProcessProviderBuilder.md)
+> **asArranged**(`configure`): [`IArrangedProviderBuilder`](IArrangedProviderBuilder.md)\<[`IProcessProvider`](../../index/interfaces/IProcessProvider.md)\>
 
-Runs only the programs that `configure` declares, which never start a real one, e.g.
-`(arrange) => arrange.forProcess("git", (git) => git.withFixedRun({ output: "clean" }))`.
+The program does what `configure` declares, and no real one is ever started, e.g.
+`(arrange) => arrange.withFixedRun({ output: "ready" })`.
 
 #### Parameters
 
 ##### configure
 
-(`arrange`) => [`IArrangedProcessOptions`](IArrangedProcessOptions.md)\<`never`\>
+(`arrange`) => [`IDeclaredArrangedRunsOptions`](IDeclaredArrangedRunsOptions.md)
 
 #### Returns
 
-[`IArrangedProcessProviderBuilder`](IArrangedProcessProviderBuilder.md)
+[`IArrangedProviderBuilder`](IArrangedProviderBuilder.md)\<[`IProcessProvider`](../../index/interfaces/IProcessProvider.md)\>
 
 #### Throws
 
-If `configure` is not a function returning the options it was given, or a
-run has a `delay` but `withTimeSource()` was not called.
+If `configure` is not a function declaring what the program does, or a run
+has a `delay` but `withTimeSource()` was not called.

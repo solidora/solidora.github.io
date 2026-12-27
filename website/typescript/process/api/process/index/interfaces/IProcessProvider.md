@@ -2,41 +2,45 @@
 
 # Interface: IProcessProvider
 
-Runs programs: the same operations in every mode.
-
-## Extends
-
-- [`IProcessRunner`](IProcessRunner.md)
-- [`IProcessStreamRunner`](IProcessStreamRunner.md)
+One program with its arguments, already configured: the code that receives it only runs it. The
+same operations in every mode.
 
 ## Properties
 
+### args
+
+> `readonly` **args**: readonly `string`[]
+
+The arguments that it was created with, e.g. for a message.
+
+***
+
+### program
+
+> `readonly` **program**: `string`
+
+The name or the path that it was created with, e.g. for a message.
+
+***
+
 ### run
 
-> `readonly` **run**: \<`TOptions`\>(`program`, `args?`, `options?`) => `Promise`\<[`ProcessRunResult`](../type-aliases/ProcessRunResult.md)\<`TOptions`\>\>
+> `readonly` **run**: \<`TOptions`\>(`options?`) => `Promise`\<[`ProcessRunResult`](../type-aliases/ProcessRunResult.md)\<`TOptions`\>\>
 
-Runs a program and waits for its end: `await process.run("git", ["status"])`. It runs without a
-shell, so its arguments reach it exactly as given. Any exit code is a result, not an error.
+Runs the program and waits for its end: `await formatter.run()`. Any exit code is a result, not
+an error.
 
 #### Type Parameters
 
 ##### TOptions
 
-`TOptions` *extends* [`IProcessRunOptions`](IProcessRunOptions.md) = `Record`\<`never`, `never`\>
+`TOptions` *extends* [`ProcessCallOptions`](../type-aliases/ProcessCallOptions.md)\<[`IProcessRunOptions`](IProcessRunOptions.md)\> = `Record`\<`never`, `never`\>
 
 #### Parameters
 
-##### program
-
-`string`
-
-##### args?
-
-readonly `string`[]
-
 ##### options?
 
-[`Exactly`](../type-aliases/Exactly.md)\<`TOptions`, [`IProcessRunOptions`](IProcessRunOptions.md)\>
+[`Exactly`](../type-aliases/Exactly.md)\<`TOptions`, [`ProcessCallOptions`](../type-aliases/ProcessCallOptions.md)\<[`IProcessRunOptions`](IProcessRunOptions.md)\>\>
 
 #### Returns
 
@@ -46,44 +50,31 @@ readonly `string`[]
 
 If the program can't be started.
 
-#### Inherited from
-
-[`IProcessRunner`](IProcessRunner.md).[`run`](IProcessRunner.md#run)
-
 ***
 
 ### streamRun
 
-> `readonly` **streamRun**: \<`TOptions`\>(`program`, `args?`, `options?`) => [`RunningProcess`](../type-aliases/RunningProcess.md)\<`TOptions`\>
+> `readonly` **streamRun**: \<`TOptions`\>(`options?`) => `Promise`\<[`RunningProcess`](../type-aliases/RunningProcess.md)\<`TOptions`\>\>
 
-Starts a program at once, to follow it while it runs:
-`await using build = process.streamRun("npm", ["run", "build"])`. If it can't be started,
-`waitForExit` and the loops on its outputs throw a `ProcessError`, not `streamRun` itself.
+Starts the program, to follow it while it runs: `await using running = await server.streamRun()`.
+Waits for its start only: `waitForExit` waits for its end.
 
 #### Type Parameters
 
 ##### TOptions
 
-`TOptions` *extends* [`IProcessStreamRunOptions`](IProcessStreamRunOptions.md) = `Record`\<`never`, `never`\>
+`TOptions` *extends* [`ProcessCallOptions`](../type-aliases/ProcessCallOptions.md)\<[`IProcessStreamRunOptions`](IProcessStreamRunOptions.md)\> = `Record`\<`never`, `never`\>
 
 #### Parameters
 
-##### program
-
-`string`
-
-##### args?
-
-readonly `string`[]
-
 ##### options?
 
-[`Exactly`](../type-aliases/Exactly.md)\<`TOptions`, [`IProcessStreamRunOptions`](IProcessStreamRunOptions.md)\>
+[`Exactly`](../type-aliases/Exactly.md)\<`TOptions`, [`ProcessCallOptions`](../type-aliases/ProcessCallOptions.md)\<[`IProcessStreamRunOptions`](IProcessStreamRunOptions.md)\>\>
 
 #### Returns
 
-[`RunningProcess`](../type-aliases/RunningProcess.md)\<`TOptions`\>
+`Promise`\<[`RunningProcess`](../type-aliases/RunningProcess.md)\<`TOptions`\>\>
 
-#### Inherited from
+#### Throws
 
-[`IProcessStreamRunner`](IProcessStreamRunner.md).[`streamRun`](IProcessStreamRunner.md#streamrun)
+If the program can't be started.

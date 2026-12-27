@@ -73,7 +73,3 @@ same answer. Any exit code is a result, not an error.
 #### Returns
 
 `Promise`\<[`IProcessExit`](IProcessExit.md)\>
-
-#### Throws
-
-If the program can't be started.
