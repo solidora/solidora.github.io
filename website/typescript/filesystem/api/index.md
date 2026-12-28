@@ -6,4 +6,4 @@ Generated from the type declarations each release ships.
 
 | Package | Version |
 | --- | --- |
-| [`@solidora/filesystem`](./filesystem/) | 0.2.1 |
+| [`@solidora/filesystem`](./filesystem/) | 0.2.2 |
