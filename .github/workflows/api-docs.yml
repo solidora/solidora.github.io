@@ -4,7 +4,7 @@
 # {repo, tags}) through solidora/_workflows' notify-website, which then waits for this run and
 # reports the `website-status` artifact (generated pages, warnings) in the release summary.
 # Only the packages in those releases are rebuilt, from the .tgz attached to each release:
-# never from main, and never from npm, where publishes are staged and approved by hand.
+# never from main, which can be ahead of them.
 
 name: API docs
 
