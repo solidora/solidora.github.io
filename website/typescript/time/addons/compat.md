@@ -7,7 +7,7 @@ object with the members of the `performance` global. Each global keeps its
 name under `.compat`, so `performance.now()` becomes
 `timeProvider.compat.performance.now()`. Like every
 [addon](/typescript/time/addons/) it composes in with `.use(addon())` and ships two entry
-points — one for a system time provider, one for a deterministic one:
+points — one for a native time provider, one for a deterministic one:
 
 ```ts
 import { createTimeProvider } from "@solidora/time";
@@ -88,7 +88,7 @@ They map onto the time provider's own [`clock.monotonicNow()`](/typescript/time/
 `clock.monotonicOrigin` and [`timings`](/typescript/time/api/), so on a deterministic
 time provider they read that runtime's simulated timeline — the point being that
 a file calling `performance.mark(...)` and `setTimeout(...)` side by side has one
-object to swap them both for. On a system time provider, the `getEntries*`
+object to swap them both for. On a native time provider, the `getEntries*`
 readers list the host's whole timeline, including entries it records itself
 (`resource`, `navigation`...), as the `performance` global does.
 

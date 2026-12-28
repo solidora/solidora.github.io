@@ -75,10 +75,10 @@ both sides — they read time through `clock.timestampNow()` and program timers 
 `timeProvider.scheduler`, so the clock strategy already decides when their
 callbacks run. Two addons differ.
 `@solidora/time-addon-animation-frame` calls the host's
-`requestAnimationFrame` on the system side and simulates frames against the
+`requestAnimationFrame` on the native side and simulates frames against the
 runtime's own clock on the deterministic one.
 `@solidora/time-addon-idle` calls the host's `requestIdleCallback` on the
-system side, while its deterministic half holds every request pending until a
+native side, while its deterministic half holds every request pending until a
 test calls `idle.drain()`, since a simulated clock has no idle to detect.
 
 ## Composing more than one

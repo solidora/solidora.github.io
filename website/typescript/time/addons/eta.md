@@ -4,7 +4,7 @@
 adds an `.eta` facade that estimates when a job will
 finish and notifies you with a snapshot as it goes. Like every
 [addon](/typescript/time/addons/) it composes in with `.use(addon())` and ships two entry
-points — one for a system time provider, one for a deterministic one:
+points — one for a native time provider, one for a deterministic one:
 
 ```ts
 import { createTimeProvider } from "@solidora/time";
@@ -176,7 +176,7 @@ so a wall clock step never makes them negative, and reads `startTime` and
 `timeProvider.scheduler`, which has two consequences worth knowing.
 
 Notifications follow the [clock strategy](/typescript/time/guide/clock-strategies) like any
-other timer — real intervals on a system clock, in-line during `moveBy()` on a
+other timer — real intervals on a native clock, in-line during `moveBy()` on a
 manual clock. On a fixed clock, starting an estimate throws, since it refuses timers. And because it never reads `utcNow()`,
 tracking a job never consumes an instant from a
 [sequential clock](/typescript/time/guide/sequential-clock).

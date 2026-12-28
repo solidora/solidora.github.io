@@ -45,7 +45,7 @@ log; // ["m1"]
 ```
 
 Disposing a fixed/manual/sequential time provider discards its still-queued
-microtasks along with its timers, so none of them run afterward. A system
+microtasks along with its timers, so none of them run afterward. A native
 time provider can't offer the same guarantee: `callback` is already sitting
 on the host's own microtask queue by the time `queue` returns, which has no
 notion of the time provider it came through, so it still runs even after

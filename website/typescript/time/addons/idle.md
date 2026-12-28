@@ -2,7 +2,7 @@
 
 [`@solidora/time-addon-idle`](https://npmx.dev/package/@solidora/time-addon-idle)
 adds a `scheduler.idle` facade exposing `request`, backed by the host's native
-`requestIdleCallback` on a system time provider and by an explicit `drain()`
+`requestIdleCallback` on a native time provider and by an explicit `drain()`
 on a deterministic one. Like every [addon](/typescript/time/addons/) it composes in with
 `.use(addon())` and ships two entry points:
 
