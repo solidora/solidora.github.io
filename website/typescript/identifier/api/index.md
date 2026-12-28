@@ -6,4 +6,4 @@ Generated from the type declarations each release ships.
 
 | Package | Version |
 | --- | --- |
-| [`@solidora/identifier`](./identifier/) | 0.1.3 |
+| [`@solidora/identifier`](./identifier/) | 0.1.4 |
