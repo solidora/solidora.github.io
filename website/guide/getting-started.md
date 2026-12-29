@@ -43,6 +43,7 @@ class Coupon {
 npm install @solidora/cryptography
 npm install @solidora/filesystem
 npm install @solidora/identifier
+npm install @solidora/logger
 npm install @solidora/process
 npm install @solidora/random
 npm install @solidora/time @solidora/time-adapter-temporal
@@ -52,6 +53,7 @@ npm install @solidora/time @solidora/time-adapter-temporal
 deno add jsr:@solidora/cryptography
 deno add jsr:@solidora/filesystem
 deno add jsr:@solidora/identifier
+deno add jsr:@solidora/logger
 deno add jsr:@solidora/process
 deno add jsr:@solidora/random
 deno add jsr:@solidora/time jsr:@solidora/time-adapter-temporal
@@ -88,6 +90,7 @@ Read the page of the provider you need:
 - [Cryptography](/typescript/cryptography/)
 - [Filesystem](/typescript/filesystem/)
 - [Identifier](/typescript/identifier/)
+- [Logger](/typescript/logger/)
 - [Process](/typescript/process/)
 - [Random](/typescript/random/)
 - [Time](/typescript/time/)
