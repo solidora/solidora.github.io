@@ -121,27 +121,36 @@ details[open] > summary { margin-bottom: 8px; }
     </details>
   </div>
 </main>
-<!-- The package also supports Node, so it imports two Node modules that its browser storage never uses. -->
+<!-- The filesystem package also supports Node, so it imports two Node modules that its browser storage never uses. -->
 <script type="importmap">
 {
   "imports": {
+    "@solidora/core": "https://cdn.jsdelivr.net/npm/@solidora/core@0.2.0/dist/index.mjs",
     "@solidora/filesystem": "https://cdn.jsdelivr.net/npm/@solidora/filesystem@0.2.2/dist/index.mjs",
+    "@solidora/time": "https://cdn.jsdelivr.net/npm/@solidora/time@0.3.0/dist/index.mjs",
+    "@solidora/time-adapter-temporal": "https://cdn.jsdelivr.net/npm/@solidora/time-adapter-temporal@0.3.0/dist/index.mjs",
     "node:fs": "data:text/javascript,",
     "node:path": "data:text/javascript,"
   }
 }
 </script>
-<script type="module">
+<script type="module" onerror="document.getElementById('status').textContent = 'The packages of this page could not be loaded. Reload the page to try again.'">
+import { browserStorage, createFilesystemProvider } from "@solidora/filesystem";
+import { createTimeProvider, MILLISECONDS_PER_HOUR } from "@solidora/time";
+import { adapter } from "@solidora/time-adapter-temporal";
+
 const SCOPE = "solidora";
 const FIRST_DAY = "2026-12-01"; // nothing was published before
-const DAY = 86400000;
 // Fixed order, so that a package keeps its colour. Unlisted packages are added after these.
 const ORDER = ["time", "random", "cryptography", "identifier", "core", "filesystem", "process", "logger"];
 
 const $ = (id) => document.getElementById(id);
-const iso = (ms) => new Date(ms).toISOString().slice(0, 10);
+const { clock, converter } = createTimeProvider(adapter).asNative().create();
+/** The UTC day of a date, such as "2026-12-29". */
+const dayOf = (date) => date.toPlainDate().toString();
+const dateOf = (day) => converter.convertToUtc(`${day}T00:00Z`);
 const number = (n) => Math.round(n).toLocaleString("en");
-const nice = (day) => new Date(day).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const nice = (day) => dateOf(day).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
 function el(tag, attributes = {}, ...children) {
   const node = document.createElement(tag);
@@ -156,9 +165,11 @@ function svg(tag, attributes = {}, text) {
   return node;
 }
 
-const yesterday = Date.parse(iso(Date.now())) - DAY;
-const start = Math.min(Date.parse(FIRST_DAY), yesterday - 364 * DAY);
-let days = Array.from({ length: (yesterday - start) / DAY + 1 }, (_, i) => iso(start + i * DAY));
+const today = clock.utcNow().startOfDay();
+const yesterday = today.subtract({ days: 1 });
+/** Every day from the first release, or for a year if that is longer, to yesterday. */
+const days = [];
+for (let day = dayOf(yesterday); day >= FIRST_DAY || days.length < 365; day = dayOf(dateOf(day).subtract({ days: 1 }))) days.unshift(day);
 
 async function json(url) {
   for (let attempt = 0; ; attempt++) {
@@ -198,8 +209,8 @@ async function loadReleases(name) {
   const releases = {};
   for (const [version, date] of Object.entries(time)) {
     if (version === "created" || version === "modified") continue;
-    const published = Date.parse(date);
-    for (const day of new Set([iso(published), iso(published + DAY / 24)])) (releases[day] ??= []).push(version);
+    const published = converter.convertToUtc(date);
+    for (const day of new Set([dayOf(published), dayOf(published.add({ hours: 1 }))])) (releases[day] ??= []).push(version);
   }
   return releases;
 }
@@ -240,8 +251,6 @@ function sum(a, b) {
   return new Map(days.map((day) => [day, (a.get(day) ?? 0) + (b.get(day) ?? 0)]));
 }
 
-const HOUR = DAY / 24;
-
 /** A JSON file kept by the browser. */
 class KeptFile {
   constructor(file, path) {
@@ -260,17 +269,16 @@ class KeptFile {
   }
 }
 
-async function openKeptFiles() {
-  const { browserStorage, createFilesystemProvider } = await import("@solidora/filesystem");
+function openKeptFiles() {
   const { file } = createFilesystemProvider().asNative((native) => native.withStorage(browserStorage())).create();
   return { downloads: new KeptFile(file, "monitor-downloads.json"), settings: new KeptFile(file, "monitor-settings.json") };
 }
 
 /** Completes the kept figures of a package, asking only for what may have changed. */
 async function update(name, latestVersion, kept = {}) {
-  const age = Date.now() - (kept.loadedAt ?? 0);
-  const isComplete = kept.loadedAt >= yesterday + DAY && kept.npm[iso(yesterday)] > 0;
-  const isFresh = isComplete || age < HOUR;
+  const age = clock.timestampNow() - (kept.loadedAt ?? 0);
+  const isComplete = kept.loadedAt >= today.epochMilliseconds && kept.npm[dayOf(yesterday)] > 0;
+  const isFresh = isComplete || age < MILLISECONDS_PER_HOUR;
   const hasReleases = Object.values(kept.releases ?? {}).flat().includes(latestVersion);
   if (isFresh && hasReleases) return kept;
 
@@ -287,7 +295,7 @@ async function update(name, latestVersion, kept = {}) {
   const merge = (source, news) => (news ? { ...kept[source], ...news } : kept[source]);
   const isLoaded = !isFresh && npm.value && jsr.value;
   return {
-    loadedAt: isLoaded ? Date.now() : kept.loadedAt,
+    loadedAt: isLoaded ? clock.timestampNow() : kept.loadedAt,
     npmUntil: !isFresh && npm.value ? days.at(-1) : kept.npmUntil,
     npm: merge("npm", npm.value),
     npm_tarball: merge("npm_tarball", jsr.value?.npm_tarball),
@@ -447,7 +455,7 @@ function drawPlot() {
   const count = Math.min(to - from, Math.max(2, Math.floor((width - left - right) / 110)));
   for (let k = 0; k <= count; k++) {
     const i = from + Math.round(((to - from) * k) / Math.max(1, count));
-    const label = new Date(days[i]).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC", ...(to - from > 300 && { year: "2-digit" }) });
+    const label = dateOf(days[i]).toLocaleString("en-GB", { day: "numeric", month: "short", ...(to - from > 300 && { year: "2-digit" }) });
     root.append(svg("text", { x: x(i), y: height - 8, "text-anchor": k === 0 ? "start" : k === count ? "end" : "middle" }, label));
   }
   for (const p of active) {
@@ -623,7 +631,7 @@ $("window").addEventListener("pointerdown", (event) => {
 });
 
 try {
-  const files = await openKeptFiles();
+  const files = openKeptFiles();
   const settings = await files.settings.read();
   await load(files.downloads);
   $("content").hidden = false;
