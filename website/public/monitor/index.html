@@ -106,12 +106,12 @@ details[open] > summary { margin-bottom: 8px; }
         <input type="range" id="to" aria-label="End date" step="1">
       </div>
     </section>
-    <details class="card" open>
+    <details class="card" id="packages-section" open>
       <summary>Packages</summary>
       <div class="group" id="picks"></div>
       <div class="scroll"><table id="packages"></table></div>
     </details>
-    <details class="card">
+    <details class="card" id="peaks-section">
       <summary>Automated peaks</summary>
       <div class="scroll" id="releases"></div>
     </details>
@@ -240,18 +240,30 @@ function sum(a, b) {
   return new Map(days.map((day) => [day, (a.get(day) ?? 0) + (b.get(day) ?? 0)]));
 }
 
-const CACHE = "monitor-downloads.json";
 const HOUR = DAY / 24;
 
-/** The figures kept by the browser, by package name. */
-async function openCache() {
+/** A JSON file kept by the browser. */
+class KeptFile {
+  constructor(file, path) {
+    this.file = file;
+    this.path = path;
+  }
+  async read() {
+    const text = await this.file.read(this.path).catch((error) => {
+      if (error.reason === "notFound") return "{}"; // first visit
+      throw error;
+    });
+    return JSON.parse(text);
+  }
+  write(value) {
+    return this.file.write(this.path, JSON.stringify(value), { whenExists: "replace" });
+  }
+}
+
+async function openKeptFiles() {
   const { browserStorage, createFilesystemProvider } = await import("@solidora/filesystem");
   const { file } = createFilesystemProvider().asNative((native) => native.withStorage(browserStorage())).create();
-  const text = await file.read(CACHE).catch((error) => {
-    if (error.reason === "notFound") return "{}"; // first visit
-    throw error;
-  });
-  return { figures: JSON.parse(text), save: (figures) => file.write(CACHE, JSON.stringify(figures), { whenExists: "replace" }) };
+  return { downloads: new KeptFile(file, "monitor-downloads.json"), settings: new KeptFile(file, "monitor-settings.json") };
 }
 
 /** Completes the kept figures of a package, asking only for what may have changed. */
@@ -301,7 +313,7 @@ function lineKey(p) {
   return key;
 }
 
-async function load() {
+async function load(downloads) {
   const list = [];
   for (let page = 1; ; page++) {
     const answer = await json(`https://jsr.io/api/scopes/${SCOPE}/packages?limit=100&page=${page}`);
@@ -321,20 +333,20 @@ async function load() {
     packages.push({ name, checked: kind === "main", slot: (index % 8) + 1, dash: DASHES[kind][Math.min(index >> 3, 1)], main: kind === "main" });
   }
 
-  const cache = await openCache();
+  const kept = await downloads.read();
   const latest = new Map(list.map((item) => [item.name, item.latestVersion]));
   const toMap = (record) => record && new Map(Object.entries(record));
   const queue = [...packages];
   await Promise.all(Array.from({ length: 6 }, async () => {
     for (let p; (p = queue.shift()); ) {
-      const figures = await update(p.name, latest.get(p.name), cache.figures[p.name]);
-      cache.figures[p.name] = figures;
+      const figures = await update(p.name, latest.get(p.name), kept[p.name]);
+      kept[p.name] = figures;
       const [npm, npm_tarball, jsr_meta] = [figures.npm, figures.npm_tarball, figures.jsr_meta].map(toMap);
       p.releases = toMap(figures.releases);
       p.counts = { npm, all: sum(npm, npm_tarball), npm_tarball, jsr_meta };
     }
   }));
-  await cache.save(cache.figures);
+  await downloads.write(kept);
   // npm publishes a day's figures some hours after midnight UTC: leave out a last day it hasn't counted yet.
   while (days.length > 1 && packages.some((p) => p.counts.npm) && packages.every((p) => !p.counts.npm?.get(days.at(-1)))) days.pop();
   for (const p of packages) {
@@ -347,6 +359,48 @@ function applyPreset(name) {
   state.preset = name;
   state.to = days.length - 1;
   state.from = Math.max(0, days.length - PRESETS[name]);
+}
+
+const SECTIONS = ["packages-section", "peaks-section", "daily-section"];
+
+function readSettings() {
+  return {
+    // The last day is left out when it's the latest one, so that the period follows the new days.
+    period: state.preset ?? { from: days[state.from], ...(state.to < days.length - 1 && { to: days[state.to] }) },
+    source: state.source,
+    hidePeaks: state.hide,
+    openSections: SECTIONS.filter((id) => $(id).open),
+    sorting,
+    packages: Object.fromEntries(packages.map((p) => [p.name, p.checked])),
+  };
+}
+
+function applySettings({ period, source, hidePeaks, openSections, sorting: sorted, packages: selected }) {
+  state.source = source ?? state.source;
+  state.hide = hidePeaks ?? state.hide;
+  Object.assign(sorting, sorted);
+  for (const id of SECTIONS) $(id).open = openSections?.includes(id) ?? $(id).open;
+  for (const p of packages) p.checked = selected?.[p.name] ?? p.checked; // a new package keeps its default
+  if (period?.from) {
+    state.preset = undefined;
+    state.to = period.to ? Math.max(1, days.indexOf(period.to)) : days.length - 1;
+    state.from = Math.min(state.to - 1, Math.max(0, days.indexOf(period.from)));
+  } else applyPreset(period ?? state.preset);
+}
+
+let settingsFile, savedSettings, isSaving = false;
+/** Keeps the settings when they changed. Changes made during a write are written right after it. */
+async function saveSettings() {
+  if (!settingsFile || isSaving) return;
+  isSaving = true;
+  try {
+    for (let text; (text = JSON.stringify(readSettings())) !== savedSettings; savedSettings = text) await settingsFile.write(JSON.parse(text));
+  } catch (error) {
+    settingsFile = undefined;
+    $("status").textContent = `The settings could not be saved: ${error.message}.`;
+  } finally {
+    isSaving = false;
+  }
 }
 
 function setRange(from, to) {
@@ -477,6 +531,7 @@ function sortableHead(table, titles, textColumns, draw) {
     button.addEventListener("click", () => {
       sorting[table] = { column, direction: active ? -sorting[table].direction : column < textColumns ? 1 : -1 };
       draw();
+      saveSettings();
       $(table).querySelectorAll("th button")[column].focus();
     });
     return el("th", { scope: "col", ...(active && { "aria-sort": sorting[table].direction > 0 ? "ascending" : "descending" }) }, button);
@@ -536,6 +591,7 @@ function render() {
   drawPackages();
   drawReleases();
   drawDaily();
+  saveSettings();
 }
 
 for (const name of Object.keys(PRESETS)) {
@@ -553,6 +609,7 @@ $("hide").addEventListener("change", () => { state.hide = $("hide").checked; ren
 $("from").addEventListener("input", () => setRange(Math.min(+$("from").value, state.to - 1), state.to));
 $("to").addEventListener("input", () => setRange(state.from, Math.max(+$("to").value, state.from + 1)));
 $("daily-section").addEventListener("toggle", drawDaily);
+for (const id of SECTIONS) $(id).addEventListener("toggle", saveSettings);
 $("window").addEventListener("pointerdown", (event) => {
   const { from, to } = state, origin = event.clientX;
   const perDay = ($("range").clientWidth - HANDLE) / (days.length - 1);
@@ -566,12 +623,16 @@ $("window").addEventListener("pointerdown", (event) => {
 });
 
 try {
-  await load();
+  const files = await openKeptFiles();
+  const settings = await files.settings.read();
+  await load(files.downloads);
   $("content").hidden = false;
   $("status").textContent = failures.length ? `Some figures could not be updated: ${failures.join(", ")}. Reload the page to try again.` : "";
+  applySettings(settings);
   $("source").value = state.source;
   $("hide").checked = state.hide;
-  applyPreset(state.preset);
+  savedSettings = JSON.stringify(readSettings());
+  settingsFile = files.settings;
   render();
   new ResizeObserver(() => { drawPlot(); drawRange(); }).observe(document.querySelector("main"));
 } catch (error) {
