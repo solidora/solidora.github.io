@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Solidora package downloads</title>
+<link rel="icon" href="../favicon-32.png">
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,.12); --accent: #a87818;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600;
+  --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,.14); --accent: #e2b04a;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
+    --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 22px; line-height: 1.3; margin: 0 0 16px; }
+h2 { font-size: 15px; margin: 0; }
+.filters { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-bottom: 16px; }
+.filters label { display: inline-flex; gap: 8px; align-items: center; }
+button, select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; min-height: 32px; }
+button { cursor: pointer; }
+button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600; }
+.group { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+.card header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: center; margin-bottom: 8px; }
+.muted { color: var(--ink-2); }
+#plot { position: relative; }
+svg { display: block; width: 100%; }
+svg text { fill: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+#tip { position: absolute; top: 8px; pointer-events: none; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; box-shadow: 0 4px 16px rgba(0,0,0,.18); font-size: 12px; max-width: 420px; z-index: 2; }
+#tip div { display: flex; gap: 8px; align-items: center; white-space: nowrap; }
+#tip b { min-width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
+#range { position: relative; height: 56px; margin-top: 8px; touch-action: none; }
+#range svg { position: absolute; inset: 0; height: 56px; }
+#window { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--accent) 16%, transparent); border: 1px solid var(--accent); border-radius: 4px; cursor: grab; }
+#range input { position: absolute; inset: 0; width: 100%; height: 56px; margin: 0; background: none; pointer-events: none; appearance: none; -webkit-appearance: none; }
+#range input::-webkit-slider-runnable-track { height: 56px; background: none; }
+#range input::-moz-range-track { height: 56px; background: none; }
+#range input::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 12px; height: 56px; border: 0; border-radius: 4px; background: var(--accent); cursor: ew-resize; }
+#range input::-moz-range-thumb { pointer-events: auto; width: 12px; height: 56px; border: 0; border-radius: 4px; background: var(--accent); cursor: ew-resize; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 5px 10px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th { font-weight: 600; color: var(--ink-2); }
+th:first-child, td:first-child { text-align: left; }
+td label { display: inline-flex; gap: 10px; align-items: center; cursor: pointer; }
+th button { all: unset; cursor: pointer; }
+th button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+th button:hover { color: var(--ink); }
+th[aria-sort] { color: var(--ink); }
+th[aria-sort="ascending"] button::after { content: " ▲"; }
+th[aria-sort="descending"] button::after { content: " ▼"; }
+tfoot td { font-weight: 600; border-bottom: 0; }
+summary { cursor: pointer; font-size: 15px; font-weight: 600; }
+details[open] > summary { margin-bottom: 8px; }
+#picks { margin-bottom: 8px; }
+#releases { max-height: 420px; overflow: auto; }
+#releases th { position: sticky; top: 0; background: var(--surface); }
+#releases :is(th, td):nth-child(-n + 3) { text-align: left; }
+#daily { max-height: 420px; overflow: auto; }
+#daily th { position: sticky; top: 0; background: var(--surface); }
+#status:empty { display: none; }
+#status { margin-bottom: 16px; }
+.key { width: 24px; height: 8px; flex: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Solidora package downloads</h1>
+  <div class="filters">
+    <div class="group" id="presets" role="group" aria-label="Date range"></div>
+    <label>Source
+      <select id="source">
+        <option value="all">all</option>
+        <option value="npm">npm</option>
+        <option value="npm_tarball">JSR: package archives</option>
+        <option value="jsr_meta">JSR: metadata requests</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="hide"> Hide automated peaks (estimate)</label>
+  </div>
+  <div id="status" role="status">Loading the figures…</div>
+  <div id="content" hidden>
+    <section class="card">
+      <header><h2>Downloads per day</h2><span class="muted" id="dates"></span></header>
+      <div id="plot"></div>
+      <div id="range">
+        <div id="window"></div>
+        <input type="range" id="from" aria-label="Start date" step="1">
+        <input type="range" id="to" aria-label="End date" step="1">
+      </div>
+    </section>
+    <details class="card" open>
+      <summary>Packages</summary>
+      <div class="group" id="picks"></div>
+      <div class="scroll"><table id="packages"></table></div>
+    </details>
+    <details class="card">
+      <summary>Automated peaks</summary>
+      <div class="scroll" id="releases"></div>
+    </details>
+    <details class="card" id="daily-section">
+      <summary>Daily values</summary>
+      <div id="daily"></div>
+    </details>
+  </div>
+</main>
+<script type="module">
+const SCOPE = "solidora";
+const FIRST_DAY = "2026-12-01"; // nothing was published before
+const DAY = 86400000;
+// Fixed order, so that a package keeps its colour. Unlisted packages are added after these.
+const ORDER = ["time", "random", "cryptography", "identifier", "core", "filesystem", "process", "logger"];
+
+const $ = (id) => document.getElementById(id);
+const iso = (ms) => new Date(ms).toISOString().slice(0, 10);
+const number = (n) => Math.round(n).toLocaleString("en");
+const nice = (day) => new Date(day).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+function el(tag, attributes = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  node.append(...children);
+  return node;
+}
+function svg(tag, attributes = {}, text) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+const yesterday = Date.parse(iso(Date.now())) - DAY;
+const start = Math.min(Date.parse(FIRST_DAY), yesterday - 364 * DAY);
+let days = Array.from({ length: (yesterday - start) / DAY + 1 }, (_, i) => iso(start + i * DAY));
+
+async function json(url) {
+  for (let attempt = 0; ; attempt++) {
+    const response = await fetch(url).catch(() => undefined);
+    if (response?.ok) return response.json();
+    if (attempt === 2 || (response && response.status < 500 && response.status !== 429)) {
+      throw new Error(response ? `answer ${response.status}` : "no answer");
+    }
+    await new Promise((resolve) => setTimeout(resolve, 1000 * 2 ** attempt));
+  }
+}
+
+async function loadNpm(name) {
+  const counts = new Map();
+  for (let i = 0; i < days.length; i += 365) { // npm answers at most 18 months at once
+    const last = days[Math.min(i + 364, days.length - 1)];
+    const answer = await json(`https://api.npmjs.org/downloads/range/${days[i]}:${last}/@${SCOPE}/${name}`);
+    for (const { day, downloads } of answer.downloads) counts.set(day, downloads);
+  }
+  return counts;
+}
+
+async function loadJsr(name) {
+  const counts = { npm_tarball: new Map(), jsr_meta: new Map() };
+  const answer = await json(`https://jsr.io/api/scopes/${SCOPE}/packages/${name}/downloads`);
+  for (const { timeBucket, kind, count } of answer.total) {
+    const day = timeBucket.slice(0, 10);
+    counts[kind]?.set(day, (counts[kind].get(day) ?? 0) + count);
+  }
+  return counts;
+}
+
+/** The versions published on each day. A release after 23:00 UTC also counts for the next day, where part of its downloads fall. */
+async function loadReleases(name) {
+  const { time } = await json(`https://registry.npmjs.org/@${SCOPE}%2f${name}`);
+  const releases = new Map();
+  for (const [version, date] of Object.entries(time)) {
+    if (version === "created" || version === "modified") continue;
+    const published = Date.parse(date);
+    for (const day of new Set([iso(published), iso(published + DAY / 24)])) releases.set(day, [...(releases.get(day) ?? []), version]);
+  }
+  return releases;
+}
+
+/**
+ * Daily counts since the first download (undefined before it), and the peak of each peak day: what it has above the
+ * average of the day before and the day after. A neighbour that is a peak day too is skipped for the next one.
+ */
+function toSeries(counts, releases) {
+  const raw = days.map((day) => counts?.get(day) ?? 0);
+  const first = raw.findIndex((count) => count > 0);
+  const values = raw.map((count, i) => (first >= 0 && i >= first ? count : undefined));
+  const isPeak = values.map((count, i) => {
+    if (count === undefined) return false;
+    if (releases?.has(days[i])) return true;
+    const before = values[i - 1], after = values[i + 1];
+    if (before === undefined || after === undefined) return false;
+    const highest = Math.max(before, after);
+    return count > 2 * highest && count - highest >= 20;
+  });
+  const isOrdinary = (count, i) => count !== undefined && !isPeak[i];
+  const usual = values.map((_, i) => {
+    if (!isPeak[i]) return undefined;
+    const before = values.slice(0, i).findLast((count, k) => isOrdinary(count, k));
+    const after = values.find((count, k) => k > i && isOrdinary(count, k));
+    const around = [before, after].filter((count) => count !== undefined);
+    return around.length ? Math.round(around.reduce((a, b) => a + b) / around.length) : null; // null: no ordinary day yet
+  });
+  const peaks = values.map((count, i) => (isPeak[i] ? Math.max(0, count - (usual[i] ?? 0)) : 0));
+  return { values, usual, peaks };
+}
+/** Why a day is a peak: the versions released, or nothing of its own. */
+const reason = (p, i) => p.releases?.get(days[i])?.join(", ") ?? "no release that day";
+
+/** Both counts added day by day, or nothing when one of them could not be read. */
+function sum(a, b) {
+  if (!a || !b) return undefined;
+  return new Map(days.map((day) => [day, (a.get(day) ?? 0) + (b.get(day) ?? 0)]));
+}
+
+const packages = [];
+const failures = [];
+const state = { from: 0, to: 0, source: "all", hide: true, preset: "1 year" };
+/** The value to display for a day, or undefined when there is none: before the first download, or when only a peak is known. */
+function shown(series, i) {
+  if (!state.hide || series.values[i] === undefined) return series.values[i];
+  return series.usual[i] === null ? undefined : series.values[i] - series.peaks[i];
+}
+const current = (p) => p.series[state.source];
+const checked = () => packages.filter((p) => p.checked);
+
+function lineKey(p) {
+  const key = svg("svg", { class: "key", viewBox: "0 0 24 8", "aria-hidden": "true" });
+  key.append(svg("path", { d: "M1 4H23", class: "line", style: `stroke:var(--s${p.slot})`, "stroke-dasharray": p.dash }));
+  return key;
+}
+
+async function load() {
+  const list = [];
+  for (let page = 1; ; page++) {
+    const answer = await json(`https://jsr.io/api/scopes/${SCOPE}/packages?limit=100&page=${page}`);
+    list.push(...answer.items);
+    if (answer.items.length === 0 || list.length >= answer.total) break;
+  }
+  const names = list.filter((item) => item.latestVersion).map((item) => item.name);
+  const rank = (name) => (ORDER.includes(name) ? ORDER.indexOf(name) : ORDER.length);
+  names.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+  const isPlugin = (name) => names.some((other) => name.startsWith(`${other}-`));
+
+  const seen = { main: 0, addon: 0, plugin: 0 };
+  const DASHES = { main: ["", "12 4"], addon: ["6 5", "6 3 1 3"], plugin: ["1 5", "1 3 1 7"] };
+  for (const name of names) {
+    const kind = !isPlugin(name) ? "main" : name.includes("-addon-") ? "addon" : "plugin";
+    const index = seen[kind]++;
+    packages.push({ name, checked: kind === "main", slot: (index % 8) + 1, dash: DASHES[kind][Math.min(index >> 3, 1)], main: kind === "main" });
+  }
+
+  const queue = [...packages];
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    for (let p; (p = queue.shift()); ) {
+      const [npm, jsr, releases] = await Promise.allSettled([loadNpm(p.name), loadJsr(p.name), loadReleases(p.name)]);
+      if (npm.status === "rejected") failures.push(`${p.name} on npm (${npm.reason.message})`);
+      if (jsr.status === "rejected") failures.push(`${p.name} on JSR (${jsr.reason.message})`);
+      if (releases.status === "rejected") failures.push(`the release dates of ${p.name} (${releases.reason.message})`);
+      p.releases = releases.value;
+      p.counts = { npm: npm.value, all: sum(npm.value, jsr.value?.npm_tarball), npm_tarball: jsr.value?.npm_tarball, jsr_meta: jsr.value?.jsr_meta };
+    }
+  }));
+  // npm publishes a day's figures some hours after midnight UTC: leave out a last day it hasn't counted yet.
+  while (days.length > 1 && packages.some((p) => p.counts.npm) && packages.every((p) => !p.counts.npm?.get(days.at(-1)))) days.pop();
+  for (const p of packages) {
+    p.series = Object.fromEntries(Object.entries(p.counts).map(([source, counts]) => [source, toSeries(counts, p.releases)]));
+  }
+}
+
+const PRESETS = { "30 days": 30, "90 days": 90, "1 year": 365, All: Infinity };
+function applyPreset(name) {
+  state.preset = name;
+  state.to = days.length - 1;
+  state.from = Math.max(0, days.length - PRESETS[name]);
+}
+
+function setRange(from, to) {
+  state.from = from;
+  state.to = to;
+  state.preset = undefined;
+  render();
+}
+
+function ticksFor(max) {
+  const rough = Math.max(max, 4) / 4;
+  const power = 10 ** Math.floor(Math.log10(rough));
+  const step = [1, 2, 5, 10].map((m) => m * power).find((s) => s >= rough);
+  return Array.from({ length: Math.ceil(Math.max(max, 4) / step) + 1 }, (_, i) => i * step);
+}
+
+function pathOf(series, from, to, x, y) {
+  let path = "";
+  for (let i = from; i <= to; i++) {
+    const value = shown(series, i);
+    if (value !== undefined) path += `${path ? "L" : "M"}${x(i).toFixed(1)} ${y(value).toFixed(1)}`;
+  }
+  return path;
+}
+
+let hover; // index of the day under the pointer or chosen with the arrow keys
+function drawPlot() {
+  const plot = $("plot");
+  const width = plot.clientWidth, height = 340;
+  const left = 44, right = 12, top = 10, bottom = 28;
+  const { from, to } = state;
+  const active = checked();
+  let max = 0;
+  for (const p of active) for (let i = from; i <= to; i++) max = Math.max(max, shown(current(p), i) ?? 0);
+  const ticks = ticksFor(max);
+  const x = (i) => left + ((i - from) / Math.max(1, to - from)) * (width - left - right);
+  const y = (value) => height - bottom - (value / ticks.at(-1)) * (height - top - bottom);
+
+  const root = svg("svg", { height, viewBox: `0 0 ${width} ${height}`, tabindex: 0, role: "img", "aria-label": `Downloads per day of ${active.length} packages. Use the left and right arrow keys to read each day. All values are in the tables below.` });
+  for (const tick of ticks) {
+    root.append(svg("path", { d: `M${left} ${y(tick)}H${width - right}`, stroke: tick ? "var(--grid)" : "var(--axis)" }));
+    root.append(svg("text", { x: left - 8, y: y(tick) + 4, "text-anchor": "end" }, number(tick)));
+  }
+  const count = Math.min(to - from, Math.max(2, Math.floor((width - left - right) / 110)));
+  for (let k = 0; k <= count; k++) {
+    const i = from + Math.round(((to - from) * k) / Math.max(1, count));
+    const label = new Date(days[i]).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC", ...(to - from > 300 && { year: "2-digit" }) });
+    root.append(svg("text", { x: x(i), y: height - 8, "text-anchor": k === 0 ? "start" : k === count ? "end" : "middle" }, label));
+  }
+  for (const p of active) {
+    const series = current(p);
+    root.append(svg("path", { d: pathOf(series, from, to, x, y), class: "line", style: `stroke:var(--s${p.slot})`, "stroke-dasharray": p.dash }));
+    // A line needs two days: show a package on its first day as a dot.
+    const inside = days.map((_, i) => i).filter((i) => i >= from && i <= to && shown(series, i) !== undefined);
+    if (inside.length === 1) root.append(svg("circle", { cx: x(inside[0]), cy: y(shown(series, inside[0])), r: 4, style: `fill:var(--s${p.slot});stroke:var(--surface);stroke-width:2` }));
+  }
+  const cross = svg("g");
+  root.append(cross);
+  const tip = el("div", { id: "tip", hidden: "" });
+
+  const showDay = (i) => {
+    hover = i;
+    cross.replaceChildren(svg("path", { d: `M${x(i)} ${top}V${height - bottom}`, stroke: "var(--axis)" }));
+    const rows = active.map((p) => ({ p, value: shown(current(p), i), peak: current(p).peaks[i] }))
+      .filter((row) => row.value !== undefined).sort((a, b) => b.value - a.value);
+    tip.replaceChildren(el("div", { class: "muted" }, nice(days[i])));
+    for (const { p, value, peak } of rows) {
+      cross.append(svg("circle", { cx: x(i), cy: y(value), r: 4, style: `fill:var(--s${p.slot});stroke:var(--surface);stroke-width:2` }));
+      const row = el("div", {}, lineKey(p), el("b", {}, number(value)), p.name);
+      if (peak) row.append(el("span", { class: "muted" }, `${state.hide ? "+" : ""}${number(peak)} ${state.hide ? "hidden" : "from"} (${reason(p, i)})`));
+      tip.append(row);
+    }
+    if (!rows.length) tip.append(el("div", {}, "No downloads yet"));
+    tip.hidden = false;
+    const place = x(i) + 14 + tip.offsetWidth > width ? x(i) - 14 - tip.offsetWidth : x(i) + 14;
+    tip.style.left = `${Math.max(0, place)}px`;
+  };
+  const clear = () => { hover = undefined; tip.hidden = true; cross.replaceChildren(); };
+  root.addEventListener("pointermove", (event) => {
+    const position = (event.clientX - root.getBoundingClientRect().left - left) / (width - left - right);
+    showDay(Math.min(to, Math.max(from, from + Math.round(position * (to - from)))));
+  });
+  root.addEventListener("pointerleave", clear);
+  root.addEventListener("blur", clear);
+  root.addEventListener("keydown", (event) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    showDay(Math.min(to, Math.max(from, (hover ?? (step > 0 ? from - 1 : to + 1)) + step)));
+  });
+  plot.replaceChildren(root, tip);
+}
+
+const HANDLE = 12;
+function drawRange() {
+  const range = $("range");
+  const width = range.clientWidth, last = days.length - 1;
+  const x = (i) => HANDLE / 2 + (i / last) * (width - HANDLE);
+  const totals = days.map((_, i) => checked().reduce((sum, p) => sum + (shown(current(p), i) ?? 0), 0));
+  const max = Math.max(1, ...totals);
+  const y = (value) => 52 - (value / max) * 46;
+  const overview = svg("svg", { viewBox: `0 0 ${width} 56`, "aria-hidden": "true" });
+  overview.append(svg("path", { d: `M${x(0)} 52${totals.map((t, i) => `L${x(i).toFixed(1)} ${y(t).toFixed(1)}`).join("")}L${x(last)} 52Z`, fill: "var(--ink-2)", opacity: 0.35 }));
+  overview.append(svg("path", { d: `M0 52H${width}`, stroke: "var(--axis)" }));
+  range.querySelector("svg")?.remove();
+  range.prepend(overview);
+  $("window").style.left = `${x(state.from)}px`;
+  $("window").style.width = `${x(state.to) - x(state.from)}px`;
+  for (const id of ["from", "to"]) {
+    $(id).max = last;
+    $(id).value = state[id];
+    $(id).setAttribute("aria-valuetext", nice(days[state[id]]));
+  }
+}
+
+/** The chosen column of each table, or nothing for the default order. Text starts ascending, numbers descending. */
+const sorting = { packages: undefined, releases: undefined };
+function sortedRows(table, rows) {
+  const { column, direction } = sorting[table] ?? {};
+  if (column === undefined) return rows.map(({ row }) => row);
+  const compare = (a, b) => (typeof a === "string" ? a.localeCompare(b, "en", { numeric: true }) : a - b);
+  return rows.toSorted((a, b) => direction * compare(a.keys[column], b.keys[column])).map(({ row }) => row);
+}
+function sortableHead(table, titles, textColumns, draw) {
+  const cells = titles.map((title, column) => {
+    const button = el("button", { type: "button" }, title);
+    const active = sorting[table]?.column === column;
+    button.addEventListener("click", () => {
+      sorting[table] = { column, direction: active ? -sorting[table].direction : column < textColumns ? 1 : -1 };
+      draw();
+      $(table).querySelectorAll("th button")[column].focus();
+    });
+    return el("th", { scope: "col", ...(active && { "aria-sort": sorting[table].direction > 0 ? "ascending" : "descending" }) }, button);
+  });
+  return el("thead", {}, el("tr", {}, ...cells));
+}
+
+function drawPackages() {
+  const total = { all: 0, peaks: 0 };
+  const rows = [];
+  for (const p of packages) {
+    const series = current(p);
+    let all = 0, peaks = 0;
+    for (let i = state.from; i <= state.to; i++) { all += series.values[i] ?? 0; peaks += series.peaks[i]; }
+    if (p.checked) { total.all += all; total.peaks += peaks; }
+    const box = el("input", { type: "checkbox", "data-package": p.name });
+    box.checked = p.checked;
+    box.addEventListener("change", () => { p.checked = box.checked; render(); $("packages").querySelector(`[data-package="${p.name}"]`).focus(); });
+    const row = el("tr", {}, el("td", {}, el("label", {}, box, lineKey(p), p.name)),
+      ...(p.counts[state.source] ? [all, peaks, all - peaks].map((n, column) => el("td", {}, column === 2 && n === 0 && series.usual.includes(null) ? "none yet" : number(n))) : [el("td", { colspan: 3 }, "could not be read")]));
+    rows.push({ row, keys: [p.name, all, peaks, all - peaks] });
+  }
+  const head = sortableHead("packages", ["Package", "Downloads", "In automated peaks", "Without peaks"], 1, drawPackages);
+  const foot = el("tfoot", {}, el("tr", {}, el("td", {}, "Checked packages"), ...[total.all, total.peaks, total.all - total.peaks].map((n) => el("td", {}, number(n)))));
+  $("packages").replaceChildren(head, el("tbody", {}, ...sortedRows("packages", rows)), foot);
+}
+
+function drawReleases() {
+  const rows = [];
+  for (let i = state.to; i >= state.from; i--) {
+    for (const p of checked()) {
+      const { values, usual, peaks } = current(p);
+      if (usual[i] === undefined) continue;
+      const row = el("tr", {}, el("td", {}, days[i]), el("td", {}, p.name), el("td", {}, reason(p, i)), ...[values[i], usual[i], peaks[i]].map((n) => el("td", {}, n === null ? "none yet" : number(n))));
+      rows.push({ row, keys: [days[i], p.name, reason(p, i), values[i], usual[i] ?? -1, peaks[i]] });
+    }
+  }
+  $("releases").replaceChildren(el("table", {}, sortableHead("releases", ["Day (UTC)", "Package", "Versions", "Downloads", "Ordinary day", "Peak"], 3, drawReleases), el("tbody", {}, ...sortedRows("releases", rows))));
+}
+
+function drawDaily() {
+  if (!$("daily-section").open) return;
+  const active = checked();
+  const body = el("tbody");
+  for (let i = state.to; i >= state.from; i--) {
+    if (active.every((p) => current(p).values[i] === undefined)) continue;
+    body.append(el("tr", {}, el("td", {}, days[i]), ...active.map((p) => { const v = shown(current(p), i); return el("td", {}, v === undefined ? "" : number(v)); })));
+  }
+  $("daily").replaceChildren(el("table", {}, el("thead", {}, el("tr", {}, ...["Day (UTC)", ...active.map((p) => p.name)].map((t) => el("th", { scope: "col" }, t)))), body));
+}
+
+function render() {
+  for (const button of $("presets").children) button.setAttribute("aria-pressed", button.textContent === state.preset);
+  $("dates").textContent = `${nice(days[state.from])} to ${nice(days[state.to])}`;
+  drawPlot();
+  drawRange();
+  drawPackages();
+  drawReleases();
+  drawDaily();
+}
+
+for (const name of Object.keys(PRESETS)) {
+  const button = el("button", { type: "button" }, name);
+  button.addEventListener("click", () => { applyPreset(name); render(); });
+  $("presets").append(button);
+}
+for (const [label, test] of [["Main packages", (p) => p.main], ["All", () => true], ["None", () => false]]) {
+  const button = el("button", { type: "button" }, label);
+  button.addEventListener("click", () => { for (const p of packages) p.checked = test(p); render(); });
+  $("picks").append(button);
+}
+$("source").addEventListener("change", () => { state.source = $("source").value; render(); });
+$("hide").addEventListener("change", () => { state.hide = $("hide").checked; render(); });
+$("from").addEventListener("input", () => setRange(Math.min(+$("from").value, state.to - 1), state.to));
+$("to").addEventListener("input", () => setRange(state.from, Math.max(+$("to").value, state.from + 1)));
+$("daily-section").addEventListener("toggle", drawDaily);
+$("window").addEventListener("pointerdown", (event) => {
+  const { from, to } = state, origin = event.clientX;
+  const perDay = ($("range").clientWidth - HANDLE) / (days.length - 1);
+  $("window").setPointerCapture(event.pointerId);
+  const move = (e) => {
+    const shift = Math.max(-from, Math.min(days.length - 1 - to, Math.round((e.clientX - origin) / perDay)));
+    setRange(from + shift, to + shift);
+  };
+  $("window").addEventListener("pointermove", move);
+  $("window").addEventListener("lostpointercapture", () => $("window").removeEventListener("pointermove", move), { once: true });
+});
+
+try {
+  await load();
+  $("content").hidden = false;
+  $("status").textContent = failures.length ? `Some figures could not be read: ${failures.join(", ")}. Reload the page to try again.` : "";
+  $("source").value = state.source;
+  $("hide").checked = state.hide;
+  applyPreset(state.preset);
+  render();
+  new ResizeObserver(() => { drawPlot(); drawRange(); }).observe(document.querySelector("main"));
+} catch (error) {
+  $("status").textContent = `The figures could not be loaded: ${error.message}. Reload the page to try again.`;
+}
+</script>
+</body>
+</html>
