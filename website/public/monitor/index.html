@@ -121,6 +121,16 @@ details[open] > summary { margin-bottom: 8px; }
     </details>
   </div>
 </main>
+<!-- The package also supports Node, so it imports two Node modules that its browser storage never uses. -->
+<script type="importmap">
+{
+  "imports": {
+    "@solidora/filesystem": "https://cdn.jsdelivr.net/npm/@solidora/filesystem@0.2.2/dist/index.mjs",
+    "node:fs": "data:text/javascript,",
+    "node:path": "data:text/javascript,"
+  }
+}
+</script>
 <script type="module">
 const SCOPE = "solidora";
 const FIRST_DAY = "2026-12-01"; // nothing was published before
@@ -161,22 +171,23 @@ async function json(url) {
   }
 }
 
-async function loadNpm(name) {
-  const counts = new Map();
-  for (let i = 0; i < days.length; i += 365) { // npm answers at most 18 months at once
+/** Counts per day since the given one. */
+async function loadNpm(name, from) {
+  const counts = {};
+  for (let i = from; i < days.length; i += 365) { // npm answers at most 18 months at once
     const last = days[Math.min(i + 364, days.length - 1)];
     const answer = await json(`https://api.npmjs.org/downloads/range/${days[i]}:${last}/@${SCOPE}/${name}`);
-    for (const { day, downloads } of answer.downloads) counts.set(day, downloads);
+    for (const { day, downloads } of answer.downloads) counts[day] = downloads;
   }
   return counts;
 }
 
 async function loadJsr(name) {
-  const counts = { npm_tarball: new Map(), jsr_meta: new Map() };
+  const counts = { npm_tarball: {}, jsr_meta: {} };
   const answer = await json(`https://jsr.io/api/scopes/${SCOPE}/packages/${name}/downloads`);
   for (const { timeBucket, kind, count } of answer.total) {
     const day = timeBucket.slice(0, 10);
-    counts[kind]?.set(day, (counts[kind].get(day) ?? 0) + count);
+    if (counts[kind]) counts[kind][day] = (counts[kind][day] ?? 0) + count;
   }
   return counts;
 }
@@ -184,11 +195,11 @@ async function loadJsr(name) {
 /** The versions published on each day. A release after 23:00 UTC also counts for the next day, where part of its downloads fall. */
 async function loadReleases(name) {
   const { time } = await json(`https://registry.npmjs.org/@${SCOPE}%2f${name}`);
-  const releases = new Map();
+  const releases = {};
   for (const [version, date] of Object.entries(time)) {
     if (version === "created" || version === "modified") continue;
     const published = Date.parse(date);
-    for (const day of new Set([iso(published), iso(published + DAY / 24)])) releases.set(day, [...(releases.get(day) ?? []), version]);
+    for (const day of new Set([iso(published), iso(published + DAY / 24)])) (releases[day] ??= []).push(version);
   }
   return releases;
 }
@@ -229,6 +240,50 @@ function sum(a, b) {
   return new Map(days.map((day) => [day, (a.get(day) ?? 0) + (b.get(day) ?? 0)]));
 }
 
+const CACHE = "monitor-downloads.json";
+const HOUR = DAY / 24;
+
+/** The figures kept by the browser, by package name. */
+async function openCache() {
+  const { browserStorage, createFilesystemProvider } = await import("@solidora/filesystem");
+  const { file } = createFilesystemProvider().asNative((native) => native.withStorage(browserStorage())).create();
+  const text = await file.read(CACHE).catch((error) => {
+    if (error.reason === "notFound") return "{}"; // first visit
+    throw error;
+  });
+  return { figures: JSON.parse(text), save: (figures) => file.write(CACHE, JSON.stringify(figures), { whenExists: "replace" }) };
+}
+
+/** Completes the kept figures of a package, asking only for what may have changed. */
+async function update(name, latestVersion, kept = {}) {
+  const age = Date.now() - (kept.loadedAt ?? 0);
+  const isComplete = kept.loadedAt >= yesterday + DAY && kept.npm[iso(yesterday)] > 0;
+  const isFresh = isComplete || age < HOUR;
+  const hasReleases = Object.values(kept.releases ?? {}).flat().includes(latestVersion);
+  if (isFresh && hasReleases) return kept;
+
+  // The last 7 days are asked again, since npm can count a day late.
+  const from = kept.npm ? Math.max(0, days.indexOf(kept.npmUntil) - 6) : 0;
+  const [npm, jsr, releases] = await Promise.allSettled([
+    isFresh ? {} : loadNpm(name, from),
+    isFresh ? {} : loadJsr(name),
+    hasReleases ? kept.releases : loadReleases(name),
+  ]);
+  if (npm.status === "rejected") failures.push(`${name} on npm (${npm.reason.message})`);
+  if (jsr.status === "rejected") failures.push(`${name} on JSR (${jsr.reason.message})`);
+  if (releases.status === "rejected") failures.push(`the release dates of ${name} (${releases.reason.message})`);
+  const merge = (source, news) => (news ? { ...kept[source], ...news } : kept[source]);
+  const isLoaded = !isFresh && npm.value && jsr.value;
+  return {
+    loadedAt: isLoaded ? Date.now() : kept.loadedAt,
+    npmUntil: !isFresh && npm.value ? days.at(-1) : kept.npmUntil,
+    npm: merge("npm", npm.value),
+    npm_tarball: merge("npm_tarball", jsr.value?.npm_tarball),
+    jsr_meta: merge("jsr_meta", jsr.value?.jsr_meta),
+    releases: releases.value ?? kept.releases,
+  };
+}
+
 const packages = [];
 const failures = [];
 const state = { from: 0, to: 0, source: "all", hide: true, preset: "1 year" };
@@ -266,17 +321,20 @@ async function load() {
     packages.push({ name, checked: kind === "main", slot: (index % 8) + 1, dash: DASHES[kind][Math.min(index >> 3, 1)], main: kind === "main" });
   }
 
+  const cache = await openCache();
+  const latest = new Map(list.map((item) => [item.name, item.latestVersion]));
+  const toMap = (record) => record && new Map(Object.entries(record));
   const queue = [...packages];
   await Promise.all(Array.from({ length: 6 }, async () => {
     for (let p; (p = queue.shift()); ) {
-      const [npm, jsr, releases] = await Promise.allSettled([loadNpm(p.name), loadJsr(p.name), loadReleases(p.name)]);
-      if (npm.status === "rejected") failures.push(`${p.name} on npm (${npm.reason.message})`);
-      if (jsr.status === "rejected") failures.push(`${p.name} on JSR (${jsr.reason.message})`);
-      if (releases.status === "rejected") failures.push(`the release dates of ${p.name} (${releases.reason.message})`);
-      p.releases = releases.value;
-      p.counts = { npm: npm.value, all: sum(npm.value, jsr.value?.npm_tarball), npm_tarball: jsr.value?.npm_tarball, jsr_meta: jsr.value?.jsr_meta };
+      const figures = await update(p.name, latest.get(p.name), cache.figures[p.name]);
+      cache.figures[p.name] = figures;
+      const [npm, npm_tarball, jsr_meta] = [figures.npm, figures.npm_tarball, figures.jsr_meta].map(toMap);
+      p.releases = toMap(figures.releases);
+      p.counts = { npm, all: sum(npm, npm_tarball), npm_tarball, jsr_meta };
     }
   }));
+  await cache.save(cache.figures);
   // npm publishes a day's figures some hours after midnight UTC: leave out a last day it hasn't counted yet.
   while (days.length > 1 && packages.some((p) => p.counts.npm) && packages.every((p) => !p.counts.npm?.get(days.at(-1)))) days.pop();
   for (const p of packages) {
@@ -510,7 +568,7 @@ $("window").addEventListener("pointerdown", (event) => {
 try {
   await load();
   $("content").hidden = false;
-  $("status").textContent = failures.length ? `Some figures could not be read: ${failures.join(", ")}. Reload the page to try again.` : "";
+  $("status").textContent = failures.length ? `Some figures could not be updated: ${failures.join(", ")}. Reload the page to try again.` : "";
   $("source").value = state.source;
   $("hide").checked = state.hide;
   applyPreset(state.preset);
