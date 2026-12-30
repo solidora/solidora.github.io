@@ -1,4 +1,4 @@
-# Cron Schedules
+# @solidora/time-addon-cron ([v0.3.0-typescript](https://github.com/solidora/time-ts/tree/time-addon-cron-v0.3.0))
 
 [`@solidora/time-addon-cron`](https://npmx.dev/package/@solidora/time-addon-cron)
 adds a `scheduler.cron` facade that runs a callback on a

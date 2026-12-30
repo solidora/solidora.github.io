@@ -1,4 +1,4 @@
-# Moment.js + moment-timezone
+# @solidora/time-adapter-moment-timezone ([v0.3.0-typescript](https://github.com/solidora/time-ts/tree/time-adapter-moment-timezone-v0.3.0))
 
 [`@solidora/time-adapter-moment-timezone`](https://npmx.dev/package/@solidora/time-adapter-moment-timezone)
 

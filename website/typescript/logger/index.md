@@ -2,7 +2,7 @@
 replaces: "`console`"
 ---
 
-# Logger
+# @solidora/logger ([v0.1.0-typescript](https://github.com/solidora/logger-ts/tree/logger-v0.1.0))
 
 [`@solidora/logger`](https://npmx.dev/package/@solidora/logger) makes logging an injectable dependency. Code that has something to report receives a provider instead of calling `console` or a logging library directly. The console, your functions or your logging tool in production. In tests, a list of entries to read.
 

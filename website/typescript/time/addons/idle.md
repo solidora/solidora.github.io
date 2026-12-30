@@ -1,4 +1,4 @@
-# Idle Callbacks
+# @solidora/time-addon-idle ([v0.3.0-typescript](https://github.com/solidora/time-ts/tree/time-addon-idle-v0.3.0))
 
 [`@solidora/time-addon-idle`](https://npmx.dev/package/@solidora/time-addon-idle)
 adds a `scheduler.idle` facade exposing `request`, backed by the host's native

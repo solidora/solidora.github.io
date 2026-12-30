@@ -2,7 +2,7 @@
 replaces: "`node:fs`"
 ---
 
-# Filesystem
+# @solidora/filesystem ([v0.2.2-typescript](https://github.com/solidora/filesystem-ts/tree/filesystem-v0.2.2))
 
 [`@solidora/filesystem`](https://npmx.dev/package/@solidora/filesystem) makes the filesystem an injectable dependency. Code that needs files receives a provider instead of importing `node:fs`. The system's files in production. Files in memory in tests, with the failures you declare: a full disk, a refused permission.
 

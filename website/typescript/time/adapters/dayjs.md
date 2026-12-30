@@ -1,4 +1,4 @@
-# Day.js
+# @solidora/time-adapter-dayjs ([v0.3.0-typescript](https://github.com/solidora/time-ts/tree/time-adapter-dayjs-v0.3.0))
 
 [`@solidora/time-adapter-dayjs`](https://npmx.dev/package/@solidora/time-adapter-dayjs)
 

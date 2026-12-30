@@ -2,7 +2,7 @@
 replaces: "`crypto.randomUUID()`"
 ---
 
-# Identifier
+# @solidora/identifier ([v0.1.4-typescript](https://github.com/solidora/identifier-ts/tree/identifier-v0.1.4))
 
 [`@solidora/identifier`](https://npmx.dev/package/@solidora/identifier) makes identifiers an injectable dependency. Code that needs an id receives a provider instead of calling `crypto.randomUUID()` directly. Secure randomness and your clock in production. Deterministic in tests: declared ids, or ids driven by a clock and bytes you control.
 

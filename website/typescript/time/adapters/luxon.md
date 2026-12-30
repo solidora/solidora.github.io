@@ -1,4 +1,4 @@
-# Luxon
+# @solidora/time-adapter-luxon ([v0.3.0-typescript](https://github.com/solidora/time-ts/tree/time-adapter-luxon-v0.3.0))
 
 [`@solidora/time-adapter-luxon`](https://npmx.dev/package/@solidora/time-adapter-luxon)
 

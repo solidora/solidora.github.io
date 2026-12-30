@@ -4,9 +4,8 @@
 //   website/<language>/<provider>/index.md           the guide (optional)
 //   website/<language>/<provider>/api/packages.json  written by scripts/api-docs.mjs (optional)
 //
-// A guide gives the title (its first `# heading`) and, in its front matter, `replaces` (Markdown,
-// for the packages table). Without a guide, the title comes from the folder name and `replaces`
-// stays empty. Providers are sorted by title.
+// The title comes from the folder name. A guide gives, in its front matter, `replaces` (Markdown,
+// for the packages table): without a guide it stays empty. Providers are sorted by title.
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -45,7 +44,7 @@ export function discoverProviders(language: string): Provider[] {
     const base = `/${language}/${slug}/`;
     providers.push({
       slug,
-      title: guide?.title ?? slug[0].toUpperCase() + slug.slice(1),
+      title: slug[0].toUpperCase() + slug.slice(1),
       link: hasGuide ? base : `${base}api/`,
       guide: hasGuide ? base : undefined,
       api: existsSync(packagesFile) ? `${base}api/` : undefined,
@@ -64,7 +63,6 @@ function readGuide(file: string) {
     const pair = /^(\w+):\s*(.*)$/.exec(line);
     if (pair) frontmatter[pair[1]] = pair[2].replace(/^(["'])(.*)\1$/, "$2");
   }
-  const title = /^# (.+)$/m.exec(text)?.[1].trim();
   const packageName = /\[`(@solidora\/[^`]+)`\]/.exec(text)?.[1];
-  return { frontmatter, title, packageName };
+  return { frontmatter, packageName };
 }
