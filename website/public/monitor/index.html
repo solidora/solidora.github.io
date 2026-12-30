@@ -11,16 +11,14 @@
   color-scheme: light;
   --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
   --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,.12); --accent: #a87818;
-  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600;
-  --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647;
+  --lift: 0; /* added to the lightness of the package colours */
 }
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
     --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
     --grid: #303030; --axis: #474747; --border: rgba(255,255,255,.14); --accent: #e2b04a;
-    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
-    --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263;
+    --lift: .1;
   }
 }
 * { box-sizing: border-box; }
@@ -130,6 +128,7 @@ details[open] > summary { margin-bottom: 8px; }
 {
   "imports": {
     "@solidora/core": "https://cdn.jsdelivr.net/npm/@solidora/core@0.2.0/dist/index.mjs",
+    "@solidora/cryptography": "https://cdn.jsdelivr.net/npm/@solidora/cryptography@0.3.1/dist/index.mjs",
     "@solidora/filesystem": "https://cdn.jsdelivr.net/npm/@solidora/filesystem@0.2.2/dist/index.mjs",
     "@solidora/time": "https://cdn.jsdelivr.net/npm/@solidora/time@0.3.0/dist/index.mjs",
     "@solidora/time-adapter-temporal": "https://cdn.jsdelivr.net/npm/@solidora/time-adapter-temporal@0.3.0/dist/index.mjs",
@@ -140,6 +139,7 @@ details[open] > summary { margin-bottom: 8px; }
 }
 </script>
 <script type="module" onerror="document.getElementById('status').textContent = 'The packages of this page could not be loaded. Reload the page to try again.'">
+import { createCryptographyProvider } from "@solidora/cryptography";
 import { browserStorage, createFilesystemProvider } from "@solidora/filesystem";
 import { createTimeProvider, MILLISECONDS_PER_HOUR } from "@solidora/time";
 import { adapter } from "@solidora/time-adapter-temporal";
@@ -147,7 +147,7 @@ import { createWebPageProvider } from "@solidora/web-page";
 
 const SCOPE = "solidora";
 const FIRST_DAY = "2026-12-01"; // nothing was published before
-// Fixed order, so that a package keeps its colour. Unlisted packages are added after these.
+// The packages listed first. The others come after these, by name.
 const ORDER = ["time", "random", "cryptography", "identifier", "core", "filesystem", "process", "logger", "web-page"];
 
 const page = createWebPageProvider().asNative().create();
@@ -165,6 +165,7 @@ const toInput = page.getElement("input#to[type='range']");
 const picks = page.getElement("div#picks");
 const dailySection = page.getElement("details#daily-section");
 
+const { hashing } = createCryptographyProvider().asNative().create();
 const { clock, converter } = createTimeProvider(adapter).asNative().create();
 /** The UTC day of a date, such as "2026-12-29". */
 const dayOf = (date) => date.toPlainDate().toString();
@@ -348,11 +349,33 @@ function shown(series, i) {
 const current = (p) => p.series[state.source];
 const checked = () => packages.filter((p) => p.checked);
 
+const CHROMA = 0.15;
+const LIGHTNESSES = [0.5, 0.59, 0.68];
+/** How far apart two colours look, in the OKLab colour space. */
+function distance(a, b) {
+  const angle = ((a.hue - b.hue) * Math.PI) / 180;
+  return Math.hypot(a.lightness - b.lightness, 2 * CHROMA * Math.sin(angle / 2));
+}
+/**
+ * The colour of a package, from the SHA-256 hash of its name. The hash gives ten colours: the first one that
+ * doesn't look like a colour already taken is used, or else the most different one.
+ */
+async function colorOf(name, taken) {
+  const hash = await hashing.hash({ data: name });
+  const colors = Array.from({ length: 10 }, (_, i) => {
+    const [high, low, level] = hash.subarray(i * 3);
+    return { hue: (high * 256 + low) % 360, lightness: LIGHTNESSES[level % LIGHTNESSES.length] };
+  });
+  const gap = (color) => Math.min(...taken.map((other) => distance(color, other)));
+  return colors.find((color) => gap(color) >= 0.12) ?? colors.reduce((best, color) => (gap(color) > gap(best) ? color : best));
+}
+const cssColor = ({ hue, lightness }) => `oklch(calc(${lightness} + var(--lift)) ${CHROMA} ${hue})`;
+
 /** A sample of the line of a package, with the same dashes. */
 function lineKey(p) {
   const key = create("span");
   key.classList.add("key");
-  const color = `var(--s${p.slot})`;
+  const color = cssColor(p.color);
   let end = 0;
   // The round ends of a line make its dashes 2px longer, and its gaps shorter.
   const stops = p.dash.split(" ").filter(Boolean).map((length, i) => {
@@ -376,12 +399,13 @@ async function load(downloads) {
   names.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
   const isPlugin = (name) => names.some((other) => name.startsWith(`${other}-`));
 
-  const seen = { main: 0, addon: 0, plugin: 0 };
-  const DASHES = { main: ["", "12 4"], addon: ["6 5", "6 3 1 3"], plugin: ["1 5", "1 3 1 7"] };
+  const DASHES = { main: "", addon: "6 5", plugin: "1 5" };
+  const taken = { main: [], addon: [], plugin: [] }; // the dashes already tell the kinds apart
   for (const name of names) {
     const kind = !isPlugin(name) ? "main" : name.includes("-addon-") ? "addon" : "plugin";
-    const index = seen[kind]++;
-    packages.push({ name, checked: kind === "main", slot: (index % 8) + 1, dash: DASHES[kind][Math.min(index >> 3, 1)], main: kind === "main" });
+    const color = await colorOf(name, taken[kind]);
+    taken[kind].push(color);
+    packages.push({ name, checked: kind === "main", color, dash: DASHES[kind], main: kind === "main" });
   }
 
   const kept = await downloads.read();
@@ -504,7 +528,7 @@ function drawPlot() {
   }
   for (const p of active) {
     const series = current(p);
-    nodes.push(svg("path", { d: pathOf(series, from, to, x, y), class: "line", style: `stroke:var(--s${p.slot})`, "stroke-dasharray": p.dash }));
+    nodes.push(svg("path", { d: pathOf(series, from, to, x, y), class: "line", style: `stroke:${cssColor(p.color)}`, "stroke-dasharray": p.dash }));
     // A line needs two days: show a package on its first day as a dot.
     const inside = days.map((_, i) => i).filter((i) => i >= from && i <= to && shown(series, i) !== undefined);
     if (inside.length === 1) nodes.push(dot(p, inside[0], shown(series, inside[0])));
@@ -516,7 +540,7 @@ function drawPlot() {
   tip.hidden = true;
   drawings.cross.replaceChildren();
 }
-const dot = (p, i, value) => svg("circle", { cx: layout.x(i), cy: layout.y(value), r: 4, style: `fill:var(--s${p.slot});stroke:var(--surface);stroke-width:2` });
+const dot = (p, i, value) => svg("circle", { cx: layout.x(i), cy: layout.y(value), r: 4, style: `fill:${cssColor(p.color)};stroke:var(--surface);stroke-width:2` });
 
 /** Shows the values of a day. The styles hide them when the chart has neither the pointer nor the focus. */
 function showDay(day) {
