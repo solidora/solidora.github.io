@@ -1,4 +1,4 @@
-# Temporal
+# @solidora/time-adapter-temporal ([v0.3.0-typescript](https://github.com/solidora/time-ts/tree/time-adapter-temporal-v0.3.0))
 
 [`@solidora/time-adapter-temporal`](https://npmx.dev/package/@solidora/time-adapter-temporal)
 

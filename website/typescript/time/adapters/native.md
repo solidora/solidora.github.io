@@ -1,4 +1,4 @@
-# Native Date
+# @solidora/time-adapter-native ([v0.3.0-typescript](https://github.com/solidora/time-ts/tree/time-adapter-native-v0.3.0))
 
 [`@solidora/time-adapter-native`](https://npmx.dev/package/@solidora/time-adapter-native)
 

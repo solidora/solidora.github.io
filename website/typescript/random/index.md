@@ -2,7 +2,7 @@
 replaces: "`Math.random()`, `crypto.getRandomValues()`"
 ---
 
-# Random
+# @solidora/random ([v0.3.1-typescript](https://github.com/solidora/random-ts/tree/random-v0.3.1))
 
 [`@solidora/random`](https://npmx.dev/package/@solidora/random) makes randomness an injectable dependency. Code that draws a number, picks an item, shuffles a list or rolls for an event receives a provider instead of calling `Math.random()` or `crypto.getRandomValues()`. Random or secure in production, deterministic in tests.
 

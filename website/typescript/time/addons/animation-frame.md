@@ -1,4 +1,4 @@
-# Animation Frames
+# @solidora/time-addon-animation-frame ([v0.3.0-typescript](https://github.com/solidora/time-ts/tree/time-addon-animation-frame-v0.3.0))
 
 [`@solidora/time-addon-animation-frame`](https://npmx.dev/package/@solidora/time-addon-animation-frame)
 adds a `scheduler.animation` facade exposing `scheduleFrame`, backed by the host's

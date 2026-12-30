@@ -164,7 +164,13 @@ export default defineConfig({
       pattern: "https://github.com/solidora/solidora.github.io/edit/main/website/:path",
       text: "Edit this page on GitHub",
     },
-    search: { provider: "local" },
+    search: {
+      provider: "local",
+      options: {
+        // The search index cuts a title at its first link, so the guides' version is indexed as text.
+        _render: (source, env, md) => md.render(source.replace(/^(# .*)\[(.+)\]\(.+?\)/m, "$1$2"), env),
+      },
+    },
     footer: {
       message: generated,
       copyright: "Released under the MIT License.",

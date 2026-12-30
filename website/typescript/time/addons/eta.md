@@ -1,4 +1,4 @@
-# ETA Estimates
+# @solidora/time-addon-eta ([v0.3.0-typescript](https://github.com/solidora/time-ts/tree/time-addon-eta-v0.3.0))
 
 [`@solidora/time-addon-eta`](https://npmx.dev/package/@solidora/time-addon-eta)
 adds an `.eta` facade that estimates when a job will

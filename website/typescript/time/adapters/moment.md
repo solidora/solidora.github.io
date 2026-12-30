@@ -1,4 +1,4 @@
-# Moment.js
+# @solidora/time-adapter-moment ([v0.3.0-typescript](https://github.com/solidora/time-ts/tree/time-adapter-moment-v0.3.0))
 
 [`@solidora/time-adapter-moment`](https://npmx.dev/package/@solidora/time-adapter-moment)
 

@@ -1,4 +1,4 @@
-# Compatibility Layer
+# @solidora/time-addon-compat ([v0.3.0-typescript](https://github.com/solidora/time-ts/tree/time-addon-compat-v0.3.0))
 
 [`@solidora/time-addon-compat`](https://npmx.dev/package/@solidora/time-addon-compat)
 adds a `.compat` facade exposing native-style `setTimeout`/`setInterval`/`queueMicrotask`

@@ -2,7 +2,7 @@
 replaces: "`Date`, `setTimeout`, `setInterval`, `performance`, `queueMicrotask`"
 ---
 
-# Time
+# @solidora/time ([v0.3.0-typescript](https://github.com/solidora/time-ts/tree/time-v0.3.0))
 
 **Solid clock. Own time. Better tests.**
 

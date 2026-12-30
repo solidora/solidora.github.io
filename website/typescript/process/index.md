@@ -2,7 +2,7 @@
 replaces: "`node:child_process`"
 ---
 
-# Process
+# @solidora/process ([v0.2.0-typescript](https://github.com/solidora/process-ts/tree/process-v0.2.0))
 
 [`@solidora/process`](https://npmx.dev/package/@solidora/process) makes running programs an injectable dependency. Code that needs `git` or a server receives a provider instead of importing `node:child_process`. The system's programs in production. In tests, only the programs you declare: what they print, how they end, and what they wait for. The program your code runs in has its provider too: its arguments, input, outputs, signals and exit.
 
