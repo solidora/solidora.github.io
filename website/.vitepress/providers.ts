@@ -44,7 +44,7 @@ export function discoverProviders(language: string): Provider[] {
     const base = `/${language}/${slug}/`;
     providers.push({
       slug,
-      title: slug[0].toUpperCase() + slug.slice(1),
+      title: slug[0].toUpperCase() + slug.slice(1).replaceAll("-", " "),
       link: hasGuide ? base : `${base}api/`,
       guide: hasGuide ? base : undefined,
       api: existsSync(packagesFile) ? `${base}api/` : undefined,
