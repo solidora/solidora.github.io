@@ -47,6 +47,7 @@ npm install @solidora/logger
 npm install @solidora/process
 npm install @solidora/random
 npm install @solidora/time @solidora/time-adapter-temporal
+npm install @solidora/web-page
 ```
 
 ```bash [deno]
@@ -57,6 +58,7 @@ deno add jsr:@solidora/logger
 deno add jsr:@solidora/process
 deno add jsr:@solidora/random
 deno add jsr:@solidora/time jsr:@solidora/time-adapter-temporal
+deno add jsr:@solidora/web-page
 ```
 
 :::
@@ -94,3 +96,4 @@ Read the page of the provider you need:
 - [Process](/typescript/process/)
 - [Random](/typescript/random/)
 - [Time](/typescript/time/)
+- [Web page](/typescript/web-page/)

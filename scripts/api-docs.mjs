@@ -167,7 +167,7 @@ function writeIndex(index) {
   const sorted = Object.fromEntries(Object.entries(index).sort(([a], [b]) => a.localeCompare(b)));
   mkdirSync(apiDir, { recursive: true });
   writeFileSync(join(apiDir, "packages.json"), `${JSON.stringify(sorted, null, 2)}\n`);
-  const title = provider[0].toUpperCase() + provider.slice(1);
+  const title = provider[0].toUpperCase() + provider.slice(1).replaceAll("-", " ");
   const rows = Object.entries(sorted).map(([name, version]) => `| [\`${name}\`](./${unscoped(name)}/) | ${version} |`);
   writeFileSync(
     join(apiDir, "index.md"),
