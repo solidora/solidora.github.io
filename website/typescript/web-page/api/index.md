@@ -6,4 +6,5 @@ Generated from the type declarations each release ships.
 
 | Package | Version |
 | --- | --- |
-| [`@solidora/web-page`](./web-page/) | 0.1.0 |
+| [`@solidora/web-page`](./web-page/) | 0.2.0 |
+| [`@solidora/web-page-addon-compat`](./web-page-addon-compat/) | 0.1.0 |

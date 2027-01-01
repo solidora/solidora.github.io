@@ -4,4 +4,4 @@
 
 > **Keyboard** = `"pc"` \| `"mac"`
 
-Which keyboard the user has: on `"mac"`, `ControlOrMeta` is Command, and Control on `"pc"`.
+Which keyboard the actor has: on `"mac"`, `ControlOrMeta` is Command, and Control on `"pc"`.

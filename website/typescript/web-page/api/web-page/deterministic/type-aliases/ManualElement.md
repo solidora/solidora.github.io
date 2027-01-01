@@ -1,10 +1,10 @@
 [@solidora/web-page](../../index.md) / [deterministic](../index.md) / ManualElement
 
-# Type Alias: ManualElement\<K\>
+# Type Alias: ManualElement\<K, TElement\>
 
-> **ManualElement**\<`K`\> = `object` & [`IManualElementsGetter`](../interfaces/IManualElementsGetter.md) & [`SelectableElements`](../../index/interfaces/SelectableElements.md)\[`K`\]
+> **ManualElement**\<`K`, `TElement`\> = `object` & [`IElementOnPage`](../../index/interfaces/IElementOnPage.md)\<`ManualElement`\<`K`, `TElement`\>, [`ManualElements`](ManualElements.md)\> & `TElement`
 
-An element of a manual page: the same as in production, and what the user does on it.
+An element of a manual page: the same as in production, and what the actor does on it.
 
 ## Type Parameters
 
@@ -12,42 +12,12 @@ An element of a manual page: the same as in production, and what the user does o
 
 `K` *extends* [`ElementKind`](../../index/type-aliases/ElementKind.md) \| [`TypedInput`](../../index/type-aliases/TypedInput.md) = [`ElementKind`](../../index/type-aliases/ElementKind.md)
 
+### TElement
+
+`TElement` = [`SelectableElements`](../../index/interfaces/SelectableElements.md)\[`K`\]
+
 ## Type Declaration
 
-### user
+### actor
 
-> `readonly` **user**: [`ElementUser`](ElementUser.md)\<`K`\>
-
-### closest()
-
-> **closest**\<`C`\>(`kind`): `ManualElement`\<`C`\> \| `undefined`
-
-#### Type Parameters
-
-##### C
-
-`C` *extends* keyof [`WebPageElements`](../../index/interfaces/WebPageElements.md)
-
-#### Parameters
-
-##### kind
-
-`C`
-
-#### Returns
-
-`ManualElement`\<`C`\> \| `undefined`
-
-### prepareSwap()
-
-> **prepareSwap**(`prepare`): `Promise`\<[`IPreparedSwap`](../../index/interfaces/IPreparedSwap.md)\<`ManualElement`\<`K`\>\>\>
-
-#### Parameters
-
-##### prepare
-
-(`next`) => `void` \| `Promise`\<`void`\>
-
-#### Returns
-
-`Promise`\<[`IPreparedSwap`](../../index/interfaces/IPreparedSwap.md)\<`ManualElement`\<`K`\>\>\>
+> `readonly` **actor**: [`ElementActor`](ElementActor.md)\<`K`\>

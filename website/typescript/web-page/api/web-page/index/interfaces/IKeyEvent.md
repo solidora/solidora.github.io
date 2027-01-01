@@ -1,33 +1,39 @@
 [@solidora/web-page](../../index.md) / [index](../index.md) / IKeyEvent
 
-# Interface: IKeyEvent
+# Interface: IKeyEvent\<TElement\>
 
 A key that goes down or up.
 
 ## Extends
 
-- [`IPageEvent`](IPageEvent.md)
-- [`IModifierKeys`](IModifierKeys.md)
+- [`IPageEvent`](IPageEvent.md)\<`TElement`\>
+
+## Type Parameters
+
+### TElement
+
+`TElement` = `Listened`
 
 ## Properties
 
-### altKey
+### element
 
-> `readonly` **altKey**: `boolean`
+> `readonly` **element**: `TElement`
+
+The element that listened, or the one that its selector found. The page itself isn't one: its
+events only have it with a selector.
 
 #### Inherited from
 
-[`IModifierKeys`](IModifierKeys.md).[`altKey`](IModifierKeys.md#altkey)
+[`IPageEvent`](IPageEvent.md).[`element`](IPageEvent.md#element)
 
 ***
 
-### ctrlKey
+### isRepeated
 
-> `readonly` **ctrlKey**: `boolean`
+> `readonly` **isRepeated**: `boolean`
 
-#### Inherited from
-
-[`IModifierKeys`](IModifierKeys.md).[`ctrlKey`](IModifierKeys.md#ctrlkey)
+Whether the event comes from the key being held down.
 
 ***
 
@@ -39,23 +45,17 @@ What the key gives, e.g. `"s"`, `"S"`, `"?"` or `"Enter"`.
 
 ***
 
-### metaKey
+### modifiers
 
-> `readonly` **metaKey**: `boolean`
-
-Command on a Mac, or the Windows key.
-
-#### Inherited from
-
-[`IModifierKeys`](IModifierKeys.md).[`metaKey`](IModifierKeys.md#metakey)
+> `readonly` **modifiers**: [`IModifiers`](IModifiers.md)
 
 ***
 
-### preventDefault
+### skipBrowserAction
 
-> `readonly` **preventDefault**: () => `void`
+> `readonly` **skipBrowserAction**: () => `void`
 
-Stops what the browser does by itself, such as saving the page on Control+S.
+Skips what the browser does by itself, such as saving the page on Control+S.
 
 #### Returns
 
@@ -63,33 +63,15 @@ Stops what the browser does by itself, such as saving the page on Control+S.
 
 #### Inherited from
 
-[`IPageEvent`](IPageEvent.md).[`preventDefault`](IPageEvent.md#preventdefault)
+[`IPageEvent`](IPageEvent.md).[`skipBrowserAction`](IPageEvent.md#skipbrowseraction)
 
 ***
 
-### repeat
+### stop
 
-> `readonly` **repeat**: `boolean`
+> `readonly` **stop**: () => `void`
 
-Whether the event comes from the key being held down.
-
-***
-
-### shiftKey
-
-> `readonly` **shiftKey**: `boolean`
-
-#### Inherited from
-
-[`IModifierKeys`](IModifierKeys.md).[`shiftKey`](IModifierKeys.md#shiftkey)
-
-***
-
-### stopPropagation
-
-> `readonly` **stopPropagation**: () => `void`
-
-Stops the event from reaching the parents and the page.
+Stops the event here: the parents and the page don't get it.
 
 #### Returns
 
@@ -97,7 +79,7 @@ Stops the event from reaching the parents and the page.
 
 #### Inherited from
 
-[`IPageEvent`](IPageEvent.md).[`stopPropagation`](IPageEvent.md#stoppropagation)
+[`IPageEvent`](IPageEvent.md).[`stop`](IPageEvent.md#stop)
 
 ***
 
@@ -105,8 +87,8 @@ Stops the event from reaching the parents and the page.
 
 > `readonly` **target**: [`AnyElement`](../type-aliases/AnyElement.md)
 
-The element it happened on. For what isn't one of our kinds, such as an SVG icon in a button,
-the nearest parent that is.
+The element it happened on, which may be inside of `element`. For what isn't one of our kinds,
+such as an SVG icon in a button, the nearest parent that is.
 
 #### Inherited from
 

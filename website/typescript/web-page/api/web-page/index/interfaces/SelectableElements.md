@@ -23,7 +23,7 @@ The element of each kind, and of each type of input.
 
 ### abbr
 
-> **abbr**: [`IElement`](IElement.md)\<`"abbr"`\>
+> **abbr**: [`IPlainElement`](IPlainElement.md)\<`"abbr"`\>
 
 #### Inherited from
 
@@ -33,7 +33,7 @@ The element of each kind, and of each type of input.
 
 ### address
 
-> **address**: [`IElement`](IElement.md)\<`"address"`\>
+> **address**: [`IPlainElement`](IPlainElement.md)\<`"address"`\>
 
 #### Inherited from
 
@@ -41,9 +41,15 @@ The element of each kind, and of each type of input.
 
 ***
 
+### any
+
+> `readonly` **any**: [`AnyElement`](../type-aliases/AnyElement.md)
+
+***
+
 ### area
 
-> **area**: [`IElement`](IElement.md)\<`"area"`\>
+> `readonly` **area**: [`IAreaElement`](IAreaElement.md)
 
 #### Inherited from
 
@@ -53,7 +59,7 @@ The element of each kind, and of each type of input.
 
 ### article
 
-> **article**: [`IElement`](IElement.md)\<`"article"`\>
+> **article**: [`IPlainElement`](IPlainElement.md)\<`"article"`\>
 
 #### Inherited from
 
@@ -63,7 +69,7 @@ The element of each kind, and of each type of input.
 
 ### aside
 
-> **aside**: [`IElement`](IElement.md)\<`"aside"`\>
+> **aside**: [`IPlainElement`](IPlainElement.md)\<`"aside"`\>
 
 #### Inherited from
 
@@ -83,7 +89,7 @@ The element of each kind, and of each type of input.
 
 ### b
 
-> **b**: [`IElement`](IElement.md)\<`"b"`\>
+> **b**: [`IPlainElement`](IPlainElement.md)\<`"b"`\>
 
 #### Inherited from
 
@@ -93,7 +99,7 @@ The element of each kind, and of each type of input.
 
 ### bdi
 
-> **bdi**: [`IElement`](IElement.md)\<`"bdi"`\>
+> **bdi**: [`IPlainElement`](IPlainElement.md)\<`"bdi"`\>
 
 #### Inherited from
 
@@ -103,7 +109,7 @@ The element of each kind, and of each type of input.
 
 ### bdo
 
-> **bdo**: [`IElement`](IElement.md)\<`"bdo"`\>
+> **bdo**: [`IPlainElement`](IPlainElement.md)\<`"bdo"`\>
 
 #### Inherited from
 
@@ -113,7 +119,7 @@ The element of each kind, and of each type of input.
 
 ### blockquote
 
-> **blockquote**: [`IElement`](IElement.md)\<`"blockquote"`\>
+> `readonly` **blockquote**: [`IQuoteElement`](IQuoteElement.md)\<`"blockquote"`\>
 
 #### Inherited from
 
@@ -123,7 +129,7 @@ The element of each kind, and of each type of input.
 
 ### body
 
-> **body**: [`IElement`](IElement.md)\<`"body"`\>
+> **body**: [`IPlainElement`](IPlainElement.md)\<`"body"`\>
 
 #### Inherited from
 
@@ -133,7 +139,7 @@ The element of each kind, and of each type of input.
 
 ### br
 
-> **br**: [`IElement`](IElement.md)\<`"br"`\>
+> **br**: [`IPlainElement`](IPlainElement.md)\<`"br"`\>
 
 #### Inherited from
 
@@ -153,7 +159,7 @@ The element of each kind, and of each type of input.
 
 ### canvas
 
-> **canvas**: [`IElement`](IElement.md)\<`"canvas"`\>
+> `readonly` **canvas**: [`ICanvasElement`](ICanvasElement.md)
 
 #### Inherited from
 
@@ -163,7 +169,7 @@ The element of each kind, and of each type of input.
 
 ### caption
 
-> **caption**: [`IElement`](IElement.md)\<`"caption"`\>
+> **caption**: [`IPlainElement`](IPlainElement.md)\<`"caption"`\>
 
 #### Inherited from
 
@@ -183,7 +189,7 @@ The element of each kind, and of each type of input.
 
 ### cite
 
-> **cite**: [`IElement`](IElement.md)\<`"cite"`\>
+> **cite**: [`IPlainElement`](IPlainElement.md)\<`"cite"`\>
 
 #### Inherited from
 
@@ -193,7 +199,7 @@ The element of each kind, and of each type of input.
 
 ### code
 
-> **code**: [`IElement`](IElement.md)\<`"code"`\>
+> **code**: [`IPlainElement`](IPlainElement.md)\<`"code"`\>
 
 #### Inherited from
 
@@ -203,7 +209,7 @@ The element of each kind, and of each type of input.
 
 ### col
 
-> **col**: [`IElement`](IElement.md)\<`"col"`\>
+> `readonly` **col**: [`ITableColumnElement`](ITableColumnElement.md)\<`"col"`\>
 
 #### Inherited from
 
@@ -213,7 +219,7 @@ The element of each kind, and of each type of input.
 
 ### colgroup
 
-> **colgroup**: [`IElement`](IElement.md)\<`"colgroup"`\>
+> `readonly` **colgroup**: [`ITableColumnElement`](ITableColumnElement.md)\<`"colgroup"`\>
 
 #### Inherited from
 
@@ -223,7 +229,7 @@ The element of each kind, and of each type of input.
 
 ### data
 
-> **data**: [`IElement`](IElement.md)\<`"data"`\>
+> `readonly` **data**: [`IDataElement`](IDataElement.md)
 
 #### Inherited from
 
@@ -233,7 +239,7 @@ The element of each kind, and of each type of input.
 
 ### datalist
 
-> **datalist**: [`IElement`](IElement.md)\<`"datalist"`\>
+> **datalist**: [`IPlainElement`](IPlainElement.md)\<`"datalist"`\>
 
 #### Inherited from
 
@@ -243,7 +249,7 @@ The element of each kind, and of each type of input.
 
 ### dd
 
-> **dd**: [`IElement`](IElement.md)\<`"dd"`\>
+> **dd**: [`IPlainElement`](IPlainElement.md)\<`"dd"`\>
 
 #### Inherited from
 
@@ -253,7 +259,7 @@ The element of each kind, and of each type of input.
 
 ### del
 
-> **del**: [`IElement`](IElement.md)\<`"del"`\>
+> `readonly` **del**: [`IEditElement`](IEditElement.md)\<`"del"`\>
 
 #### Inherited from
 
@@ -263,7 +269,7 @@ The element of each kind, and of each type of input.
 
 ### details
 
-> `readonly` **details**: [`IOpenableElement`](IOpenableElement.md)\<`"details"`\>
+> `readonly` **details**: [`IDetailsElement`](IDetailsElement.md)
 
 #### Inherited from
 
@@ -273,7 +279,7 @@ The element of each kind, and of each type of input.
 
 ### dfn
 
-> **dfn**: [`IElement`](IElement.md)\<`"dfn"`\>
+> **dfn**: [`IPlainElement`](IPlainElement.md)\<`"dfn"`\>
 
 #### Inherited from
 
@@ -293,7 +299,7 @@ The element of each kind, and of each type of input.
 
 ### div
 
-> **div**: [`IElement`](IElement.md)\<`"div"`\>
+> **div**: [`IPlainElement`](IPlainElement.md)\<`"div"`\>
 
 #### Inherited from
 
@@ -303,7 +309,7 @@ The element of each kind, and of each type of input.
 
 ### dl
 
-> **dl**: [`IElement`](IElement.md)\<`"dl"`\>
+> **dl**: [`IPlainElement`](IPlainElement.md)\<`"dl"`\>
 
 #### Inherited from
 
@@ -313,7 +319,7 @@ The element of each kind, and of each type of input.
 
 ### dt
 
-> **dt**: [`IElement`](IElement.md)\<`"dt"`\>
+> **dt**: [`IPlainElement`](IPlainElement.md)\<`"dt"`\>
 
 #### Inherited from
 
@@ -323,7 +329,7 @@ The element of each kind, and of each type of input.
 
 ### em
 
-> **em**: [`IElement`](IElement.md)\<`"em"`\>
+> **em**: [`IPlainElement`](IPlainElement.md)\<`"em"`\>
 
 #### Inherited from
 
@@ -333,7 +339,7 @@ The element of each kind, and of each type of input.
 
 ### embed
 
-> **embed**: [`IElement`](IElement.md)\<`"embed"`\>
+> `readonly` **embed**: [`IEmbedElement`](IEmbedElement.md)
 
 #### Inherited from
 
@@ -353,7 +359,7 @@ The element of each kind, and of each type of input.
 
 ### figcaption
 
-> **figcaption**: [`IElement`](IElement.md)\<`"figcaption"`\>
+> **figcaption**: [`IPlainElement`](IPlainElement.md)\<`"figcaption"`\>
 
 #### Inherited from
 
@@ -363,7 +369,7 @@ The element of each kind, and of each type of input.
 
 ### figure
 
-> **figure**: [`IElement`](IElement.md)\<`"figure"`\>
+> **figure**: [`IPlainElement`](IPlainElement.md)\<`"figure"`\>
 
 #### Inherited from
 
@@ -373,7 +379,7 @@ The element of each kind, and of each type of input.
 
 ### footer
 
-> **footer**: [`IElement`](IElement.md)\<`"footer"`\>
+> **footer**: [`IPlainElement`](IPlainElement.md)\<`"footer"`\>
 
 #### Inherited from
 
@@ -393,7 +399,7 @@ The element of each kind, and of each type of input.
 
 ### h1
 
-> **h1**: [`IElement`](IElement.md)\<`"h1"`\>
+> **h1**: [`IPlainElement`](IPlainElement.md)\<`"h1"`\>
 
 #### Inherited from
 
@@ -403,7 +409,7 @@ The element of each kind, and of each type of input.
 
 ### h2
 
-> **h2**: [`IElement`](IElement.md)\<`"h2"`\>
+> **h2**: [`IPlainElement`](IPlainElement.md)\<`"h2"`\>
 
 #### Inherited from
 
@@ -413,7 +419,7 @@ The element of each kind, and of each type of input.
 
 ### h3
 
-> **h3**: [`IElement`](IElement.md)\<`"h3"`\>
+> **h3**: [`IPlainElement`](IPlainElement.md)\<`"h3"`\>
 
 #### Inherited from
 
@@ -423,7 +429,7 @@ The element of each kind, and of each type of input.
 
 ### h4
 
-> **h4**: [`IElement`](IElement.md)\<`"h4"`\>
+> **h4**: [`IPlainElement`](IPlainElement.md)\<`"h4"`\>
 
 #### Inherited from
 
@@ -433,7 +439,7 @@ The element of each kind, and of each type of input.
 
 ### h5
 
-> **h5**: [`IElement`](IElement.md)\<`"h5"`\>
+> **h5**: [`IPlainElement`](IPlainElement.md)\<`"h5"`\>
 
 #### Inherited from
 
@@ -443,7 +449,7 @@ The element of each kind, and of each type of input.
 
 ### h6
 
-> **h6**: [`IElement`](IElement.md)\<`"h6"`\>
+> **h6**: [`IPlainElement`](IPlainElement.md)\<`"h6"`\>
 
 #### Inherited from
 
@@ -453,7 +459,7 @@ The element of each kind, and of each type of input.
 
 ### header
 
-> **header**: [`IElement`](IElement.md)\<`"header"`\>
+> **header**: [`IPlainElement`](IPlainElement.md)\<`"header"`\>
 
 #### Inherited from
 
@@ -463,7 +469,7 @@ The element of each kind, and of each type of input.
 
 ### hgroup
 
-> **hgroup**: [`IElement`](IElement.md)\<`"hgroup"`\>
+> **hgroup**: [`IPlainElement`](IPlainElement.md)\<`"hgroup"`\>
 
 #### Inherited from
 
@@ -473,7 +479,7 @@ The element of each kind, and of each type of input.
 
 ### hr
 
-> **hr**: [`IElement`](IElement.md)\<`"hr"`\>
+> **hr**: [`IPlainElement`](IPlainElement.md)\<`"hr"`\>
 
 #### Inherited from
 
@@ -483,7 +489,7 @@ The element of each kind, and of each type of input.
 
 ### i
 
-> **i**: [`IElement`](IElement.md)\<`"i"`\>
+> **i**: [`IPlainElement`](IPlainElement.md)\<`"i"`\>
 
 #### Inherited from
 
@@ -923,7 +929,7 @@ The element of each kind, and of each type of input.
 
 ### ins
 
-> **ins**: [`IElement`](IElement.md)\<`"ins"`\>
+> `readonly` **ins**: [`IEditElement`](IEditElement.md)\<`"ins"`\>
 
 #### Inherited from
 
@@ -933,7 +939,7 @@ The element of each kind, and of each type of input.
 
 ### kbd
 
-> **kbd**: [`IElement`](IElement.md)\<`"kbd"`\>
+> **kbd**: [`IPlainElement`](IPlainElement.md)\<`"kbd"`\>
 
 #### Inherited from
 
@@ -953,7 +959,7 @@ The element of each kind, and of each type of input.
 
 ### legend
 
-> **legend**: [`IElement`](IElement.md)\<`"legend"`\>
+> **legend**: [`IPlainElement`](IPlainElement.md)\<`"legend"`\>
 
 #### Inherited from
 
@@ -963,7 +969,7 @@ The element of each kind, and of each type of input.
 
 ### li
 
-> **li**: [`IElement`](IElement.md)\<`"li"`\>
+> `readonly` **li**: [`IListItemElement`](IListItemElement.md)
 
 #### Inherited from
 
@@ -973,7 +979,7 @@ The element of each kind, and of each type of input.
 
 ### main
 
-> **main**: [`IElement`](IElement.md)\<`"main"`\>
+> **main**: [`IPlainElement`](IPlainElement.md)\<`"main"`\>
 
 #### Inherited from
 
@@ -983,7 +989,7 @@ The element of each kind, and of each type of input.
 
 ### map
 
-> **map**: [`IElement`](IElement.md)\<`"map"`\>
+> `readonly` **map**: [`IMapElement`](IMapElement.md)
 
 #### Inherited from
 
@@ -993,7 +999,7 @@ The element of each kind, and of each type of input.
 
 ### mark
 
-> **mark**: [`IElement`](IElement.md)\<`"mark"`\>
+> **mark**: [`IPlainElement`](IPlainElement.md)\<`"mark"`\>
 
 #### Inherited from
 
@@ -1003,7 +1009,7 @@ The element of each kind, and of each type of input.
 
 ### menu
 
-> **menu**: [`IElement`](IElement.md)\<`"menu"`\>
+> **menu**: [`IPlainElement`](IPlainElement.md)\<`"menu"`\>
 
 #### Inherited from
 
@@ -1013,7 +1019,7 @@ The element of each kind, and of each type of input.
 
 ### meter
 
-> **meter**: [`IElement`](IElement.md)\<`"meter"`\>
+> `readonly` **meter**: [`IMeterElement`](IMeterElement.md)
 
 #### Inherited from
 
@@ -1023,7 +1029,7 @@ The element of each kind, and of each type of input.
 
 ### nav
 
-> **nav**: [`IElement`](IElement.md)\<`"nav"`\>
+> **nav**: [`IPlainElement`](IPlainElement.md)\<`"nav"`\>
 
 #### Inherited from
 
@@ -1033,7 +1039,7 @@ The element of each kind, and of each type of input.
 
 ### object
 
-> **object**: [`IElement`](IElement.md)\<`"object"`\>
+> `readonly` **object**: [`IObjectElement`](IObjectElement.md)
 
 #### Inherited from
 
@@ -1043,7 +1049,7 @@ The element of each kind, and of each type of input.
 
 ### ol
 
-> **ol**: [`IElement`](IElement.md)\<`"ol"`\>
+> `readonly` **ol**: [`IOrderedListElement`](IOrderedListElement.md)
 
 #### Inherited from
 
@@ -1073,7 +1079,7 @@ The element of each kind, and of each type of input.
 
 ### output
 
-> **output**: [`IElement`](IElement.md)\<`"output"`\>
+> `readonly` **output**: [`IOutputElement`](IOutputElement.md)
 
 #### Inherited from
 
@@ -1083,7 +1089,7 @@ The element of each kind, and of each type of input.
 
 ### p
 
-> **p**: [`IElement`](IElement.md)\<`"p"`\>
+> **p**: [`IPlainElement`](IPlainElement.md)\<`"p"`\>
 
 #### Inherited from
 
@@ -1093,7 +1099,7 @@ The element of each kind, and of each type of input.
 
 ### picture
 
-> **picture**: [`IElement`](IElement.md)\<`"picture"`\>
+> **picture**: [`IPlainElement`](IPlainElement.md)\<`"picture"`\>
 
 #### Inherited from
 
@@ -1103,7 +1109,7 @@ The element of each kind, and of each type of input.
 
 ### pre
 
-> **pre**: [`IElement`](IElement.md)\<`"pre"`\>
+> **pre**: [`IPlainElement`](IPlainElement.md)\<`"pre"`\>
 
 #### Inherited from
 
@@ -1113,7 +1119,7 @@ The element of each kind, and of each type of input.
 
 ### progress
 
-> **progress**: [`IElement`](IElement.md)\<`"progress"`\>
+> `readonly` **progress**: [`IProgressElement`](IProgressElement.md)
 
 #### Inherited from
 
@@ -1123,7 +1129,7 @@ The element of each kind, and of each type of input.
 
 ### q
 
-> **q**: [`IElement`](IElement.md)\<`"q"`\>
+> `readonly` **q**: [`IQuoteElement`](IQuoteElement.md)\<`"q"`\>
 
 #### Inherited from
 
@@ -1143,7 +1149,7 @@ The element of each kind, and of each type of input.
 
 ### rp
 
-> **rp**: [`IElement`](IElement.md)\<`"rp"`\>
+> **rp**: [`IPlainElement`](IPlainElement.md)\<`"rp"`\>
 
 #### Inherited from
 
@@ -1153,7 +1159,7 @@ The element of each kind, and of each type of input.
 
 ### rt
 
-> **rt**: [`IElement`](IElement.md)\<`"rt"`\>
+> **rt**: [`IPlainElement`](IPlainElement.md)\<`"rt"`\>
 
 #### Inherited from
 
@@ -1163,7 +1169,7 @@ The element of each kind, and of each type of input.
 
 ### ruby
 
-> **ruby**: [`IElement`](IElement.md)\<`"ruby"`\>
+> **ruby**: [`IPlainElement`](IPlainElement.md)\<`"ruby"`\>
 
 #### Inherited from
 
@@ -1173,7 +1179,7 @@ The element of each kind, and of each type of input.
 
 ### s
 
-> **s**: [`IElement`](IElement.md)\<`"s"`\>
+> **s**: [`IPlainElement`](IPlainElement.md)\<`"s"`\>
 
 #### Inherited from
 
@@ -1183,7 +1189,7 @@ The element of each kind, and of each type of input.
 
 ### samp
 
-> **samp**: [`IElement`](IElement.md)\<`"samp"`\>
+> **samp**: [`IPlainElement`](IPlainElement.md)\<`"samp"`\>
 
 #### Inherited from
 
@@ -1193,7 +1199,7 @@ The element of each kind, and of each type of input.
 
 ### search
 
-> **search**: [`IElement`](IElement.md)\<`"search"`\>
+> **search**: [`IPlainElement`](IPlainElement.md)\<`"search"`\>
 
 #### Inherited from
 
@@ -1203,7 +1209,7 @@ The element of each kind, and of each type of input.
 
 ### section
 
-> **section**: [`IElement`](IElement.md)\<`"section"`\>
+> **section**: [`IPlainElement`](IPlainElement.md)\<`"section"`\>
 
 #### Inherited from
 
@@ -1223,7 +1229,7 @@ The element of each kind, and of each type of input.
 
 ### small
 
-> **small**: [`IElement`](IElement.md)\<`"small"`\>
+> **small**: [`IPlainElement`](IPlainElement.md)\<`"small"`\>
 
 #### Inherited from
 
@@ -1233,7 +1239,7 @@ The element of each kind, and of each type of input.
 
 ### source
 
-> **source**: [`IElement`](IElement.md)\<`"source"`\>
+> `readonly` **source**: [`ISourceElement`](ISourceElement.md)
 
 #### Inherited from
 
@@ -1243,7 +1249,7 @@ The element of each kind, and of each type of input.
 
 ### span
 
-> **span**: [`IElement`](IElement.md)\<`"span"`\>
+> **span**: [`IPlainElement`](IPlainElement.md)\<`"span"`\>
 
 #### Inherited from
 
@@ -1253,7 +1259,7 @@ The element of each kind, and of each type of input.
 
 ### strong
 
-> **strong**: [`IElement`](IElement.md)\<`"strong"`\>
+> **strong**: [`IPlainElement`](IPlainElement.md)\<`"strong"`\>
 
 #### Inherited from
 
@@ -1263,7 +1269,7 @@ The element of each kind, and of each type of input.
 
 ### sub
 
-> **sub**: [`IElement`](IElement.md)\<`"sub"`\>
+> **sub**: [`IPlainElement`](IPlainElement.md)\<`"sub"`\>
 
 #### Inherited from
 
@@ -1273,7 +1279,7 @@ The element of each kind, and of each type of input.
 
 ### summary
 
-> **summary**: [`IElement`](IElement.md)\<`"summary"`\>
+> **summary**: [`IPlainElement`](IPlainElement.md)\<`"summary"`\>
 
 #### Inherited from
 
@@ -1283,7 +1289,7 @@ The element of each kind, and of each type of input.
 
 ### sup
 
-> **sup**: [`IElement`](IElement.md)\<`"sup"`\>
+> **sup**: [`IPlainElement`](IPlainElement.md)\<`"sup"`\>
 
 #### Inherited from
 
@@ -1293,7 +1299,7 @@ The element of each kind, and of each type of input.
 
 ### table
 
-> **table**: [`IElement`](IElement.md)\<`"table"`\>
+> **table**: [`IPlainElement`](IPlainElement.md)\<`"table"`\>
 
 #### Inherited from
 
@@ -1303,7 +1309,7 @@ The element of each kind, and of each type of input.
 
 ### tbody
 
-> **tbody**: [`IElement`](IElement.md)\<`"tbody"`\>
+> **tbody**: [`IPlainElement`](IPlainElement.md)\<`"tbody"`\>
 
 #### Inherited from
 
@@ -1313,7 +1319,7 @@ The element of each kind, and of each type of input.
 
 ### td
 
-> **td**: [`IElement`](IElement.md)\<`"td"`\>
+> `readonly` **td**: [`ITableCellElement`](ITableCellElement.md)\<`"td"`\>
 
 #### Inherited from
 
@@ -1331,9 +1337,17 @@ The element of each kind, and of each type of input.
 
 ***
 
+### textInput
+
+> `readonly` **textInput**: [`IInputElement`](IInputElement.md)\<[`TextInputType`](../type-aliases/TextInputType.md)\>
+
+An input that the code found or created without saying its type.
+
+***
+
 ### tfoot
 
-> **tfoot**: [`IElement`](IElement.md)\<`"tfoot"`\>
+> **tfoot**: [`IPlainElement`](IPlainElement.md)\<`"tfoot"`\>
 
 #### Inherited from
 
@@ -1353,7 +1367,7 @@ The element of each kind, and of each type of input.
 
 ### thead
 
-> **thead**: [`IElement`](IElement.md)\<`"thead"`\>
+> **thead**: [`IPlainElement`](IPlainElement.md)\<`"thead"`\>
 
 #### Inherited from
 
@@ -1363,7 +1377,7 @@ The element of each kind, and of each type of input.
 
 ### time
 
-> **time**: [`IElement`](IElement.md)\<`"time"`\>
+> `readonly` **time**: [`ITimeElement`](ITimeElement.md)
 
 #### Inherited from
 
@@ -1373,7 +1387,7 @@ The element of each kind, and of each type of input.
 
 ### tr
 
-> **tr**: [`IElement`](IElement.md)\<`"tr"`\>
+> **tr**: [`IPlainElement`](IPlainElement.md)\<`"tr"`\>
 
 #### Inherited from
 
@@ -1383,7 +1397,7 @@ The element of each kind, and of each type of input.
 
 ### track
 
-> **track**: [`IElement`](IElement.md)\<`"track"`\>
+> `readonly` **track**: [`ITrackElement`](ITrackElement.md)
 
 #### Inherited from
 
@@ -1393,7 +1407,7 @@ The element of each kind, and of each type of input.
 
 ### u
 
-> **u**: [`IElement`](IElement.md)\<`"u"`\>
+> **u**: [`IPlainElement`](IPlainElement.md)\<`"u"`\>
 
 #### Inherited from
 
@@ -1403,7 +1417,7 @@ The element of each kind, and of each type of input.
 
 ### ul
 
-> **ul**: [`IElement`](IElement.md)\<`"ul"`\>
+> **ul**: [`IPlainElement`](IPlainElement.md)\<`"ul"`\>
 
 #### Inherited from
 
@@ -1413,7 +1427,7 @@ The element of each kind, and of each type of input.
 
 ### var
 
-> **var**: [`IElement`](IElement.md)\<`"var"`\>
+> **var**: [`IPlainElement`](IPlainElement.md)\<`"var"`\>
 
 #### Inherited from
 
@@ -1433,7 +1447,7 @@ The element of each kind, and of each type of input.
 
 ### wbr
 
-> **wbr**: [`IElement`](IElement.md)\<`"wbr"`\>
+> **wbr**: [`IPlainElement`](IPlainElement.md)\<`"wbr"`\>
 
 #### Inherited from
 

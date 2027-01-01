@@ -8,16 +8,18 @@ What a manual page is at first. For each method, the last call wins.
 
 ### withInitialBody()
 
-> **withInitialBody**(`configure`): `IManualWebPageOptions`
+> **withInitialBody**(`initial`): `IManualWebPageOptions`
 
 What the body contains at first, which the code can change afterwards, e.g.
-`withInitialBody((body) => body.withElement("button", { id: "save" }))`. Default: nothing.
+`withInitialBody([{ kind: "button", attributes: { id: "save" } }])`, or with a function,
+`withInitialBody((body) => body.with("button", { id: "save" }))`. Default: nothing. The listeners
+of these elements are there too: the pages that a builder creates share their functions.
 
 #### Parameters
 
-##### configure
+##### initial
 
-(`body`) => [`IInitialElements`](IInitialElements.md)
+[`InitialBody`](../../index/type-aliases/InitialBody.md)
 
 #### Returns
 
@@ -25,7 +27,7 @@ What the body contains at first, which the code can change afterwards, e.g.
 
 #### Throws
 
-If `configure` is not a function returning what it was given.
+If any of it is wrong, or two elements have the same id.
 
 ***
 
@@ -33,7 +35,7 @@ If `configure` is not a function returning what it was given.
 
 > **withKeyboard**(`keyboard`): `IManualWebPageOptions`
 
-The keyboard of the user, whatever the computer that runs the test. Default: `"pc"`.
+The keyboard of the actor, whatever the computer that runs the test. Default: `"pc"`.
 
 #### Parameters
 

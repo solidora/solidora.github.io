@@ -2,75 +2,20 @@
 
 # Interface: IPointerOptions
 
-How the user moves the pointer or clicks.
-
-## Extends
-
-- `Partial`\<[`IPointerPosition`](../../index/interfaces/IPointerPosition.md)\>
-- `Partial`\<[`IModifierKeys`](../../index/interfaces/IModifierKeys.md)\>
-
-## Extended by
-
-- [`IPointerButtonOptions`](IPointerButtonOptions.md)
+How the actor moves the pointer or clicks.
 
 ## Properties
 
-### altKey?
+### modifiers?
 
-> `readonly` `optional` **altKey?**: `boolean`
+> `readonly` `optional` **modifiers?**: `Partial`\<[`IModifiers`](../../index/interfaces/IModifiers.md)\>
 
-#### Inherited from
-
-[`IModifierKeys`](../../index/interfaces/IModifierKeys.md).[`altKey`](../../index/interfaces/IModifierKeys.md#altkey)
+The keys that the actor holds, e.g. `{ shift: true }`. Default: none.
 
 ***
 
-### clientX?
+### position?
 
-> `readonly` `optional` **clientX?**: `number`
+> `readonly` `optional` **position?**: `Partial`\<[`IPosition`](../../index/interfaces/IPosition.md)\>
 
-#### Inherited from
-
-[`IPagePointerEvent`](../../index/interfaces/IPagePointerEvent.md).[`clientX`](../../index/interfaces/IPagePointerEvent.md#clientx)
-
-***
-
-### clientY?
-
-> `readonly` `optional` **clientY?**: `number`
-
-#### Inherited from
-
-[`IPagePointerEvent`](../../index/interfaces/IPagePointerEvent.md).[`clientY`](../../index/interfaces/IPagePointerEvent.md#clienty)
-
-***
-
-### ctrlKey?
-
-> `readonly` `optional` **ctrlKey?**: `boolean`
-
-#### Inherited from
-
-[`IModifierKeys`](../../index/interfaces/IModifierKeys.md).[`ctrlKey`](../../index/interfaces/IModifierKeys.md#ctrlkey)
-
-***
-
-### metaKey?
-
-> `readonly` `optional` **metaKey?**: `boolean`
-
-Command on a Mac, or the Windows key.
-
-#### Inherited from
-
-[`IModifierKeys`](../../index/interfaces/IModifierKeys.md).[`metaKey`](../../index/interfaces/IModifierKeys.md#metakey)
-
-***
-
-### shiftKey?
-
-> `readonly` `optional` **shiftKey?**: `boolean`
-
-#### Inherited from
-
-[`IModifierKeys`](../../index/interfaces/IModifierKeys.md).[`shiftKey`](../../index/interfaces/IModifierKeys.md#shiftkey)
+Where, in pixels. Default: where the pointer already is.

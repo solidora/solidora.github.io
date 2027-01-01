@@ -33,23 +33,19 @@ What the browser can fill it with, e.g. `"email"`.
 
 ***
 
-### name
+### maxLength
 
-> **name**: `string`
+> **maxLength**: `number` \| `undefined`
 
-What the form calls it, or an empty string.
-
-#### Inherited from
-
-[`IFieldProperties`](IFieldProperties.md).[`name`](IFieldProperties.md#name)
+How many characters it takes at most.
 
 ***
 
-### placeholder
+### minLength
 
-> **placeholder**: `string`
+> **minLength**: `number` \| `undefined`
 
-The text to show while the field is empty, or an empty string.
+How many characters it takes at least.
 
 ***
 
@@ -71,8 +67,122 @@ Whether the form needs it.
 
 [`IFieldProperties`](IFieldProperties.md).[`required`](IFieldProperties.md#required)
 
+## Accessors
+
+### dirName
+
+#### Get Signature
+
+> **get** **dirName**(): `string`
+
+What the form calls the direction of the text, to send it too.
+
+##### Returns
+
+`string`
+
+#### Set Signature
+
+> **set** **dirName**(`value`): `void`
+
+##### Parameters
+
+###### value
+
+`string` \| `undefined`
+
+##### Returns
+
+`void`
+
 ***
 
-### value
+### form
 
-> **value**: `string`
+#### Get Signature
+
+> **get** **form**(): `string`
+
+The id of its form, when it isn't inside of it.
+
+##### Returns
+
+`string`
+
+#### Set Signature
+
+> **set** **form**(`value`): `void`
+
+##### Parameters
+
+###### value
+
+`string` \| `undefined`
+
+##### Returns
+
+`void`
+
+#### Inherited from
+
+[`IFieldProperties`](IFieldProperties.md).[`form`](IFieldProperties.md#form)
+
+***
+
+### name
+
+#### Get Signature
+
+> **get** **name**(): `string`
+
+What the form calls it, or an empty string.
+
+##### Returns
+
+`string`
+
+#### Set Signature
+
+> **set** **name**(`value`): `void`
+
+##### Parameters
+
+###### value
+
+`string` \| `undefined`
+
+##### Returns
+
+`void`
+
+#### Inherited from
+
+[`IFieldProperties`](IFieldProperties.md).[`name`](IFieldProperties.md#name)
+
+***
+
+### placeholder
+
+#### Get Signature
+
+> **get** **placeholder**(): `string`
+
+The text to show while the field is empty, or an empty string.
+
+##### Returns
+
+`string`
+
+#### Set Signature
+
+> **set** **placeholder**(`value`): `void`
+
+##### Parameters
+
+###### value
+
+`string` \| `undefined`
+
+##### Returns
+
+`void`

@@ -4,6 +4,10 @@
 
 What elements must have, all of it.
 
+## Extended by
+
+- [`IInsideFilter`](IInsideFilter.md)
+
 ## Properties
 
 ### attributes?
@@ -14,8 +18,8 @@ The value of each attribute, or `true` for any value, e.g. `{ title: "Help", req
 
 ***
 
-### classNames?
+### classes?
 
-> `readonly` `optional` **classNames?**: readonly `string`[]
+> `readonly` `optional` **classes?**: readonly `string`[]
 
 Any class, even one that a selector can't have, e.g. `["done", "md:flex"]`.

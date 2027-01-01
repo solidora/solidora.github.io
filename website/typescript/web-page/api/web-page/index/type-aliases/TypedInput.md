@@ -4,7 +4,7 @@
 
 > **TypedInput**\<`TType`\> = `` `input[type='${TType}']` `` \| `` `input[type="${TType}"]` ``
 
-An input with its type, as `createElement()` takes it and as a selector finds it.
+An input with its type, as `create()` takes it and as a selector finds it.
 
 ## Type Parameters
 
