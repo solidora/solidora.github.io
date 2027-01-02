@@ -7,7 +7,7 @@ Tree-shakable, type-safe, DI-friendly, and ship as ESM / CommonJS.
 
 ### Quality checks
 
-All Solidora TypeScript libraries are guarantee to be:
+All Solidora TypeScript libraries are guaranteed to be:
 - Fully typed
 - Passing CodeQL
 - 100% covered by tests
