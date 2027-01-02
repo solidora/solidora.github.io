@@ -5,25 +5,9 @@ Tree-shakable, type-safe, DI-friendly, and ship as ESM / CommonJS.
 
 ## Code Quality
 
-### Quality checks
+**Quality:** fully typed · passing CodeQL · 100% covered by tests · CRAP score <= 6
 
-All Solidora TypeScript libraries are guaranteed to be:
-- Fully typed
-- Passing CodeQL
-- 100% covered by tests
-- CRAP score <= 6
-
-
-### Compatibility
-
-All Solidora TypeScript libraries guarantee compatibility for:
-
-- TypeScript:  >=5.2
-- Node.js: >=20.4
-- Deno: >=1.43
-- Bun: >=1.1.27
-- Cloudflare Workers: compatibility date >=2026-08-04
-- Browsers: Chrome and Edge >=137, Firefox >=141
+**Compatibility:** TypeScript >=5.2 · Node.js >=20.4 · Deno >=1.43 · Bun >=1.1.27 · Cloudflare Workers >=2026-08-04 · Chrome and Edge >=137 · Firefox >=141 {#compatibility}
 
 ## Packages
 
