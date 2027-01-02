@@ -30,7 +30,7 @@ export function discoverProviders(language: string): Provider[] {
   const languageDir = join(websiteDir, language);
   const providers: Provider[] = [];
   for (const entry of readdirSync(languageDir, { withFileTypes: true })) {
-    if (!entry.isDirectory()) continue;
+    if (!entry.isDirectory() || entry.name === "demos") continue;
     const slug = entry.name;
     const guideFile = join(languageDir, slug, "index.md");
     const packagesFile = join(languageDir, slug, "api", "packages.json");

@@ -1,4 +1,5 @@
 node_modules/
 website/.vitepress/dist/
 website/.vitepress/cache/
+website/public/*/demos/
 website/**/api/**/typedoc-sidebar.json

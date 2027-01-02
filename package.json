@@ -5,6 +5,7 @@
   "description": "Docs website for the Solidora provider libraries",
   "scripts": {
     "dev": "vitepress dev website",
+    "demos": "node scripts/demos.mjs",
     "build": "vitepress build website",
     "preview": "vitepress preview website"
   },

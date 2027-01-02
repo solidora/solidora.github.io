@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { type DefaultTheme, defineConfig } from "vitepress";
+import { discoverDemos } from "./demos";
 import { type Provider, discoverProviders } from "./providers";
 import { writeRedirects } from "./redirects";
 
@@ -151,6 +152,9 @@ export default defineConfig({
         text: "TypeScript",
         items: [
           { text: "Overview", link: "/typescript/" },
+          ...(discoverDemos("typescript", "solidora/demos-ts").length > 0
+            ? [{ text: "Demos", link: "/typescript/demos/" }]
+            : []),
           ...discoverProviders("typescript").map((provider) => ({
             text: provider.title,
             collapsed: true,
