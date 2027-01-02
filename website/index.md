@@ -26,7 +26,9 @@ hero:
 
 Solidora is an opinionated way to make the code you already have deterministic in tests, without adopting a whole framework. Inject your environmental dependencies simply and coherently, one call at a time, instead of reaching for them. Arrange test doubles that never leak from one test to another.
 
-The philosophy is classic: dependencies are passed in, never hidden. The execution is modern: a carefully engineered toolkit, with one cohesive shape across every dependency. It matters even more now that AI helps write more code, faster and with less human scrutiny, which makes problems caused by non-determinism more frequent and more costly. Keeping explicit control over it is simply pragmatic.
+The philosophy is classic: dependencies are passed in as plain objects, never hidden. The execution is modern: a carefully engineered toolkit, with one cohesive shape across every dependency.
+
+It matters even more now that AI helps write more code, faster and with less human scrutiny, which makes problems caused by non-determinism more frequent and more costly. Keeping explicit control over it is simply pragmatic.
 
 </blockquote>
 <figcaption><img src="/jaenyf.png" alt="" width="40" height="40"><a href="https://github.com/jaenyf">jaenyf</a></figcaption>
