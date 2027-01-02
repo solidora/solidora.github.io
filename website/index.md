@@ -24,7 +24,7 @@ hero:
 <figure class="sol-comment">
 <blockquote>
 
-Solidora aims to be the most complete, coherent and opinionated answer to environmental dependencies: one consistent way to inject them rather than reach for them, with test doubles that you arrange and that never leak from one test to another.
+Solidora is an opinionated way to make the code you already have deterministic in tests, without adopting a whole framework. Inject your environmental dependencies simply and coherently, one call at a time, instead of reaching for them. Arrange test doubles that never leak from one test to another.
 
 The philosophy is classic: dependencies are passed in, never hidden. The execution is modern: a carefully engineered toolkit, with one cohesive shape across every dependency. It matters even more now that AI helps write more code, faster and with less human scrutiny, which makes problems caused by non-determinism more frequent and more costly. Keeping explicit control over it is simply pragmatic.
 
