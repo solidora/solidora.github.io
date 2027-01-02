@@ -7,7 +7,7 @@ Tree-shakable, type-safe, DI-friendly, and ship as ESM / CommonJS.
 
 **Quality:** fully typed · passing CodeQL · 100% covered by tests · CRAP score <= 6
 
-**Compatibility:** TypeScript >=5.2 · Node.js >=20.4 · Deno >=1.43 · Bun >=1.1.27 · Cloudflare Workers >=2026-08-04 · Chrome and Edge >=137 · Firefox >=141
+**Compatibility:** TypeScript >=5.2 · Node.js >=20.4 · Deno >=1.43 · Bun >=1.1.27 · Cloudflare Workers >=2026-08-04 · Chrome and Edge >=137 · Firefox >=141 {#compatibility}
 
 ## Packages
 
