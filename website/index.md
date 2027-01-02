@@ -29,7 +29,7 @@ Solidora aims to be the most complete, opinionated answer to environmental depen
 The philosophy is classic: dependencies are passed in, never hidden. The execution is modern: a carefully engineered toolkit, with the same shape for every dependency. It matters even more now that AI helps write more code, faster and with less human scrutiny, which makes problems caused by non-determinism more frequent and more costly. Keeping explicit control over it is simply pragmatic.
 
 </blockquote>
-<figcaption><img src="/solidora-avatar-512.png" alt="" width="40" height="40">Solidora</figcaption>
+<figcaption><img src="/jaenyf.png" alt="" width="40" height="40"><span><a href="https://github.com/jaenyf">jaenyf</a>, author of Solidora</span></figcaption>
 </figure>
 
 ## Strengthen your codebase and test quality
