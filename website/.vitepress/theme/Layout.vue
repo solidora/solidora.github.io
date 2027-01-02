@@ -7,9 +7,8 @@ const { frontmatter } = useData();
 
 <template>
   <DefaultTheme.Layout>
-    <!-- Home page only: `description` and `languages` come from `hero` in index.md. -->
+    <!-- Home page only: `languages` comes from `hero` in index.md. -->
     <template #home-hero-info-after>
-      <p class="hero-description">{{ frontmatter.hero.description }}</p>
       <div class="hero-languages">
         <span>Available for:</span>
         <VPButton
@@ -25,14 +24,6 @@ const { frontmatter } = useData();
 </template>
 
 <style scoped>
-.hero-description {
-  margin: 0 auto;
-  padding-top: 16px;
-  max-width: 576px;
-  line-height: 28px;
-  text-wrap: pretty;
-}
-
 .hero-languages {
   display: flex;
   flex-wrap: wrap;
@@ -44,10 +35,6 @@ const { frontmatter } = useData();
 }
 
 @media (min-width: 960px) {
-  .hero-description {
-    margin: 0;
-  }
-
   .hero-languages {
     justify-content: flex-start;
   }

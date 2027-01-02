@@ -116,3 +116,46 @@
   white-space: normal !important;
   overflow: visible !important;
 }
+
+/* Home page: Solidora's own words, shown as a comment (speech bubble, then its author). */
+.vp-doc .sol-comment {
+  margin: 48px 0;
+}
+.vp-doc .sol-comment blockquote {
+  position: relative;
+  margin: 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  padding: 24px;
+  background-color: var(--vp-c-bg-soft);
+}
+.vp-doc .sol-comment blockquote::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: 36px;
+  width: 16px;
+  height: 16px;
+  border: solid var(--vp-c-divider);
+  border-width: 0 1px 1px 0;
+  background-color: inherit;
+  transform: rotate(45deg);
+}
+.vp-doc .sol-comment p {
+  margin: 0;
+  color: var(--vp-c-text-1);
+}
+.vp-doc .sol-comment p + p {
+  margin-top: 16px;
+}
+.vp-doc .sol-comment figcaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding-left: 24px;
+  font-weight: 600;
+}
+.vp-doc .sol-comment img {
+  border-radius: 50%;
+}
