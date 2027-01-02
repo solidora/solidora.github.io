@@ -5,6 +5,10 @@ hero:
   name: Solid<span class="ora">ora</span>
   text: Solid core. Own state. Better tests.
   tagline: Injectable providers. Real in production, deterministic in tests.
+  description: "Solidora aims to be the most complete, opinionated answer to environmental dependencies: one consistent way to inject them rather than reach for them, with test doubles that you arrange and that never leak from one test to another."
+  languages:
+    - text: TypeScript
+      link: /typescript/
   image:
     light: /solidora-mark-light.svg
     dark: /solidora-mark-dark.svg
@@ -13,9 +17,6 @@ hero:
     - theme: brand
       text: Get started
       link: /guide/getting-started
-    - theme: alt
-      text: TypeScript
-      link: /typescript/
     - theme: alt
       text: GitHub
       link: https://github.com/solidora
