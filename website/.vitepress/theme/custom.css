@@ -117,12 +117,12 @@
   overflow: visible !important;
 }
 
-/* Home page: GitHub is outlined, so it doesn't look like the language buttons. */
-.VPHero .actions .VPButton.alt {
+/* Home page: the language buttons are outlined, so they don't look like the GitHub button. */
+.VPHero .hero-languages .VPButton.alt {
   border-color: var(--vp-c-border);
   background-color: transparent;
 }
-.VPHero .actions .VPButton.alt:hover {
+.VPHero .hero-languages .VPButton.alt:hover {
   border-color: var(--vp-c-brand-1);
   color: var(--vp-c-brand-1);
 }
@@ -153,6 +153,7 @@
 }
 .vp-doc .sol-comment p {
   margin: 0;
+  font-style: italic;
   color: var(--vp-c-text-1);
 }
 .vp-doc .sol-comment p + p {
