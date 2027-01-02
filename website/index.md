@@ -5,6 +5,9 @@ hero:
   name: Solid<span class="ora">ora</span>
   text: Solid core. Own state. Better tests.
   tagline: Injectable providers. Real in production, deterministic in tests.
+  languages:
+    - text: TypeScript
+      link: /typescript/
   image:
     light: /solidora-mark-light.svg
     dark: /solidora-mark-dark.svg
@@ -14,12 +17,20 @@ hero:
       text: Get started
       link: /guide/getting-started
     - theme: alt
-      text: TypeScript
-      link: /typescript/
-    - theme: alt
       text: GitHub
       link: https://github.com/solidora
 ---
+
+<figure class="sol-comment">
+<blockquote>
+
+Solidora aims to be the most complete, coherent and opinionated answer to environmental dependencies: one consistent way to inject them rather than reach for them, with test doubles that you arrange and that never leak from one test to another.
+
+The philosophy is classic: dependencies are passed in, never hidden. The execution is modern: a carefully engineered toolkit, with one cohesive shape across every dependency. It matters even more now that AI helps write more code, faster and with less human scrutiny, which makes problems caused by non-determinism more frequent and more costly. Keeping explicit control over it is simply pragmatic.
+
+</blockquote>
+<figcaption><img src="/jaenyf.png" alt="" width="40" height="40"><a href="https://github.com/jaenyf">jaenyf</a></figcaption>
+</figure>
 
 ## Strengthen your codebase and test quality
 
