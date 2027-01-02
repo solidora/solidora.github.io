@@ -155,11 +155,15 @@ export default defineConfig({
           ...(discoverDemos("typescript", "solidora/demos-ts").length > 0
             ? [{ text: "Demos", link: "/typescript/demos/" }]
             : []),
-          ...discoverProviders("typescript").map((provider) => ({
-            text: provider.title,
-            collapsed: true,
-            items: sidebarItems[provider.slug] ?? defaultItems(provider),
-          })),
+          {
+            text: "Packages",
+            collapsed: false,
+            items: discoverProviders("typescript").map((provider) => ({
+              text: provider.title,
+              collapsed: true,
+              items: sidebarItems[provider.slug] ?? defaultItems(provider),
+            })),
+          },
         ],
       },
     ],
